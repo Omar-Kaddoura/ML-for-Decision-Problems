@@ -1,0 +1,25 @@
+Embedding and classifier comparison summary
+
+Problems included: Independent Set, Dominating Set, Clique
+Classifiers included: random_forest, svm_rbf
+Best pipeline by F1: Independent Set | graph2vec + random_forest (0.9091)
+Fastest pipeline: Dominating Set | graph2vec + svm_rbf (0.0017s)
+
+Interpretation:
+Each problem gets its own metric heatmap so the tasks are not mixed together.
+The confusion matrices show which pipelines miss Yes/No cases within each decision problem.
+The projection plot shows whether each embedding produces graph vectors that separate the classes cleanly for that problem.
+
+Per-pipeline results:
+Independent Set | fastmap_python + random_forest: accuracy=0.7000, precision=0.7143, recall=0.8333, f1=0.7692, total_time=0.2484s
+Independent Set | fastmap_python + svm_rbf: accuracy=0.6000, precision=0.6667, recall=0.6667, f1=0.6667, total_time=0.0034s
+Independent Set | graph2vec + random_forest: accuracy=0.9000, precision=1.0000, recall=0.8333, f1=0.9091, total_time=0.3570s
+Independent Set | graph2vec + svm_rbf: accuracy=0.5000, precision=0.6000, recall=0.5000, f1=0.5455, total_time=0.1205s
+Dominating Set | fastmap_python + random_forest: accuracy=0.7000, precision=0.7143, recall=0.8333, f1=0.7692, total_time=0.2743s
+Dominating Set | fastmap_python + svm_rbf: accuracy=0.6000, precision=0.6250, recall=0.8333, f1=0.7143, total_time=0.0018s
+Dominating Set | graph2vec + random_forest: accuracy=0.7000, precision=0.7143, recall=0.8333, f1=0.7692, total_time=0.2383s
+Dominating Set | graph2vec + svm_rbf: accuracy=0.6000, precision=0.6667, recall=0.6667, f1=0.6667, total_time=0.0017s
+Clique | fastmap_python + random_forest: accuracy=0.6000, precision=0.6667, recall=0.6667, f1=0.6667, total_time=0.2403s
+Clique | fastmap_python + svm_rbf: accuracy=0.5000, precision=0.5714, recall=0.6667, f1=0.6154, total_time=0.0017s
+Clique | graph2vec + random_forest: accuracy=0.7000, precision=0.8000, recall=0.6667, f1=0.7273, total_time=0.2357s
+Clique | graph2vec + svm_rbf: accuracy=0.5000, precision=0.6000, recall=0.5000, f1=0.5455, total_time=0.0017s
