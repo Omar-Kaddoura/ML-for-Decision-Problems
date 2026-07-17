@@ -1055,7 +1055,7 @@ def main() -> None:
         "--graph-sizes",
         nargs="+",
         type=int,
-        default=[30, 40, 50, 60],
+        default=[18, 20, 22, 25],
         help="Vertex counts to sample from when generating Erdos-Renyi graphs.",
     )
     parser.add_argument(
