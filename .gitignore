@@ -2,9 +2,9 @@
 ml_*/
 results/
 quick/
-isolated/Embedding/ml_*/
-isolated/Embedding/results/
-isolated/Embedding/quick/
+
+# Paper draft (not for commit)
+/latex paper.txt
 
 # Reproduction bundle (rebuildable)
 fastmap_package/
