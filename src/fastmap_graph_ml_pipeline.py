@@ -4,11 +4,14 @@ import hashlib
 import sys
 import tempfile
 import time
+import warnings
 from collections import deque
 from itertools import combinations
 from pathlib import Path
 
 import numpy as np
+
+warnings.filterwarnings("ignore", message="The `probability` parameter was deprecated", category=FutureWarning)
 
 try:
     import networkx as nx
@@ -1104,6 +1107,7 @@ def main() -> None:
     graph_type = args.graph_type
     with tempfile.TemporaryDirectory(prefix=f"{graph_type}_graphs_", dir=args.artifacts_dir) as temp_dir_name:
         manifest_path = args.manifest
+        print("[1/3] Generating dataset...", flush=True)
         if manifest_path is None:
             temp_dataset_dir = Path(temp_dir_name)
             manifest_path = create_generated_dataset(
@@ -1123,6 +1127,11 @@ def main() -> None:
 
         manifest_rows = load_manifest(manifest_path)
 
+        print(
+            f"[2/3] Computing embeddings ({len(manifest_rows)} graph instances "
+            f"x {len(args.embeddings)} embedding method(s))...",
+            flush=True,
+        )
         embedding_tables = build_embedding_feature_tables(
             manifest_rows=manifest_rows,
             artifacts_dir=args.artifacts_dir,
@@ -1139,6 +1148,16 @@ def main() -> None:
         embedding_results = []
         prediction_rows = []
         per_seed_results: list[list[dict]] = []
+
+        total_runs = len(classifier_names) * len(seeds)
+        runs_done = 0
+        run_loop_start = time.perf_counter()
+        _is_tty = sys.stdout.isatty()
+        print(
+            f"[3/3] Training & evaluating {len(classifier_names)} classifier(s) "
+            f"x {len(seeds)} seed(s) = {total_runs} run(s)...",
+            flush=True,
+        )
         for classifier_name in classifier_names:
             for seed in seeds:
                 classifier_results, classifier_predictions = evaluate_embeddings(
@@ -1154,6 +1173,24 @@ def main() -> None:
                 # Keep per-sample predictions only from the first seed to bound file size.
                 if seed == seeds[0]:
                     prediction_rows.extend(classifier_predictions)
+
+                runs_done += 1
+                elapsed = time.perf_counter() - run_loop_start
+                eta = (elapsed / runs_done) * (total_runs - runs_done) if runs_done > 1 else 0.0
+                bar_len = 25
+                filled = int(bar_len * runs_done / total_runs)
+                bar = "#" * filled + "-" * (bar_len - filled)
+                line = (
+                    f"  [{bar}] {runs_done:>{len(str(total_runs))}}/{total_runs}"
+                    f"  {classifier_name:<20}  seed {seed}"
+                    f"  {elapsed:5.1f}s elapsed  ETA {eta:5.1f}s   "
+                )
+                if _is_tty:
+                    print(f"\r{line}", end="", flush=True)
+                else:
+                    print(line, flush=True)
+        if _is_tty:
+            print()
 
         features_path = args.artifacts_dir / "fastmap_features.csv"
         results_path = args.artifacts_dir / "classifier_results.csv"

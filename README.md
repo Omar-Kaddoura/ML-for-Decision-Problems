@@ -37,7 +37,7 @@ Most graph-ML pipelines reach for neural, walk-based embeddings (Node2Vec, DeepW
 
 ![Embedding and classifier quality vs cost](old_visuals/multi_model/03_embedding_tradeoff.png)
 
-More example outputs (confusion matrices, PCA feature-space projections, per-problem breakdowns for Vertex Cover / Independent Set / Dominating Set / Clique) are available under [`old_visuals/`](old_visuals/). These figures are generated automatically by [`visualize_classifier_results.py`](isolated/Embedding/visualize_classifier_results.py) every time the pipeline runs.
+More example outputs (confusion matrices, PCA feature-space projections, per-problem breakdowns for Vertex Cover / Independent Set / Dominating Set / Clique) are available under [`old_visuals/`](old_visuals/). These figures are generated automatically by [`visualize_classifier_results.py`](src/visualize_classifier_results.py) every time the pipeline runs.
 
 ---
 
@@ -76,7 +76,7 @@ Total pipeline runtime (embed + train + infer) on Vertex Cover at 500 graphs:
 | DeepWalk     | 40.50    | ~26× slower |
 | Graph2Vec    | 1.78     | ~1.1× slower |
 
-The ranking holds up when the benchmark is regenerated on Barabási–Albert (scale-free) and Watts–Strogatz (small-world) graphs — FastMap stays in the top two in nearly every family/problem combination. Full tables, an ablation study isolating embedding-only vs. hand-crafted structural features, and discussion are in [`paper_latex.txt`](paper_latex.txt).
+The ranking holds up when the benchmark is regenerated on Barabási–Albert (scale-free) and Watts–Strogatz (small-world) graphs — FastMap stays in the top two in nearly every family/problem combination.
 
 ---
 
@@ -84,17 +84,12 @@ The ranking holds up when the benchmark is regenerated on Barabási–Albert (sc
 
 ```
 .
-├── isolated/Embedding/
+├── src/
 │   ├── fastmap_graph_ml_pipeline.py   # Main pipeline: dataset generation, exact solvers,
 │   │                                  # embeddings, classifiers, evaluation
 │   ├── visualize_classifier_results.py # Generates the plots shown above
-│   ├── scalability_experiment.py       # Embedding time vs. graph size (all 4 methods)
-│   ├── fastmap_nn_accuracy.py          # Nearest-neighbor fidelity of FastMap vs. dimension
-│   ├── fastmap_visual_explainer.py     # Step-by-step visual walkthrough of the FastMap algorithm
 │   ├── Embedding.java                  # Standalone Java FastMap embedding CLI
 │   └── Algorithms/FastMapEmbedding.java
-├── old_visuals/                        # Example figures produced by the pipeline
-├── paper_latex.txt                     # Full paper (LaTeX source)
 └── requirements.txt
 ```
 
@@ -119,10 +114,10 @@ pip install -r requirements.txt
 
 ### Run the pipeline
 
-From `isolated/Embedding/`, the pipeline can generate its own dataset and run the full comparison end to end:
+From `src/`, the pipeline can generate its own dataset and run the full comparison end to end:
 
 ```bash
-cd isolated/Embedding
+cd src
 
 python fastmap_graph_ml_pipeline.py \
   --problems vertex_cover independent_set dominating_set clique \
@@ -137,19 +132,6 @@ This writes graph-level features, per-sample predictions, and aggregated (mean/s
 
 ```bash
 python visualize_classifier_results.py --artifacts-dir ml_artifacts
-```
-
-Other useful entry points:
-
-```bash
-# Embedding time vs. graph size, across all four embedding methods
-python scalability_experiment.py
-
-# How well FastMap's Euclidean space preserves nearest neighbors, per dimension
-python fastmap_nn_accuracy.py
-
-# Visual, step-by-step explanation of how FastMap builds its coordinate axes
-python fastmap_visual_explainer.py
 ```
 
 Key flags on the main pipeline:
