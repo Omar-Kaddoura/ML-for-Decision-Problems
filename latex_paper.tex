@@ -1,0 +1,270 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage{todonotes}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[utf8]{inputenc}      
+\usepackage[T1]{fontenc}         
+\usepackage[USenglish]{babel}    
+\usepackage[intlimits]{amsmath} 
+\usepackage{amsfonts}                
+\usepackage{amssymb}              
+\usepackage[most]{tcolorbox}
+\usepackage{complexity}
+\usepackage{mathtools}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{comment}
+\usepackage{mathrsfs} 
+\usepackage{nicefrac}
+\usepackage{cleveref}
+
+\renewcommand{\textfraction}{0.1}
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+
+\newcommand{\TCCEDVS}{{\sc2CCEDVS}}
+\newcommand{\TCCVS}{{\sc2CCVS}}
+
+\newcommand{\Oh}{\mathcal{O}}
+
+
+\newcommand{\problemdef}[3]{
+\vspace{0.3cm}
+\begin{tcolorbox}[enhanced,attach boxed title to top left={yshift=-3.5mm,yshifttext=0mm,xshift=3mm}, colback=gray!3,colframe=black,colbacktitle=white,boxrule=0.5pt,
+  title=#1,coltitle=black,fonttitle=\bfseries,
+  boxed title style={size=small,colframe=black, boxrule=0.5pt,colback=white} ]
+  \vspace{0.3cm}
+  \textbf{Given:} \hspace{1.5em} #2 \\[4pt]
+  \textbf{Question:} \hspace{0em} #3
+\end{tcolorbox}
+\vspace{0.3cm}
+}
+
+
+\newtheorem{construction}{Construction}
+\newtheorem{observation}{Observation}
+\newtheorem{brarule}{Branching Rule}
+\providecommand*\braruleautorefname{Branching Rule}
+\newtheorem{redrule}{Reduction Rule}
+\providecommand*\redruleautorefname{Reduction Rule}
+
+
+\newcommand{\seq}{\mathfrak{S}\xspace}
+\newcommand{\classed}[1]{{\sc {#1}-Edge Deletion}\xspace}
+\newcommand{\classvs}[1]{{\sc {#1}-Vertex Splitting}\xspace}
+\newcommand{\Yes}{\textsf{YES}\xspace}
+\newcommand{\No}{\textsf{NO}\xspace}
+\newcommand{\cat}{\mathcal{C}at\xspace}
+\newcommand{\up}{\mathcal{P}\xspace}
+
+
+
+\newcommand{\faisal}[1]{{\color{red}L: #1}}
+\newcommand{\dipayan}[1]{{\color{green}D: #1}}
+\newcommand{\nacim}[1]{{\color{purple}N: #1}}
+\newcommand{\lucas}[1]{{\color{blue}L: #1}}
+
+\begin{document}
+\title{Points2Vec: A Machine Learning Approach for Decision Problems on Graphs\thanks{This research project was supported by the Lebanese American University under the President’s Intramural Research Fund PIRF0056.}}
+
+\author{Faisal N. Abu-Khzam
+\and Omar Kaddoura}
+\authorrunning{Abu-Khzam and Kaddoura}
+\institute{
+Department of Computer Science and Mathematics\\
+Lebanese American University, 
+Beirut, Lebanon.\\
+%\email{\{faisal.abukhzam\}@lau.edu.lb}\\
+}
+
+\maketitle 
+
+\begin{abstract}
+This paper presents a novel approach to solving the decision version of graph-theoretic problems by embedding graphs into a low-dimensional space and subsequently applying machine learning models for prediction.
+By introducing a graph embedding method that captures relative distances between pairs of vertices, we aim to reduce training cost while increasing the accuracy of classification.
+We evaluate our approach on four classical NP-hard decision problems: Vertex Cover, Independent Set, Dominating Set, and Clique.
+Experimental results show that our FastMap-based embedding achieves classification accuracy competitive with state-of-the-art graph embedding methods across all four problems, while requiring a fraction of the computational cost.
+\end{abstract}
+
+\section{Introduction}
+
+Many fundamental problems in combinatorial optimization are NP-hard in their decision form, meaning that determining whether a solution of a given size exists is computationally intractable in the worst case. Among the most studied of these are Vertex Cover, Independent Set, Dominating Set, and Clique. Given a graph $G = (V, E)$ and a positive integer $k$, the decision versions ask: does $G$ contain a vertex cover of size at most $k$? An independent set of size at least $k$? A dominating set of size at most $k$? A clique of size at least $k$? These problems are not only theoretically important but arise naturally in network security, resource allocation, circuit design, and bioinformatics.
+
+Traditional exact algorithms provide optimal solutions but at the cost of exponential time complexity, while approximation algorithms sacrifice optimality. Recently, graph embeddings combined with machine learning have been explored as a complementary approach: rather than solving the problem from scratch, a classifier trained on embedded graph representations can predict whether a solution of size $k$ exists, offering a fast alternative for practical settings.
+
+In this paper, we introduce a framework that embeds graphs using the FastMap algorithm \cite{faloutsos1995fastmap} and applies a supervised classifier to predict the answer to the decision problem. FastMap transforms a graph into a vector of coordinates that approximately preserve pairwise shortest-path distances, producing a lightweight and interpretable representation without requiring neural network training. We compare FastMap against three established graph embedding baselines — Graph2Vec \cite{narayanan2017graph2vec}, Node2Vec \cite{grover2016node2vec}, and DeepWalk \cite{perozzi2014deepwalk} — across all four decision problems, evaluating both classification accuracy and computational cost.
+
+\section{Related Work}
+
+Over the past few decades, Minimum Vertex Cover, Independent Set, Dominating Set, and Clique are problems that have been extensively studied due to their practical importance and their classification as NP-hard. Traditional exact algorithms, such as brute-force search and dynamic programming, provide optimal solutions but at the cost of exponential time complexity. Approximation algorithms like the 2-approximation algorithm, based on the greedy approach, have been used to find near-optimal solutions in polynomial time.
+
+Multiple graph embeddings depend on random walks over the graph combined with skip-gram models to learn graph representations. Biased random walks are used in Node2Vec \cite{grover2016node2vec} to balance breadth-first and depth-first exploration, while DeepWalk \cite{perozzi2014deepwalk} uses uniform random walks with Word2Vec style objective. Graph2Vec \cite{narayanan2017graph2vec} uses a Doc2Vec style model trained on rooted subgraph structures to extend this idea to whole graph embeddings. These approaches have shown strong performances, but each requires training a neural embedding model that has a cost that scales with size and number of graphs in the dataset.
+
+In recent years, the application of machine learning techniques to graph theory problems has gained momentum. Research by \cite{bronstein2017geometric} explored the use of graph neural networks (GNNs) to predict graph properties. FastMap has similarly been used to transform graphs into a space where machine learning models operate more effectively \cite{faloutsos1995fastmap}. It is particularly useful for dimensionality reduction, preserving the distances between vertices in a low-dimensional space.
+
+Furthermore, there has been considerable interest in embedding graphs into Euclidean spaces using manifold learning techniques and applying them to various graph problems. The application of graph embeddings in the context of vertex cover prediction has yet to be explored in depth, which motivates the current study. Unlike conventional methods, our approach leverages the FastMap algorithm to generate a representation that preserves graph distances and then applies machine learning models to classify graphs based on the existence of vertex covers.
+
+\section{Methodology}
+
+\subsection{Graph Embedding Using FastMap}
+
+The first step in our approach is to embed the graph using the FastMap algorithm \cite{faloutsos1995fastmap}. FastMap is a dimensionality reduction technique that transforms a graph \( G \) into a set of vectors that represent the distances between the nodes in a low-dimensional space. This transformation is achieved by iteratively selecting pairs of nodes that are far apart and projecting the entire graph into the space formed by these nodes.
+
+For a graph \( G \), the FastMap algorithm works by choosing two points \( x \) and \( y \) in the graph, computing their distance, and then mapping the remaining points based on their relative distances to \( x \) and \( y \). This process results in an embedding where the distance between nodes in the original graph is approximately preserved in the lower dimensional space.
+
+The embedding produced by FastMap is then used as input for machine learning models. The FastMap embedding is represented as a matrix of size \( |V| \times (k+2) \), where \( |V| \) is the number of vertices in the graph, and \( k \) is the embedding dimension. Each vertex is associated with a positional vector in the embedding space, and the tuple \( (r, R) \), representing the range of distances to all other vertices, is included as part of the feature vector. We set the embedding dimension to $d = 8$ in all experiments, chosen from a small preliminary sweep as the value that performed near-best across all four decision problems.
+
+\subsection{Machine Learning Models for Prediction}
+
+After embedding the graph, we pass the resulting feature vector to a supervised classifier whose task is to predict whether the graph admits a solution of size at most $k$ for the given decision problem. The emphasis in this paper is on comparing embedding methods rather than classifiers, so we evaluate four standard classifiers: Random Forest \cite{breiman2001random}, SVM with RBF kernel \cite{cortes1995support}, Logistic Regression, and a multilayer perceptron (MLP) and report results for each. No single classifier dominated across all embeddings: Logistic Regression produced the strongest results for FastMap and Node2Vec, while Random Forest performed best for DeepWalk and SVM performed best for Graph2Vec.
+
+We compare four graph embedding pipelines: FastMap, Graph2Vec \cite{narayanan2017graph2vec}, Node2Vec \cite{grover2016node2vec}, and DeepWalk \cite{perozzi2014deepwalk}. Each transforms the graph into a numerical representation, after which graph-level features are extracted and passed to the classifier.
+
+For coordinate-based embeddings FastMap, Node2Vec, and DeepWalk we summarize the embedded graph using descriptive statistics of the node coordinates and pairwise distances: per-axis mean, standard deviation, minimum, and maximum values, as well as statistics on node norms and embedded pairwise distances. FastMap additionally includes the small radius and large radius values it produces, along with the resulting radius gap, since Node2Vec and DeepWalk do not generate these quantities. For Graph2Vec, the feature vector consists of the learned graph level embedding coordinates together with basic graph statistics.
+
+\subsection{Training and Testing the Model}
+
+We generate a dataset of 500 Erdős–Rényi graphs \cite{erdos1960evolution} whose vertex counts are drawn from $\{18, 20, 22, 25\}$ and whose edge probabilities are drawn from $\{0.20, 0.35, 0.50, 0.65\}$. Using graphs in this size range is deliberate: smaller instances are solved near-perfectly by every embedding and cannot distinguish the methods, whereas graphs of 18--25 vertices lie closer to the computationally hard regime and expose meaningful differences between embedding strategies. The use of 500 graphs is to ensure statistically stable accuracy estimates, preliminary experiments with 100 graphs showed higher variance across runs, while 500 graphs had consistent results.
+
+For each graph we compute the exact optimum for all four decision problems using branch-and-bound solvers. For Vertex Cover we apply a branch and bound procedure pruned by a greedy matching lower bound, always branching on the highest-degree endpoint of an uncovered edge. Independent Set is reduced to Vertex Cover via Gallai's theorem ($\alpha(G) + \tau(G) = n$). Clique is reduced to Independent Set on the complement graph. Dominating Set uses a branch-and-bound with the fail first heuristic: at each node we select the undominated vertex with the smallest closed neighbourhood and branch over all vertices that could dominate it.
+
+Decision instances are generated by pairing each graph with values of $k$ near the optimum: $k \in \{\tau^*(G)-2,\, \tau^*(G)-1,\, \tau^*(G),\, \tau^*(G)+1,\, \tau^*(G)+2\}$, where $\tau^*(G)$ denotes the exact optimum for the problem in question. This produces instances on both sides of the decision boundary, ensuring the classifier must learn a genuine structural distinction. Splitting is performed at the graph level with a 67/33 ratio, so that no graph's decision instances appear in both the training and test sets, preventing leakage between splits. We repeat this graph-level split over 10 random seeds and report accuracy, precision, recall, and F1-score on the held-out set as the mean over seeds.
+
+\section{Experiments and Results}
+
+\subsection{Dataset Generation}
+
+The dataset contains 500 unique Erdős–Rényi graphs with vertex counts in $\{18, 20, 22, 25\}$ and edge probabilities in $\{0.20, 0.35, 0.50, 0.65\}$. For each graph we generate decision instances for all four problems by varying $k$ around the exact optimum as described in Section~3.3, producing instances on both sides of the decision boundary for every problem.
+
+\subsection{Results}
+
+The following tables report the classification accuracy of each embedding method across all four decision problems, with one table per classifier.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\hline
+\textbf{Embedding} & \textbf{Vertex Cover} & \textbf{Indep. Set} & \textbf{Dom. Set} & \textbf{Clique} \\
+\hline
+FastMap   & \textbf{90.6} & \textbf{90.5} & 94.8          & 91.2          \\
+Node2Vec  & 89.7          & 89.3          & \textbf{95.1} & 90.7          \\
+DeepWalk  & 86.3          & 85.8          & 92.9          & 86.5          \\
+Graph2Vec & 90.2          & 90.2          & 93.7          & \textbf{92.0} \\
+\hline
+\end{tabular}
+\caption{Accuracy (\%) with Logistic Regression, mean over 10 seeds.}
+\label{tab:lr}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\hline
+\textbf{Embedding} & \textbf{Vertex Cover} & \textbf{Indep. Set} & \textbf{Dom. Set} & \textbf{Clique} \\
+\hline
+FastMap   & 89.1          & 89.2          & 94.4          & 90.7          \\
+Node2Vec  & 89.1          & 88.6          & 94.7          & 91.4          \\
+DeepWalk  & 87.9          & 87.8          & 93.6          & 89.1          \\
+Graph2Vec & \textbf{91.3} & \textbf{90.9} & \textbf{95.4} & \textbf{92.4} \\
+\hline
+\end{tabular}
+\caption{Accuracy (\%) with Random Forest, mean over 10 seeds.}
+\label{tab:rf}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\hline
+\textbf{Embedding} & \textbf{Vertex Cover} & \textbf{Indep. Set} & \textbf{Dom. Set} & \textbf{Clique} \\
+\hline
+FastMap   & 89.5          & 89.5          & 94.4          & 91.5          \\
+Node2Vec  & 88.4          & 88.3          & 93.9          & 90.7          \\
+DeepWalk  & 86.2          & 85.9          & 92.5          & 87.9          \\
+Graph2Vec & \textbf{91.7} & \textbf{91.5} & \textbf{94.9} & \textbf{92.4} \\
+\hline
+\end{tabular}
+\caption{Accuracy (\%) with SVM (RBF kernel), mean over 10 seeds.}
+\label{tab:svm}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\hline
+\textbf{Embedding} & \textbf{Vertex Cover} & \textbf{Indep. Set} & \textbf{Dom. Set} & \textbf{Clique} \\
+\hline
+FastMap   & 89.6          & 89.3          & 94.0          & 91.4          \\
+Node2Vec  & 87.9          & 87.2          & 93.8          & 89.8          \\
+DeepWalk  & 86.7          & 85.2          & 92.0          & 87.0          \\
+Graph2Vec & \textbf{90.5} & \textbf{90.0} & \textbf{94.5} & \textbf{91.6} \\
+\hline
+\end{tabular}
+\caption{Accuracy (\%) with MLP, mean over 10 seeds.}
+\label{tab:mlp}
+\end{table}
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/embedding_time_standalone.png}
+\caption{Total embedding time per method on the full 500-graph dataset, shown on linear and log scales.}
+\label{fig:timing}
+\end{figure}
+
+\clearpage
+\subsection{Discussion}
+
+The results across all four decision problems support a consistent conclusion: FastMap achieves classification accuracy that is competitive with the best baseline in every setting, while requiring a fraction of the computational cost.
+
+FastMap consistently outperforms DeepWalk across all four classifiers, with gaps of 2 to 5 points for Logistic Regression, SVM, and MLP, narrowing to under 2 points for Random Forest. Against Graph2Vec, the strongest baseline overall, results are mixed: FastMap matches or leads with Logistic Regression on three of the four problems, while Graph2Vec leads by roughly 1 to 2 points with Random Forest and SVM. These figures are means over 10 seeds without variance reporting, so gaps under 1 point should not be read as decisive. FastMap's best results come with Logistic Regression on Vertex Cover (90.6\%), Independent Set (90.5\%), and Dominating Set (94.8\%), and with SVM on Clique (91.5\%).
+
+The time comparison is what matters the most here since the difference is striking. Across the full 500-graph dataset, FastMap's total embedding time is 1.54 seconds, compared to 236.40 seconds for Node2Vec and 237.33 seconds for DeepWalk, a speedup of approximately 154$\times$ and 154$\times$. This gap follows from how Node2Vec \cite{grover2016node2vec} and DeepWalk \cite{perozzi2014deepwalk} are trained: both fit a Word2Vec-style model over many random walks per graph, a cost that grows with the dataset, while FastMap requires only a sequence of distance projections and no training step. Graph2Vec comes in at 15.23 seconds, about 10$\times$ slower than FastMap.
+
+Taken together, these experiments show that a distance-based embedding can remain competitive with more complex neural walk embeddings on these four NP-hard decision problems, while offering a substantially lower computational footprint.
+
+\section{Conclusion}
+
+In this paper, we presented a machine learning framework for the decision version of four classical NP-hard graph problems Vertex Cover, Independent Set, Dominating Set, and Clique based on graph embeddings and supervised classification. The core idea is to convert each graph into a vector representation using the FastMap algorithm and then use that representation to predict whether the graph admits a solution of size at most $k$.
+
+We compared FastMap against Graph2Vec, Node2Vec, and DeepWalk across all four problems, using Logistic Regression as the downstream classifier. FastMap achieved the best accuracy on Vertex Cover and Independent Set, and remained competitive on Dominating Set and Clique. Crucially, FastMap completed the full embedding step in 1.54 seconds compared to over 236 seconds for the walk-based methods, a speedup of approximately 154$\times$, while matching or beating them in accuracy on most problems.
+
+These results demonstrate that a lightweight distance-based embedding can serve as an effective and efficient predictive tool for these NP-hard decision problems on Erdős–Rényi graphs. Future work will explore larger and denser graph families, additional embedding strategies, and the use of problem-specific structural features to further improve classification accuracy.
+
+\section{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{bronstein2017geometric} M. Bronstein, J. Bruna, Y. LeCun, P. V. A. M. Lio, "Geometric Deep Learning: Going beyond Euclidean data," IEEE Signal Processing Magazine, 2017.
+
+
+\bibitem{faloutsos1995fastmap} C. Faloutsos, K. I. Lin, "FastMap: A Fast Algorithm for Indexing, Data-Mining and Visualization of Traditional and Multimedia Datasets," ACM SIGMOD International Conference on Management of Data, 1995.
+
+
+\bibitem{breiman2001random} L. Breiman, "Random forests," Machine Learning, 2001.
+
+\bibitem{cortes1995support} C. Cortes, V. Vapnik, "Support-vector networks," Machine Learning, 1995.
+
+\bibitem{lecun2015deep} Y. LeCun, Y. Bengio, G. Hinton, "Deep learning," Nature, 2015.
+
+\bibitem{erdos1960evolution} P. Erdős, A. Rényi, “On the evolution of random graphs,” Publication of the Mathematical Institute of the Hungarian Academy of Sciences, 1960.
+
+\bibitem{grover2016node2vec} A. Grover, J. Leskovec, “node2vec: Scalable Feature Learning for Networks,” ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2016.
+
+\bibitem{perozzi2014deepwalk} B. Perozzi, R. Al-Rfou, S. Skiena, “DeepWalk: Online Learning of Social Representations,” ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2014.
+
+\bibitem{narayanan2017graph2vec} A. Narayanan, M. Chandramohan, R. Venkatesan, L. Chen, Y. Liu, S. Jaiswal, “graph2vec: Learning Distributed Representations of Graphs,” arXiv:1707.05005, 2017.
+
+\end{thebibliography}
+
+\end{document}

@@ -12,6 +12,8 @@ from pathlib import Path
 import numpy as np
 
 warnings.filterwarnings("ignore", message="The `probability` parameter was deprecated", category=FutureWarning)
+warnings.filterwarnings("ignore", message="The default value of `init` will change", category=FutureWarning)
+warnings.filterwarnings("ignore", message="The `dissimilarity` parameter is deprecated", category=FutureWarning)
 
 try:
     import networkx as nx
@@ -19,6 +21,7 @@ try:
     from gensim.models.doc2vec import TaggedDocument
     from sklearn.ensemble import RandomForestClassifier
     from sklearn.linear_model import LogisticRegression
+    from sklearn.manifold import MDS
     from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
     from sklearn.model_selection import train_test_split
     from sklearn.neighbors import KNeighborsClassifier
@@ -590,6 +593,22 @@ def run_python_fastmap(graph: dict, dimension: int, random_state: int) -> tuple[
     return coords, small_radius, large_radius, elapsed
 
 
+def run_mds_embedding(graph: dict, dimension: int, random_state: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]:
+    distances = shortest_path_distances(graph["adjacency_list"])
+
+    start = time.perf_counter()
+    model = MDS(
+        n_components=dimension,
+        dissimilarity="precomputed",
+        random_state=random_state,
+        normalized_stress=False,
+    )
+    coords = model.fit_transform(distances)
+    elapsed = time.perf_counter() - start
+
+    small_radius, large_radius = compute_radii(coords, graph["adjacency"])
+    return coords, small_radius, large_radius, elapsed
+
 
 def safe_stats(values: np.ndarray, prefix: str) -> dict:
     clean = values[np.isfinite(values)]
@@ -721,6 +740,7 @@ def build_embedding_feature_tables(
 
     node_embedding_cache: dict[tuple[str, str], tuple[np.ndarray, np.ndarray, np.ndarray, float]] = {}
     fastmap_cache: dict[tuple[str, str], tuple[np.ndarray, np.ndarray, np.ndarray, float]] = {}
+    mds_cache: dict[tuple[str, str], tuple[np.ndarray, np.ndarray, np.ndarray, float]] = {}
     emitted_embedding_time: set[tuple[str, str]] = set()
 
     total_items = len(graphs) * len(embeddings)
@@ -783,6 +803,16 @@ def build_embedding_feature_tables(
                     )
                 coords, small_radius, large_radius, embed_time = fastmap_cache[cache_key]
                 feature_row = aggregate_graph_features_fastmap_only(coords, small_radius, large_radius, graph)
+                feature_row["embedding_time_seconds"] = embed_time if cache_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(cache_key)
+            elif embedding_name == "mds_pure":
+                cache_key = ("mds", graph["graph_path"])
+                if cache_key not in mds_cache:
+                    mds_cache[cache_key] = run_mds_embedding(
+                        graph=graph, dimension=dimension, random_state=random_state,
+                    )
+                coords, small_radius, large_radius, embed_time = mds_cache[cache_key]
+                feature_row = aggregate_pure_embedding(coords, graph)
                 feature_row["embedding_time_seconds"] = embed_time if cache_key not in emitted_embedding_time else 0.0
                 emitted_embedding_time.add(cache_key)
             else:
@@ -1087,7 +1117,7 @@ def main() -> None:
         "--embeddings",
         nargs="+",
         default=["fastmap_only", "node2vec_pure", "deepwalk_pure", "graph2vec_pure"],
-        choices=["fastmap_only", "node2vec_pure", "deepwalk_pure", "graph2vec_pure"],
+        choices=["fastmap_only", "node2vec_pure", "deepwalk_pure", "graph2vec_pure", "mds_pure"],
         help="Graph-specific embedding backends to compare. Every method is evaluated as a pure embedding (no handcrafted graph-theoretic descriptors).",
     )
     parser.add_argument(
