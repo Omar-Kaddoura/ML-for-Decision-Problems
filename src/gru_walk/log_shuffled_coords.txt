@@ -1,0 +1,20 @@
+shuffled_coords  seed 42 vertex_cover     acc 0.8509 (stopped ep 32)
+shuffled_coords  seed 42 independent_set  acc 0.8521 (stopped ep 37)
+shuffled_coords  seed 42 dominating_set   acc 0.9273 (stopped ep 31)
+shuffled_coords  seed 42 clique           acc 0.8861 (stopped ep 34)
+shuffled_coords  seed 43 vertex_cover     acc 0.8448 (stopped ep 32)
+shuffled_coords  seed 43 independent_set  acc 0.8521 (stopped ep 35)
+shuffled_coords  seed 43 dominating_set   acc 0.9176 (stopped ep 42)
+shuffled_coords  seed 43 clique           acc 0.8739 (stopped ep 33)
+shuffled_coords  seed 44 vertex_cover     acc 0.8509 (stopped ep 48)
+shuffled_coords  seed 44 independent_set  acc 0.8473 (stopped ep 38)
+shuffled_coords  seed 44 dominating_set   acc 0.9067 (stopped ep 36)
+shuffled_coords  seed 44 clique           acc 0.8727 (stopped ep 36)
+== shuffled_coords: mean 0.8735  (66s)
+
+per problem (mean over 3 seeds):
+                      vertex_cover  independent_se  dominating_set          clique       ALL
+fastmap_only random          0.8772          0.8840          0.9422          0.9034    0.9017
+fastmap_only svm_rb          0.8921          0.8954          0.9341          0.9051    0.9067
+fastmap_only logist          0.9018          0.9018          0.9459          0.9018    0.9128
+gru shuffled_coords          0.8489          0.8505          0.9172          0.8776    0.8735

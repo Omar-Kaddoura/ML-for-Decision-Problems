@@ -1,0 +1,20 @@
+walk_coords      seed 42 vertex_cover     acc 0.8594 (stopped ep 38)
+walk_coords      seed 42 independent_set  acc 0.8582 (stopped ep 38)
+walk_coords      seed 42 dominating_set   acc 0.9115 (stopped ep 43)
+walk_coords      seed 42 clique           acc 0.8776 (stopped ep 44)
+walk_coords      seed 43 vertex_cover     acc 0.8412 (stopped ep 38)
+walk_coords      seed 43 independent_set  acc 0.8497 (stopped ep 35)
+walk_coords      seed 43 dominating_set   acc 0.9164 (stopped ep 36)
+walk_coords      seed 43 clique           acc 0.8812 (stopped ep 32)
+walk_coords      seed 44 vertex_cover     acc 0.8545 (stopped ep 32)
+walk_coords      seed 44 independent_set  acc 0.8436 (stopped ep 42)
+walk_coords      seed 44 dominating_set   acc 0.9200 (stopped ep 44)
+walk_coords      seed 44 clique           acc 0.8655 (stopped ep 34)
+== walk_coords: mean 0.8732  (68s)
+
+per problem (mean over 3 seeds):
+                      vertex_cover  independent_se  dominating_set          clique       ALL
+fastmap_only random          0.8772          0.8840          0.9422          0.9034    0.9017
+fastmap_only svm_rb          0.8921          0.8954          0.9341          0.9051    0.9067
+fastmap_only logist          0.9018          0.9018          0.9459          0.9018    0.9128
+gru walk_coords             0.8517          0.8505          0.9160          0.8747    0.8732

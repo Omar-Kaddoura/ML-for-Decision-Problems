@@ -1,50 +1,134 @@
 {
   "src/Algorithms/FastMapEmbedding.java": {
     "mtime": 1784130662.5542336,
-    "seen": 1786723080.7549472,
+    "seen": 1797719380.173793,
     "ast_hash": "d6c1d4eb86f12dd51fb5aa53325356c0",
     "semantic_hash": "d6c1d4eb86f12dd51fb5aa53325356c0"
   },
   "src/Embedding.java": {
     "mtime": 1784130662.5543969,
-    "seen": 1786723080.754949,
+    "seen": 1797719380.173794,
     "ast_hash": "eab12d7963aa7c855ccd9f2168dfdad8",
     "semantic_hash": "eab12d7963aa7c855ccd9f2168dfdad8"
   },
   "src/fastmap_graph_ml_pipeline.py": {
-    "mtime": 1786567012.9480963,
-    "seen": 1786723080.754949,
-    "ast_hash": "8a2ed99c42058288096203a9487b88f2",
-    "semantic_hash": "8a2ed99c42058288096203a9487b88f2"
+    "mtime": 1797718610.781504,
+    "seen": 1797719380.173794,
+    "ast_hash": "84902e848742b67432b33a03fd9fc692",
+    "semantic_hash": ""
   },
   "src/visualize_classifier_results.py": {
     "mtime": 1785499275.282933,
-    "seen": 1786723080.7549498,
+    "seen": 1797719380.1737962,
     "ast_hash": "ebc9e53d4fdcd31ccdf378e134329285",
     "semantic_hash": "ebc9e53d4fdcd31ccdf378e134329285"
   },
   "README.md": {
     "mtime": 1785497642.3359113,
-    "seen": 1786723080.7549498,
+    "seen": 1797719380.1737971,
     "ast_hash": "46615730b47f87ed024d8fb16d5abd3e",
     "semantic_hash": "46615730b47f87ed024d8fb16d5abd3e"
   },
   "requirements.txt": {
     "mtime": 1785497989.665196,
-    "seen": 1786723080.754951,
+    "seen": 1797719380.1737978,
     "ast_hash": "31e7be828c222511ab541685c2b2e46c",
     "semantic_hash": "31e7be828c222511ab541685c2b2e46c"
   },
   "figures/embedding_time_standalone.png": {
     "mtime": 1785520391.7243216,
-    "seen": 1786723080.754952,
+    "seen": 1797719380.173803,
     "ast_hash": "390b7cc83983f207937e13de89b480b8",
     "semantic_hash": "390b7cc83983f207937e13de89b480b8"
   },
   "docs/paper.txt": {
-    "mtime": 1786723069.822286,
-    "seen": 1786723080.754951,
-    "ast_hash": "fc18a71d0921df187217e9421fc472b5",
+    "mtime": 1786736008.9318802,
+    "seen": 1797719380.1737971,
+    "ast_hash": "cca1efa2651704119706487b4d8b4f6f",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1786723097.582928,
+    "seen": 1797719380.1737962,
+    "ast_hash": "82efb97a359f5c7290bf2513d14686be",
+    "semantic_hash": ""
+  },
+  "docs/points2vec-presentation.pdf": {
+    "mtime": 1788176631.5439186,
+    "seen": 1797719380.1738,
+    "ast_hash": "8e632a4f87acc0e1f9f46d74b83befa8",
+    "semantic_hash": ""
+  },
+  "docs/nn-walk-visualization.html": {
+    "mtime": 1795030955.0558121,
+    "seen": 1797719380.1737971,
+    "ast_hash": "d9e5324b5a985c3d50d018b3b52c71d9",
+    "semantic_hash": ""
+  },
+  "src/gru_walk/build_data.py": {
+    "mtime": 1797696918.8236086,
+    "seen": 1797719380.173795,
+    "ast_hash": "1ed93246bdce978622a9e70bc6f271a1",
+    "semantic_hash": ""
+  },
+  "src/gru_walk/train_gru.py": {
+    "mtime": 1797696927.7568839,
+    "seen": 1797719380.173795,
+    "ast_hash": "4a516e2551549cfbdb540eb35b1d1184",
+    "semantic_hash": ""
+  },
+  "papers/README.md": {
+    "mtime": 1797719379.8505216,
+    "seen": 1797719380.1737978,
+    "ast_hash": "3f5d1ddfdc936a63b5386212d9a68794",
+    "semantic_hash": ""
+  },
+  "src/gru_walk/log_shuffled_coords.txt": {
+    "mtime": 1797696671.3452163,
+    "seen": 1797719380.1737988,
+    "ast_hash": "1b5a49b9bcdb2665610fcf4a71272b89",
+    "semantic_hash": ""
+  },
+  "src/gru_walk/log_walk_coords.txt": {
+    "mtime": 1797696673.5749767,
+    "seen": 1797719380.1737988,
+    "ast_hash": "bcb3c730785916ec0118a3ef3066d0a7",
+    "semantic_hash": ""
+  },
+  "src/gru_walk/log_walk_full.txt": {
+    "mtime": 1797696671.761958,
+    "seen": 1797719380.1738,
+    "ast_hash": "48632c466ec3f9342516c2866c69fdd6",
+    "semantic_hash": ""
+  },
+  "papers/fastmap-readouts/main.pdf": {
+    "mtime": 1797699005.348572,
+    "seen": 1797719380.173801,
+    "ast_hash": "e5a72ccf36e66f946d389fa5de362ca8",
+    "semantic_hash": ""
+  },
+  "papers/fastmap-vs-embeddings/main.pdf": {
+    "mtime": 1797719352.1236832,
+    "seen": 1797719380.173801,
+    "ast_hash": "159598111120ee9050e055e124c092e6",
+    "semantic_hash": ""
+  },
+  "papers/figures/accuracy_vs_time.pdf": {
+    "mtime": 1797719262.108427,
+    "seen": 1797719380.173801,
+    "ast_hash": "30c4f775b8600a66761ab3e292b0c256",
+    "semantic_hash": ""
+  },
+  "papers/figures/dimension.pdf": {
+    "mtime": 1797719262.0472622,
+    "seen": 1797719380.173802,
+    "ast_hash": "e4b4217c716ca8edfaf6637e89e30751",
+    "semantic_hash": ""
+  },
+  "papers/figures/readouts.pdf": {
+    "mtime": 1797719262.0096016,
+    "seen": 1797719380.173802,
+    "ast_hash": "0d54a3edee60c7048d529808f3d1f1f2",
     "semantic_hash": ""
   }
 }

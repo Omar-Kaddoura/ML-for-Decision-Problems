@@ -1,0 +1,556 @@
+[1/3] Generating dataset...
+Generated 500 erdos_renyi graphs for problems vertex_cover, independent_set, dominating_set, clique in temporary workspace papers/results/main/erdos_renyi_graphs_wnixc4bi
+[2/3] Computing embeddings (10000 graph instances x 14 embedding method(s))...
+  [-------------------------]      1/140000  fastmap_only              graph 1/10000    0.0s elapsed  ETA   0.0s   
+  [-------------------------]    500/140000  node2vec_pure             graph 36/10000    0.5s elapsed  ETA 151.4s   
+  [-------------------------]   1000/140000  fastmap_arrows_only       graph 72/10000    1.0s elapsed  ETA 145.6s   
+  [-------------------------]   1500/140000  fastmap_nn                graph 108/10000    1.5s elapsed  ETA 142.6s   
+  [-------------------------]   2000/140000  deepwalk_pure             graph 143/10000    2.1s elapsed  ETA 141.9s   
+  [-------------------------]   2500/140000  fastmap_nn_walk_local     graph 179/10000    2.4s elapsed  ETA 131.2s   
+  [-------------------------]   3000/140000  fastmap_nn_b              graph 215/10000    2.8s elapsed  ETA 129.3s   
+  [-------------------------]   3500/140000  graph2vec_pure            graph 250/10000    3.3s elapsed  ETA 130.1s   
+  [-------------------------]   4000/140000  node2vec_pure             graph 286/10000    3.7s elapsed  ETA 127.4s   
+  [-------------------------]   4500/140000  fastmap_arrows_only       graph 322/10000    4.2s elapsed  ETA 126.4s   
+  [-------------------------]   5000/140000  fastmap_nn                graph 358/10000    4.6s elapsed  ETA 124.9s   
+  [-------------------------]   5500/140000  deepwalk_pure             graph 393/10000    5.1s elapsed  ETA 124.4s   
+  [#------------------------]   6000/140000  fastmap_nn_walk_local     graph 429/10000    5.5s elapsed  ETA 123.8s   
+  [#------------------------]   6500/140000  fastmap_nn_b              graph 465/10000    6.0s elapsed  ETA 122.7s   
+  [#------------------------]   7000/140000  graph2vec_pure            graph 500/10000    6.3s elapsed  ETA 119.7s   
+  [#------------------------]   7500/140000  node2vec_pure             graph 536/10000    6.7s elapsed  ETA 118.0s   
+  [#------------------------]   8000/140000  fastmap_arrows_only       graph 572/10000    7.2s elapsed  ETA 118.2s   
+  [#------------------------]   8500/140000  fastmap_nn                graph 608/10000    7.6s elapsed  ETA 117.2s   
+  [#------------------------]   9000/140000  deepwalk_pure             graph 643/10000    8.0s elapsed  ETA 116.7s   
+  [#------------------------]   9500/140000  fastmap_nn_walk_local     graph 679/10000    8.4s elapsed  ETA 115.3s   
+  [#------------------------]  10000/140000  fastmap_nn_b              graph 715/10000    8.8s elapsed  ETA 114.4s   
+  [#------------------------]  10500/140000  graph2vec_pure            graph 750/10000    9.3s elapsed  ETA 114.2s   
+  [#------------------------]  11000/140000  node2vec_pure             graph 786/10000    9.7s elapsed  ETA 114.1s   
+  [##-----------------------]  11500/140000  fastmap_arrows_only       graph 822/10000   10.2s elapsed  ETA 114.0s   
+  [##-----------------------]  12000/140000  fastmap_nn                graph 858/10000   10.6s elapsed  ETA 112.8s   
+  [##-----------------------]  12500/140000  deepwalk_pure             graph 893/10000   11.0s elapsed  ETA 112.2s   
+  [##-----------------------]  13000/140000  fastmap_nn_walk_local     graph 929/10000   11.4s elapsed  ETA 111.6s   
+  [##-----------------------]  13500/140000  fastmap_nn_b              graph 965/10000   11.9s elapsed  ETA 111.1s   
+  [##-----------------------]  14000/140000  graph2vec_pure            graph 1000/10000   12.3s elapsed  ETA 110.4s   
+  [##-----------------------]  14500/140000  node2vec_pure             graph 1036/10000   12.7s elapsed  ETA 110.0s   
+  [##-----------------------]  15000/140000  fastmap_arrows_only       graph 1072/10000   13.1s elapsed  ETA 109.4s   
+  [##-----------------------]  15500/140000  fastmap_nn                graph 1108/10000   13.6s elapsed  ETA 109.1s   
+  [##-----------------------]  16000/140000  deepwalk_pure             graph 1143/10000   14.0s elapsed  ETA 108.6s   
+  [##-----------------------]  16500/140000  fastmap_nn_walk_local     graph 1179/10000   14.4s elapsed  ETA 107.4s   
+  [###----------------------]  17000/140000  fastmap_nn_b              graph 1215/10000   14.9s elapsed  ETA 107.9s   
+  [###----------------------]  17500/140000  graph2vec_pure            graph 1250/10000   15.4s elapsed  ETA 108.1s   
+  [###----------------------]  18000/140000  node2vec_pure             graph 1286/10000   16.0s elapsed  ETA 108.3s   
+  [###----------------------]  18500/140000  fastmap_arrows_only       graph 1322/10000   16.4s elapsed  ETA 107.8s   
+  [###----------------------]  19000/140000  fastmap_nn                graph 1358/10000   16.7s elapsed  ETA 106.5s   
+  [###----------------------]  19500/140000  deepwalk_pure             graph 1393/10000   17.2s elapsed  ETA 106.6s   
+  [###----------------------]  20000/140000  fastmap_nn_walk_local     graph 1429/10000   17.8s elapsed  ETA 106.6s   
+  [###----------------------]  20500/140000  fastmap_nn_b              graph 1465/10000   18.1s elapsed  ETA 105.8s   
+  [###----------------------]  21000/140000  graph2vec_pure            graph 1500/10000   18.5s elapsed  ETA 104.6s   
+  [###----------------------]  21500/140000  node2vec_pure             graph 1536/10000   18.9s elapsed  ETA 104.2s   
+  [###----------------------]  22000/140000  fastmap_arrows_only       graph 1572/10000   19.4s elapsed  ETA 103.9s   
+  [####---------------------]  22500/140000  fastmap_nn                graph 1608/10000   19.8s elapsed  ETA 103.4s   
+  [####---------------------]  23000/140000  deepwalk_pure             graph 1643/10000   20.2s elapsed  ETA 102.8s   
+  [####---------------------]  23500/140000  fastmap_nn_walk_local     graph 1679/10000   20.5s elapsed  ETA 101.9s   
+  [####---------------------]  24000/140000  fastmap_nn_b              graph 1715/10000   21.0s elapsed  ETA 101.4s   
+  [####---------------------]  24500/140000  graph2vec_pure            graph 1750/10000   21.5s elapsed  ETA 101.2s   
+  [####---------------------]  25000/140000  node2vec_pure             graph 1786/10000   21.8s elapsed  ETA 100.4s   
+  [####---------------------]  25500/140000  fastmap_arrows_only       graph 1822/10000   22.3s elapsed  ETA 100.0s   
+  [####---------------------]  26000/140000  fastmap_nn                graph 1858/10000   22.6s elapsed  ETA  99.2s   
+  [####---------------------]  26500/140000  deepwalk_pure             graph 1893/10000   23.0s elapsed  ETA  98.6s   
+  [####---------------------]  27000/140000  fastmap_nn_walk_local     graph 1929/10000   23.5s elapsed  ETA  98.2s   
+  [####---------------------]  27500/140000  fastmap_nn_b              graph 1965/10000   23.9s elapsed  ETA  97.8s   
+  [#####--------------------]  28000/140000  graph2vec_pure            graph 2000/10000   24.2s elapsed  ETA  96.9s   
+  [#####--------------------]  28500/140000  node2vec_pure             graph 2036/10000   24.7s elapsed  ETA  96.8s   
+  [#####--------------------]  29000/140000  fastmap_arrows_only       graph 2072/10000   25.2s elapsed  ETA  96.6s   
+  [#####--------------------]  29500/140000  fastmap_nn                graph 2108/10000   25.8s elapsed  ETA  96.5s   
+  [#####--------------------]  30000/140000  deepwalk_pure             graph 2143/10000   26.2s elapsed  ETA  95.9s   
+  [#####--------------------]  30500/140000  fastmap_nn_walk_local     graph 2179/10000   26.5s elapsed  ETA  95.2s   
+  [#####--------------------]  31000/140000  fastmap_nn_b              graph 2215/10000   26.9s elapsed  ETA  94.8s   
+  [#####--------------------]  31500/140000  graph2vec_pure            graph 2250/10000   27.5s elapsed  ETA  94.6s   
+  [#####--------------------]  32000/140000  node2vec_pure             graph 2286/10000   28.0s elapsed  ETA  94.4s   
+  [#####--------------------]  32500/140000  fastmap_arrows_only       graph 2322/10000   28.5s elapsed  ETA  94.3s   
+  [#####--------------------]  33000/140000  fastmap_nn                graph 2358/10000   28.8s elapsed  ETA  93.4s   
+  [#####--------------------]  33500/140000  deepwalk_pure             graph 2393/10000   29.3s elapsed  ETA  93.0s   
+  [######-------------------]  34000/140000  fastmap_nn_walk_local     graph 2429/10000   29.7s elapsed  ETA  92.6s   
+  [######-------------------]  34500/140000  fastmap_nn_b              graph 2465/10000   30.2s elapsed  ETA  92.5s   
+  [######-------------------]  35000/140000  graph2vec_pure            graph 2500/10000   30.6s elapsed  ETA  91.9s   
+  [######-------------------]  35500/140000  node2vec_pure             graph 2536/10000   31.1s elapsed  ETA  91.6s   
+  [######-------------------]  36000/140000  fastmap_arrows_only       graph 2572/10000   31.6s elapsed  ETA  91.2s   
+  [######-------------------]  36500/140000  fastmap_nn                graph 2608/10000   32.0s elapsed  ETA  90.7s   
+  [######-------------------]  37000/140000  deepwalk_pure             graph 2643/10000   32.5s elapsed  ETA  90.4s   
+  [######-------------------]  37500/140000  fastmap_nn_walk_local     graph 2679/10000   32.8s elapsed  ETA  89.7s   
+  [######-------------------]  38000/140000  fastmap_nn_b              graph 2715/10000   33.3s elapsed  ETA  89.4s   
+  [######-------------------]  38500/140000  graph2vec_pure            graph 2750/10000   33.8s elapsed  ETA  89.2s   
+  [######-------------------]  39000/140000  node2vec_pure             graph 2786/10000   34.2s elapsed  ETA  88.7s   
+  [#######------------------]  39500/140000  fastmap_arrows_only       graph 2822/10000   34.7s elapsed  ETA  88.2s   
+  [#######------------------]  40000/140000  fastmap_nn                graph 2858/10000   35.1s elapsed  ETA  87.8s   
+  [#######------------------]  40500/140000  deepwalk_pure             graph 2893/10000   35.5s elapsed  ETA  87.2s   
+  [#######------------------]  41000/140000  fastmap_nn_walk_local     graph 2929/10000   35.9s elapsed  ETA  86.6s   
+  [#######------------------]  41500/140000  fastmap_nn_b              graph 2965/10000   36.4s elapsed  ETA  86.3s   
+  [#######------------------]  42000/140000  graph2vec_pure            graph 3000/10000   36.6s elapsed  ETA  85.5s   
+  [#######------------------]  42500/140000  node2vec_pure             graph 3036/10000   37.2s elapsed  ETA  85.4s   
+  [#######------------------]  43000/140000  fastmap_arrows_only       graph 3072/10000   37.6s elapsed  ETA  84.9s   
+  [#######------------------]  43500/140000  fastmap_nn                graph 3108/10000   38.1s elapsed  ETA  84.6s   
+  [#######------------------]  44000/140000  deepwalk_pure             graph 3143/10000   38.6s elapsed  ETA  84.3s   
+  [#######------------------]  44500/140000  fastmap_nn_walk_local     graph 3179/10000   39.0s elapsed  ETA  83.7s   
+  [########-----------------]  45000/140000  fastmap_nn_b              graph 3215/10000   39.5s elapsed  ETA  83.3s   
+  [########-----------------]  45500/140000  graph2vec_pure            graph 3250/10000   39.9s elapsed  ETA  82.9s   
+  [########-----------------]  46000/140000  node2vec_pure             graph 3286/10000   40.4s elapsed  ETA  82.5s   
+  [########-----------------]  46500/140000  fastmap_arrows_only       graph 3322/10000   40.8s elapsed  ETA  82.1s   
+  [########-----------------]  47000/140000  fastmap_nn                graph 3358/10000   41.2s elapsed  ETA  81.6s   
+  [########-----------------]  47500/140000  deepwalk_pure             graph 3393/10000   41.6s elapsed  ETA  81.1s   
+  [########-----------------]  48000/140000  fastmap_nn_walk_local     graph 3429/10000   42.1s elapsed  ETA  80.6s   
+  [########-----------------]  48500/140000  fastmap_nn_b              graph 3465/10000   42.5s elapsed  ETA  80.2s   
+  [########-----------------]  49000/140000  graph2vec_pure            graph 3500/10000   42.8s elapsed  ETA  79.5s   
+  [########-----------------]  49500/140000  node2vec_pure             graph 3536/10000   43.2s elapsed  ETA  79.0s   
+  [########-----------------]  50000/140000  fastmap_arrows_only       graph 3572/10000   43.7s elapsed  ETA  78.6s   
+  [#########----------------]  50500/140000  fastmap_nn                graph 3608/10000   44.1s elapsed  ETA  78.1s   
+  [#########----------------]  51000/140000  deepwalk_pure             graph 3643/10000   44.5s elapsed  ETA  77.6s   
+  [#########----------------]  51500/140000  fastmap_nn_walk_local     graph 3679/10000   44.8s elapsed  ETA  77.0s   
+  [#########----------------]  52000/140000  fastmap_nn_b              graph 3715/10000   45.3s elapsed  ETA  76.6s   
+  [#########----------------]  52500/140000  graph2vec_pure            graph 3750/10000   45.7s elapsed  ETA  76.2s   
+  [#########----------------]  53000/140000  node2vec_pure             graph 3786/10000   46.1s elapsed  ETA  75.7s   
+  [#########----------------]  53500/140000  fastmap_arrows_only       graph 3822/10000   46.5s elapsed  ETA  75.2s   
+  [#########----------------]  54000/140000  fastmap_nn                graph 3858/10000   46.8s elapsed  ETA  74.6s   
+  [#########----------------]  54500/140000  deepwalk_pure             graph 3893/10000   47.3s elapsed  ETA  74.2s   
+  [#########----------------]  55000/140000  fastmap_nn_walk_local     graph 3929/10000   47.7s elapsed  ETA  73.7s   
+  [#########----------------]  55500/140000  fastmap_nn_b              graph 3965/10000   48.2s elapsed  ETA  73.3s   
+  [##########---------------]  56000/140000  graph2vec_pure            graph 4000/10000   48.5s elapsed  ETA  72.7s   
+  [##########---------------]  56500/140000  node2vec_pure             graph 4036/10000   48.9s elapsed  ETA  72.2s   
+  [##########---------------]  57000/140000  fastmap_arrows_only       graph 4072/10000   49.3s elapsed  ETA  71.8s   
+  [##########---------------]  57500/140000  fastmap_nn                graph 4108/10000   49.7s elapsed  ETA  71.3s   
+  [##########---------------]  58000/140000  deepwalk_pure             graph 4143/10000   50.1s elapsed  ETA  70.8s   
+  [##########---------------]  58500/140000  fastmap_nn_walk_local     graph 4179/10000   50.4s elapsed  ETA  70.3s   
+  [##########---------------]  59000/140000  fastmap_nn_b              graph 4215/10000   50.9s elapsed  ETA  69.9s   
+  [##########---------------]  59500/140000  graph2vec_pure            graph 4250/10000   51.3s elapsed  ETA  69.5s   
+  [##########---------------]  60000/140000  node2vec_pure             graph 4286/10000   51.9s elapsed  ETA  69.1s   
+  [##########---------------]  60500/140000  fastmap_arrows_only       graph 4322/10000   52.4s elapsed  ETA  68.8s   
+  [##########---------------]  61000/140000  fastmap_nn                graph 4358/10000   52.7s elapsed  ETA  68.2s   
+  [##########---------------]  61500/140000  deepwalk_pure             graph 4393/10000   53.1s elapsed  ETA  67.8s   
+  [###########--------------]  62000/140000  fastmap_nn_walk_local     graph 4429/10000   53.6s elapsed  ETA  67.5s   
+  [###########--------------]  62500/140000  fastmap_nn_b              graph 4465/10000   54.1s elapsed  ETA  67.1s   
+  [###########--------------]  63000/140000  graph2vec_pure            graph 4500/10000   54.4s elapsed  ETA  66.5s   
+  [###########--------------]  63500/140000  node2vec_pure             graph 4536/10000   54.9s elapsed  ETA  66.2s   
+  [###########--------------]  64000/140000  fastmap_arrows_only       graph 4572/10000   55.5s elapsed  ETA  65.8s   
+  [###########--------------]  64500/140000  fastmap_nn                graph 4608/10000   55.9s elapsed  ETA  65.4s   
+  [###########--------------]  65000/140000  deepwalk_pure             graph 4643/10000   56.4s elapsed  ETA  65.0s   
+  [###########--------------]  65500/140000  fastmap_nn_walk_local     graph 4679/10000   56.6s elapsed  ETA  64.4s   
+  [###########--------------]  66000/140000  fastmap_nn_b              graph 4715/10000   57.0s elapsed  ETA  63.9s   
+  [###########--------------]  66500/140000  graph2vec_pure            graph 4750/10000   57.4s elapsed  ETA  63.4s   
+  [###########--------------]  67000/140000  node2vec_pure             graph 4786/10000   57.8s elapsed  ETA  63.0s   
+  [############-------------]  67500/140000  fastmap_arrows_only       graph 4822/10000   58.3s elapsed  ETA  62.6s   
+  [############-------------]  68000/140000  fastmap_nn                graph 4858/10000   58.5s elapsed  ETA  62.0s   
+  [############-------------]  68500/140000  deepwalk_pure             graph 4893/10000   58.9s elapsed  ETA  61.5s   
+  [############-------------]  69000/140000  fastmap_nn_walk_local     graph 4929/10000   59.3s elapsed  ETA  61.1s   
+  [############-------------]  69500/140000  fastmap_nn_b              graph 4965/10000   59.7s elapsed  ETA  60.6s   
+  [############-------------]  70000/140000  graph2vec_pure            graph 5000/10000   60.0s elapsed  ETA  60.0s   
+  [############-------------]  70500/140000  node2vec_pure             graph 5036/10000   60.5s elapsed  ETA  59.6s   
+  [############-------------]  71000/140000  fastmap_arrows_only       graph 5072/10000   60.9s elapsed  ETA  59.2s   
+  [############-------------]  71500/140000  fastmap_nn                graph 5108/10000   61.3s elapsed  ETA  58.8s   
+  [############-------------]  72000/140000  deepwalk_pure             graph 5143/10000   61.8s elapsed  ETA  58.3s   
+  [############-------------]  72500/140000  fastmap_nn_walk_local     graph 5179/10000   62.1s elapsed  ETA  57.8s   
+  [#############------------]  73000/140000  fastmap_nn_b              graph 5215/10000   62.6s elapsed  ETA  57.4s   
+  [#############------------]  73500/140000  graph2vec_pure            graph 5250/10000   63.0s elapsed  ETA  57.0s   
+  [#############------------]  74000/140000  node2vec_pure             graph 5286/10000   63.4s elapsed  ETA  56.5s   
+  [#############------------]  74500/140000  fastmap_arrows_only       graph 5322/10000   63.8s elapsed  ETA  56.1s   
+  [#############------------]  75000/140000  fastmap_nn                graph 5358/10000   64.2s elapsed  ETA  55.6s   
+  [#############------------]  75500/140000  deepwalk_pure             graph 5393/10000   64.6s elapsed  ETA  55.2s   
+  [#############------------]  76000/140000  fastmap_nn_walk_local     graph 5429/10000   65.0s elapsed  ETA  54.8s   
+  [#############------------]  76500/140000  fastmap_nn_b              graph 5465/10000   65.4s elapsed  ETA  54.3s   
+  [#############------------]  77000/140000  graph2vec_pure            graph 5500/10000   65.9s elapsed  ETA  53.9s   
+  [#############------------]  77500/140000  node2vec_pure             graph 5536/10000   66.4s elapsed  ETA  53.6s   
+Exception ignored in: 'gensim.models.word2vec_inner.our_dot_float'
+  [#############------------]  78000/140000  fastmap_arrows_only       graph 5572/10000   67.0s elapsed  ETA  53.2s   
+  [##############-----------]  78500/140000  fastmap_nn                graph 5608/10000   67.5s elapsed  ETA  52.9s   
+  [##############-----------]  79000/140000  deepwalk_pure             graph 5643/10000   68.1s elapsed  ETA  52.6s   
+  [##############-----------]  79500/140000  fastmap_nn_walk_local     graph 5679/10000   68.4s elapsed  ETA  52.1s   
+  [##############-----------]  80000/140000  fastmap_nn_b              graph 5715/10000   68.9s elapsed  ETA  51.7s   
+  [##############-----------]  80500/140000  graph2vec_pure            graph 5750/10000   69.4s elapsed  ETA  51.3s   
+  [##############-----------]  81000/140000  node2vec_pure             graph 5786/10000   69.9s elapsed  ETA  50.9s   
+  [##############-----------]  81500/140000  fastmap_arrows_only       graph 5822/10000   70.4s elapsed  ETA  50.5s   
+  [##############-----------]  82000/140000  fastmap_nn                graph 5858/10000   70.7s elapsed  ETA  50.0s   
+  [##############-----------]  82500/140000  deepwalk_pure             graph 5893/10000   71.2s elapsed  ETA  49.6s   
+  [##############-----------]  83000/140000  fastmap_nn_walk_local     graph 5929/10000   71.7s elapsed  ETA  49.2s   
+  [##############-----------]  83500/140000  fastmap_nn_b              graph 5965/10000   72.1s elapsed  ETA  48.8s   
+  [###############----------]  84000/140000  graph2vec_pure            graph 6000/10000   72.4s elapsed  ETA  48.3s   
+  [###############----------]  84500/140000  node2vec_pure             graph 6036/10000   73.0s elapsed  ETA  48.0s   
+  [###############----------]  85000/140000  fastmap_arrows_only       graph 6072/10000   73.5s elapsed  ETA  47.6s   
+  [###############----------]  85500/140000  fastmap_nn                graph 6108/10000   74.0s elapsed  ETA  47.2s   
+  [###############----------]  86000/140000  deepwalk_pure             graph 6143/10000   74.6s elapsed  ETA  46.8s   
+  [###############----------]  86500/140000  fastmap_nn_walk_local     graph 6179/10000   74.9s elapsed  ETA  46.3s   
+  [###############----------]  87000/140000  fastmap_nn_b              graph 6215/10000   75.5s elapsed  ETA  46.0s   
+  [###############----------]  87500/140000  graph2vec_pure            graph 6250/10000   75.9s elapsed  ETA  45.5s   
+  [###############----------]  88000/140000  node2vec_pure             graph 6286/10000   76.3s elapsed  ETA  45.1s   
+  [###############----------]  88500/140000  fastmap_arrows_only       graph 6322/10000   76.8s elapsed  ETA  44.7s   
+  [###############----------]  89000/140000  fastmap_nn                graph 6358/10000   77.1s elapsed  ETA  44.2s   
+  [###############----------]  89500/140000  deepwalk_pure             graph 6393/10000   77.6s elapsed  ETA  43.8s   
+  [################---------]  90000/140000  fastmap_nn_walk_local     graph 6429/10000   78.1s elapsed  ETA  43.4s   
+  [################---------]  90500/140000  fastmap_nn_b              graph 6465/10000   78.6s elapsed  ETA  43.0s   
+  [################---------]  91000/140000  graph2vec_pure            graph 6500/10000   79.0s elapsed  ETA  42.5s   
+  [################---------]  91500/140000  node2vec_pure             graph 6536/10000   79.5s elapsed  ETA  42.1s   
+  [################---------]  92000/140000  fastmap_arrows_only       graph 6572/10000   80.0s elapsed  ETA  41.8s   
+  [################---------]  92500/140000  fastmap_nn                graph 6608/10000   80.6s elapsed  ETA  41.4s   
+  [################---------]  93000/140000  deepwalk_pure             graph 6643/10000   81.0s elapsed  ETA  40.9s   
+  [################---------]  93500/140000  fastmap_nn_walk_local     graph 6679/10000   81.4s elapsed  ETA  40.5s   
+  [################---------]  94000/140000  fastmap_nn_b              graph 6715/10000   81.9s elapsed  ETA  40.1s   
+  [################---------]  94500/140000  graph2vec_pure            graph 6750/10000   82.5s elapsed  ETA  39.7s   
+  [################---------]  95000/140000  node2vec_pure             graph 6786/10000   83.0s elapsed  ETA  39.3s   
+  [#################--------]  95500/140000  fastmap_arrows_only       graph 6822/10000   83.4s elapsed  ETA  38.9s   
+  [#################--------]  96000/140000  fastmap_nn                graph 6858/10000   83.7s elapsed  ETA  38.4s   
+  [#################--------]  96500/140000  deepwalk_pure             graph 6893/10000   84.2s elapsed  ETA  38.0s   
+  [#################--------]  97000/140000  fastmap_nn_walk_local     graph 6929/10000   84.7s elapsed  ETA  37.5s   
+  [#################--------]  97500/140000  fastmap_nn_b              graph 6965/10000   85.2s elapsed  ETA  37.1s   
+  [#################--------]  98000/140000  graph2vec_pure            graph 7000/10000   85.6s elapsed  ETA  36.7s   
+  [#################--------]  98500/140000  node2vec_pure             graph 7036/10000   86.1s elapsed  ETA  36.3s   
+  [#################--------]  99000/140000  fastmap_arrows_only       graph 7072/10000   86.5s elapsed  ETA  35.8s   
+  [#################--------]  99500/140000  fastmap_nn                graph 7108/10000   87.0s elapsed  ETA  35.4s   
+  [#################--------] 100000/140000  deepwalk_pure             graph 7143/10000   87.5s elapsed  ETA  35.0s   
+  [#################--------] 100500/140000  fastmap_nn_walk_local     graph 7179/10000   87.8s elapsed  ETA  34.5s   
+  [##################-------] 101000/140000  fastmap_nn_b              graph 7215/10000   88.5s elapsed  ETA  34.2s   
+  [##################-------] 101500/140000  graph2vec_pure            graph 7250/10000   89.0s elapsed  ETA  33.8s   
+  [##################-------] 102000/140000  node2vec_pure             graph 7286/10000   89.5s elapsed  ETA  33.3s   
+  [##################-------] 102500/140000  fastmap_arrows_only       graph 7322/10000   90.0s elapsed  ETA  32.9s   
+  [##################-------] 103000/140000  fastmap_nn                graph 7358/10000   90.3s elapsed  ETA  32.5s   
+  [##################-------] 103500/140000  deepwalk_pure             graph 7393/10000   90.8s elapsed  ETA  32.0s   
+  [##################-------] 104000/140000  fastmap_nn_walk_local     graph 7429/10000   91.3s elapsed  ETA  31.6s   
+  [##################-------] 104500/140000  fastmap_nn_b              graph 7465/10000   91.8s elapsed  ETA  31.2s   
+  [##################-------] 105000/140000  graph2vec_pure            graph 7500/10000   92.2s elapsed  ETA  30.7s   
+  [##################-------] 105500/140000  node2vec_pure             graph 7536/10000   92.6s elapsed  ETA  30.3s   
+  [##################-------] 106000/140000  fastmap_arrows_only       graph 7572/10000   93.1s elapsed  ETA  29.9s   
+  [###################------] 106500/140000  fastmap_nn                graph 7608/10000   93.5s elapsed  ETA  29.4s   
+  [###################------] 107000/140000  deepwalk_pure             graph 7643/10000   94.0s elapsed  ETA  29.0s   
+  [###################------] 107500/140000  fastmap_nn_walk_local     graph 7679/10000   94.4s elapsed  ETA  28.5s   
+  [###################------] 108000/140000  fastmap_nn_b              graph 7715/10000   94.9s elapsed  ETA  28.1s   
+  [###################------] 108500/140000  graph2vec_pure            graph 7750/10000   95.4s elapsed  ETA  27.7s   
+  [###################------] 109000/140000  node2vec_pure             graph 7786/10000   95.9s elapsed  ETA  27.3s   
+  [###################------] 109500/140000  fastmap_arrows_only       graph 7822/10000   96.4s elapsed  ETA  26.9s   
+  [###################------] 110000/140000  fastmap_nn                graph 7858/10000   96.9s elapsed  ETA  26.4s   
+  [###################------] 110500/140000  deepwalk_pure             graph 7893/10000   97.3s elapsed  ETA  26.0s   
+  [###################------] 111000/140000  fastmap_nn_walk_local     graph 7929/10000   97.8s elapsed  ETA  25.6s   
+  [###################------] 111500/140000  fastmap_nn_b              graph 7965/10000   98.4s elapsed  ETA  25.2s   
+  [####################-----] 112000/140000  graph2vec_pure            graph 8000/10000   98.8s elapsed  ETA  24.7s   
+  [####################-----] 112500/140000  node2vec_pure             graph 8036/10000   99.3s elapsed  ETA  24.3s   
+  [####################-----] 113000/140000  fastmap_arrows_only       graph 8072/10000   99.7s elapsed  ETA  23.8s   
+  [####################-----] 113500/140000  fastmap_nn                graph 8108/10000  100.2s elapsed  ETA  23.4s   
+  [####################-----] 114000/140000  deepwalk_pure             graph 8143/10000  100.7s elapsed  ETA  23.0s   
+  [####################-----] 114500/140000  fastmap_nn_walk_local     graph 8179/10000  101.0s elapsed  ETA  22.5s   
+  [####################-----] 115000/140000  fastmap_nn_b              graph 8215/10000  101.5s elapsed  ETA  22.1s   
+  [####################-----] 115500/140000  graph2vec_pure            graph 8250/10000  101.9s elapsed  ETA  21.6s   
+  [####################-----] 116000/140000  node2vec_pure             graph 8286/10000  102.4s elapsed  ETA  21.2s   
+  [####################-----] 116500/140000  fastmap_arrows_only       graph 8322/10000  102.8s elapsed  ETA  20.7s   
+  [####################-----] 117000/140000  fastmap_nn                graph 8358/10000  103.2s elapsed  ETA  20.3s   
+Exception ignored in: 'gensim.models.word2vec_inner.our_dot_float'
+  [####################-----] 117500/140000  deepwalk_pure             graph 8393/10000  103.7s elapsed  ETA  19.9s   
+  [#####################----] 118000/140000  fastmap_nn_walk_local     graph 8429/10000  104.2s elapsed  ETA  19.4s   
+  [#####################----] 118500/140000  fastmap_nn_b              graph 8465/10000  104.7s elapsed  ETA  19.0s   
+  [#####################----] 119000/140000  graph2vec_pure            graph 8500/10000  105.0s elapsed  ETA  18.5s   
+  [#####################----] 119500/140000  node2vec_pure             graph 8536/10000  105.5s elapsed  ETA  18.1s   
+  [#####################----] 120000/140000  fastmap_arrows_only       graph 8572/10000  106.0s elapsed  ETA  17.7s   
+  [#####################----] 120500/140000  fastmap_nn                graph 8608/10000  106.5s elapsed  ETA  17.2s   
+  [#####################----] 121000/140000  deepwalk_pure             graph 8643/10000  107.0s elapsed  ETA  16.8s   
+  [#####################----] 121500/140000  fastmap_nn_walk_local     graph 8679/10000  107.3s elapsed  ETA  16.3s   
+  [#####################----] 122000/140000  fastmap_nn_b              graph 8715/10000  107.8s elapsed  ETA  15.9s   
+  [#####################----] 122500/140000  graph2vec_pure            graph 8750/10000  108.5s elapsed  ETA  15.5s   
+  [#####################----] 123000/140000  node2vec_pure             graph 8786/10000  109.0s elapsed  ETA  15.1s   
+  [######################---] 123500/140000  fastmap_arrows_only       graph 8822/10000  109.5s elapsed  ETA  14.6s   
+  [######################---] 124000/140000  fastmap_nn                graph 8858/10000  109.8s elapsed  ETA  14.2s   
+  [######################---] 124500/140000  deepwalk_pure             graph 8893/10000  110.3s elapsed  ETA  13.7s   
+  [######################---] 125000/140000  fastmap_nn_walk_local     graph 8929/10000  110.8s elapsed  ETA  13.3s   
+  [######################---] 125500/140000  fastmap_nn_b              graph 8965/10000  111.3s elapsed  ETA  12.9s   
+  [######################---] 126000/140000  graph2vec_pure            graph 9000/10000  111.7s elapsed  ETA  12.4s   
+  [######################---] 126500/140000  node2vec_pure             graph 9036/10000  112.1s elapsed  ETA  12.0s   
+  [######################---] 127000/140000  fastmap_arrows_only       graph 9072/10000  112.6s elapsed  ETA  11.5s   
+  [######################---] 127500/140000  fastmap_nn                graph 9108/10000  113.1s elapsed  ETA  11.1s   
+  [######################---] 128000/140000  deepwalk_pure             graph 9143/10000  113.7s elapsed  ETA  10.7s   
+  [######################---] 128500/140000  fastmap_nn_walk_local     graph 9179/10000  114.0s elapsed  ETA  10.2s   
+  [#######################--] 129000/140000  fastmap_nn_b              graph 9215/10000  114.6s elapsed  ETA   9.8s   
+  [#######################--] 129500/140000  graph2vec_pure            graph 9250/10000  115.1s elapsed  ETA   9.3s   
+  [#######################--] 130000/140000  node2vec_pure             graph 9286/10000  115.7s elapsed  ETA   8.9s   
+  [#######################--] 130500/140000  fastmap_arrows_only       graph 9322/10000  116.2s elapsed  ETA   8.5s   
+  [#######################--] 131000/140000  fastmap_nn                graph 9358/10000  116.6s elapsed  ETA   8.0s   
+  [#######################--] 131500/140000  deepwalk_pure             graph 9393/10000  117.2s elapsed  ETA   7.6s   
+  [#######################--] 132000/140000  fastmap_nn_walk_local     graph 9429/10000  117.7s elapsed  ETA   7.1s   
+  [#######################--] 132500/140000  fastmap_nn_b              graph 9465/10000  118.1s elapsed  ETA   6.7s   
+  [#######################--] 133000/140000  graph2vec_pure            graph 9500/10000  118.5s elapsed  ETA   6.2s   
+  [#######################--] 133500/140000  node2vec_pure             graph 9536/10000  119.0s elapsed  ETA   5.8s   
+  [#######################--] 134000/140000  fastmap_arrows_only       graph 9572/10000  119.6s elapsed  ETA   5.4s   
+  [########################-] 134500/140000  fastmap_nn                graph 9608/10000  120.0s elapsed  ETA   4.9s   
+  [########################-] 135000/140000  deepwalk_pure             graph 9643/10000  120.5s elapsed  ETA   4.5s   
+  [########################-] 135500/140000  fastmap_nn_walk_local     graph 9679/10000  120.8s elapsed  ETA   4.0s   
+  [########################-] 136000/140000  fastmap_nn_b              graph 9715/10000  121.3s elapsed  ETA   3.6s   
+  [########################-] 136500/140000  graph2vec_pure            graph 9750/10000  121.8s elapsed  ETA   3.1s   
+  [########################-] 137000/140000  node2vec_pure             graph 9786/10000  122.4s elapsed  ETA   2.7s   
+  [########################-] 137500/140000  fastmap_arrows_only       graph 9822/10000  122.8s elapsed  ETA   2.2s   
+  [########################-] 138000/140000  fastmap_nn                graph 9858/10000  123.3s elapsed  ETA   1.8s   
+  [########################-] 138500/140000  deepwalk_pure             graph 9893/10000  123.8s elapsed  ETA   1.3s   
+  [########################-] 139000/140000  fastmap_nn_walk_local     graph 9929/10000  124.3s elapsed  ETA   0.9s   
+  [########################-] 139500/140000  fastmap_nn_b              graph 9965/10000  124.8s elapsed  ETA   0.4s   
+  [#########################] 140000/140000  graph2vec_pure            graph 10000/10000  125.2s elapsed  ETA   0.0s   
+  [#########################] 140000/140000  done  125.2s total                              
+[3/3] Training & evaluating 4 classifier(s) x 10 seed(s) = 40 run(s)...
+  [-------------------------]  1/40  random_forest         seed 42   87.9s elapsed  ETA   0.0s   
+  [#------------------------]  2/40  random_forest         seed 43  162.9s elapsed  ETA 3094.5s   
+  [#------------------------]  3/40  random_forest         seed 44  234.0s elapsed  ETA 2886.6s   
+  [##-----------------------]  4/40  random_forest         seed 45  304.8s elapsed  ETA 2743.6s   
+  [###----------------------]  5/40  random_forest         seed 46  374.7s elapsed  ETA 2622.7s   
+  [###----------------------]  6/40  random_forest         seed 47  432.6s elapsed  ETA 2451.6s   
+  [####---------------------]  7/40  random_forest         seed 48  490.1s elapsed  ETA 2310.5s   
+  [#####--------------------]  8/40  random_forest         seed 49  542.3s elapsed  ETA 2169.3s   
+  [#####--------------------]  9/40  random_forest         seed 50  591.1s elapsed  ETA 2036.0s   
+  [######-------------------] 10/40  random_forest         seed 51  636.3s elapsed  ETA 1909.0s   
+  [######-------------------] 11/40  svm_rbf               seed 42  644.4s elapsed  ETA 1698.9s   
+  [#######------------------] 12/40  svm_rbf               seed 43  652.5s elapsed  ETA 1522.5s   
+  [########-----------------] 13/40  svm_rbf               seed 44  660.7s elapsed  ETA 1372.1s   
+  [########-----------------] 14/40  svm_rbf               seed 45  668.8s elapsed  ETA 1242.0s   
+  [#########----------------] 15/40  svm_rbf               seed 46  676.9s elapsed  ETA 1128.2s   
+  [##########---------------] 16/40  svm_rbf               seed 47  685.1s elapsed  ETA 1027.6s   
+  [##########---------------] 17/40  svm_rbf               seed 48  693.3s elapsed  ETA 937.9s   
+  [###########--------------] 18/40  svm_rbf               seed 49  701.3s elapsed  ETA 857.2s   
+  [###########--------------] 19/40  svm_rbf               seed 50  709.4s elapsed  ETA 784.0s   
+  [############-------------] 20/40  svm_rbf               seed 51  717.5s elapsed  ETA 717.5s   
+  [#############------------] 21/40  logistic_regression   seed 42  718.5s elapsed  ETA 650.1s   
+  [#############------------] 22/40  logistic_regression   seed 43  719.5s elapsed  ETA 588.7s   
+  [##############-----------] 23/40  logistic_regression   seed 44  720.5s elapsed  ETA 532.5s   
+  [###############----------] 24/40  logistic_regression   seed 45  721.5s elapsed  ETA 481.0s   
+  [###############----------] 25/40  logistic_regression   seed 46  722.5s elapsed  ETA 433.5s   
+  [################---------] 26/40  logistic_regression   seed 47  723.5s elapsed  ETA 389.6s   
+  [################---------] 27/40  logistic_regression   seed 48  724.5s elapsed  ETA 348.8s   
+  [#################--------] 28/40  logistic_regression   seed 49  725.5s elapsed  ETA 310.9s   
+  [##################-------] 29/40  logistic_regression   seed 50  726.5s elapsed  ETA 275.6s   
+  [##################-------] 30/40  logistic_regression   seed 51  727.4s elapsed  ETA 242.5s   
+  [###################------] 31/40  mlp                   seed 42  747.7s elapsed  ETA 217.1s   
+  [####################-----] 32/40  mlp                   seed 43  768.5s elapsed  ETA 192.1s   
+  [####################-----] 33/40  mlp                   seed 44  789.9s elapsed  ETA 167.6s   
+  [#####################----] 34/40  mlp                   seed 45  810.2s elapsed  ETA 143.0s   
+  [#####################----] 35/40  mlp                   seed 46  831.1s elapsed  ETA 118.7s   
+  [######################---] 36/40  mlp                   seed 47  852.8s elapsed  ETA  94.8s   
+  [#######################--] 37/40  mlp                   seed 48  874.0s elapsed  ETA  70.9s   
+  [#######################--] 38/40  mlp                   seed 49  895.1s elapsed  ETA  47.1s   
+  [########################-] 39/40  mlp                   seed 50  916.1s elapsed  ETA  23.5s   
+  [#########################] 40/40  mlp                   seed 51  937.8s elapsed  ETA   0.0s   
+Wrote graph-level features to papers/results/main/fastmap_features.csv
+Wrote embedding comparison to papers/results/main/classifier_results.csv
+Wrote per-sample predictions to papers/results/main/classifier_predictions.csv
+Wrote aggregated statistics (10 seeds) to papers/results/main/classifier_results_stats.csv
+vertex_cover | fastmap_only + random_forest: accuracy=0.875 +/- 0.007 (95% CI +/-0.005), f1=0.891 +/- 0.007
+independent_set | fastmap_only + random_forest: accuracy=0.888 +/- 0.007 (95% CI +/-0.005), f1=0.902 +/- 0.006
+dominating_set | fastmap_only + random_forest: accuracy=0.942 +/- 0.005 (95% CI +/-0.003), f1=0.952 +/- 0.004
+clique | fastmap_only + random_forest: accuracy=0.906 +/- 0.007 (95% CI +/-0.005), f1=0.919 +/- 0.007
+vertex_cover | fastmap_nn + random_forest: accuracy=0.822 +/- 0.010 (95% CI +/-0.007), f1=0.843 +/- 0.010
+independent_set | fastmap_nn + random_forest: accuracy=0.825 +/- 0.008 (95% CI +/-0.006), f1=0.845 +/- 0.009
+dominating_set | fastmap_nn + random_forest: accuracy=0.915 +/- 0.006 (95% CI +/-0.004), f1=0.930 +/- 0.005
+clique | fastmap_nn + random_forest: accuracy=0.865 +/- 0.007 (95% CI +/-0.005), f1=0.884 +/- 0.007
+vertex_cover | fastmap_nn_a + random_forest: accuracy=0.879 +/- 0.009 (95% CI +/-0.007), f1=0.894 +/- 0.009
+independent_set | fastmap_nn_a + random_forest: accuracy=0.898 +/- 0.007 (95% CI +/-0.005), f1=0.911 +/- 0.007
+dominating_set | fastmap_nn_a + random_forest: accuracy=0.948 +/- 0.006 (95% CI +/-0.004), f1=0.957 +/- 0.005
+clique | fastmap_nn_a + random_forest: accuracy=0.915 +/- 0.008 (95% CI +/-0.005), f1=0.927 +/- 0.007
+vertex_cover | fastmap_nn_b + random_forest: accuracy=0.904 +/- 0.010 (95% CI +/-0.007), f1=0.917 +/- 0.009
+independent_set | fastmap_nn_b + random_forest: accuracy=0.911 +/- 0.008 (95% CI +/-0.005), f1=0.923 +/- 0.007
+dominating_set | fastmap_nn_b + random_forest: accuracy=0.946 +/- 0.004 (95% CI +/-0.003), f1=0.955 +/- 0.003
+clique | fastmap_nn_b + random_forest: accuracy=0.924 +/- 0.006 (95% CI +/-0.004), f1=0.935 +/- 0.005
+vertex_cover | fastmap_shuffled_nn_b + random_forest: accuracy=0.888 +/- 0.009 (95% CI +/-0.006), f1=0.903 +/- 0.008
+independent_set | fastmap_shuffled_nn_b + random_forest: accuracy=0.894 +/- 0.006 (95% CI +/-0.004), f1=0.908 +/- 0.005
+dominating_set | fastmap_shuffled_nn_b + random_forest: accuracy=0.939 +/- 0.006 (95% CI +/-0.005), f1=0.950 +/- 0.005
+clique | fastmap_shuffled_nn_b + random_forest: accuracy=0.916 +/- 0.007 (95% CI +/-0.005), f1=0.928 +/- 0.006
+vertex_cover | fastmap_arrows_only + random_forest: accuracy=0.693 +/- 0.026 (95% CI +/-0.019), f1=0.720 +/- 0.031
+independent_set | fastmap_arrows_only + random_forest: accuracy=0.691 +/- 0.021 (95% CI +/-0.015), f1=0.717 +/- 0.028
+dominating_set | fastmap_arrows_only + random_forest: accuracy=0.798 +/- 0.013 (95% CI +/-0.010), f1=0.836 +/- 0.012
+clique | fastmap_arrows_only + random_forest: accuracy=0.735 +/- 0.015 (95% CI +/-0.011), f1=0.766 +/- 0.019
+vertex_cover | fastmap_nn_walk + random_forest: accuracy=0.811 +/- 0.016 (95% CI +/-0.011), f1=0.822 +/- 0.018
+independent_set | fastmap_nn_walk + random_forest: accuracy=0.813 +/- 0.014 (95% CI +/-0.010), f1=0.824 +/- 0.016
+dominating_set | fastmap_nn_walk + random_forest: accuracy=0.887 +/- 0.011 (95% CI +/-0.008), f1=0.907 +/- 0.009
+clique | fastmap_nn_walk + random_forest: accuracy=0.856 +/- 0.008 (95% CI +/-0.005), f1=0.874 +/- 0.009
+vertex_cover | fastmap_nn_walk_local + random_forest: accuracy=0.869 +/- 0.013 (95% CI +/-0.009), f1=0.884 +/- 0.013
+independent_set | fastmap_nn_walk_local + random_forest: accuracy=0.876 +/- 0.015 (95% CI +/-0.011), f1=0.888 +/- 0.015
+dominating_set | fastmap_nn_walk_local + random_forest: accuracy=0.936 +/- 0.008 (95% CI +/-0.006), f1=0.948 +/- 0.006
+clique | fastmap_nn_walk_local + random_forest: accuracy=0.907 +/- 0.007 (95% CI +/-0.005), f1=0.920 +/- 0.007
+vertex_cover | graph_stats + random_forest: accuracy=0.917 +/- 0.011 (95% CI +/-0.008), f1=0.929 +/- 0.010
+independent_set | graph_stats + random_forest: accuracy=0.918 +/- 0.007 (95% CI +/-0.005), f1=0.930 +/- 0.006
+dominating_set | graph_stats + random_forest: accuracy=0.955 +/- 0.006 (95% CI +/-0.004), f1=0.962 +/- 0.005
+clique | graph_stats + random_forest: accuracy=0.936 +/- 0.006 (95% CI +/-0.004), f1=0.946 +/- 0.005
+vertex_cover | node2vec_pure + random_forest: accuracy=0.887 +/- 0.011 (95% CI +/-0.008), f1=0.902 +/- 0.010
+independent_set | node2vec_pure + random_forest: accuracy=0.889 +/- 0.007 (95% CI +/-0.005), f1=0.904 +/- 0.007
+dominating_set | node2vec_pure + random_forest: accuracy=0.940 +/- 0.004 (95% CI +/-0.003), f1=0.950 +/- 0.003
+clique | node2vec_pure + random_forest: accuracy=0.913 +/- 0.005 (95% CI +/-0.004), f1=0.925 +/- 0.005
+vertex_cover | node2vec_nn_b + random_forest: accuracy=0.898 +/- 0.012 (95% CI +/-0.008), f1=0.913 +/- 0.010
+independent_set | node2vec_nn_b + random_forest: accuracy=0.903 +/- 0.013 (95% CI +/-0.010), f1=0.916 +/- 0.012
+dominating_set | node2vec_nn_b + random_forest: accuracy=0.945 +/- 0.007 (95% CI +/-0.005), f1=0.954 +/- 0.005
+clique | node2vec_nn_b + random_forest: accuracy=0.920 +/- 0.006 (95% CI +/-0.004), f1=0.932 +/- 0.006
+vertex_cover | deepwalk_pure + random_forest: accuracy=0.867 +/- 0.006 (95% CI +/-0.004), f1=0.883 +/- 0.006
+independent_set | deepwalk_pure + random_forest: accuracy=0.878 +/- 0.007 (95% CI +/-0.005), f1=0.894 +/- 0.007
+dominating_set | deepwalk_pure + random_forest: accuracy=0.937 +/- 0.006 (95% CI +/-0.004), f1=0.948 +/- 0.005
+clique | deepwalk_pure + random_forest: accuracy=0.895 +/- 0.009 (95% CI +/-0.006), f1=0.910 +/- 0.008
+vertex_cover | deepwalk_nn_b + random_forest: accuracy=0.887 +/- 0.009 (95% CI +/-0.006), f1=0.902 +/- 0.009
+independent_set | deepwalk_nn_b + random_forest: accuracy=0.896 +/- 0.009 (95% CI +/-0.007), f1=0.909 +/- 0.009
+dominating_set | deepwalk_nn_b + random_forest: accuracy=0.940 +/- 0.005 (95% CI +/-0.004), f1=0.950 +/- 0.004
+clique | deepwalk_nn_b + random_forest: accuracy=0.914 +/- 0.006 (95% CI +/-0.004), f1=0.926 +/- 0.006
+vertex_cover | graph2vec_pure + random_forest: accuracy=0.908 +/- 0.012 (95% CI +/-0.009), f1=0.921 +/- 0.011
+independent_set | graph2vec_pure + random_forest: accuracy=0.911 +/- 0.013 (95% CI +/-0.009), f1=0.923 +/- 0.011
+dominating_set | graph2vec_pure + random_forest: accuracy=0.946 +/- 0.005 (95% CI +/-0.003), f1=0.955 +/- 0.004
+clique | graph2vec_pure + random_forest: accuracy=0.920 +/- 0.007 (95% CI +/-0.005), f1=0.932 +/- 0.006
+vertex_cover | fastmap_only + svm_rbf: accuracy=0.891 +/- 0.007 (95% CI +/-0.005), f1=0.908 +/- 0.006
+independent_set | fastmap_only + svm_rbf: accuracy=0.894 +/- 0.012 (95% CI +/-0.008), f1=0.910 +/- 0.010
+dominating_set | fastmap_only + svm_rbf: accuracy=0.933 +/- 0.003 (95% CI +/-0.002), f1=0.944 +/- 0.003
+clique | fastmap_only + svm_rbf: accuracy=0.904 +/- 0.008 (95% CI +/-0.006), f1=0.919 +/- 0.007
+vertex_cover | fastmap_nn + svm_rbf: accuracy=0.817 +/- 0.006 (95% CI +/-0.005), f1=0.840 +/- 0.007
+independent_set | fastmap_nn + svm_rbf: accuracy=0.817 +/- 0.009 (95% CI +/-0.006), f1=0.842 +/- 0.010
+dominating_set | fastmap_nn + svm_rbf: accuracy=0.902 +/- 0.008 (95% CI +/-0.006), f1=0.918 +/- 0.007
+clique | fastmap_nn + svm_rbf: accuracy=0.853 +/- 0.005 (95% CI +/-0.004), f1=0.877 +/- 0.006
+vertex_cover | fastmap_nn_a + svm_rbf: accuracy=0.886 +/- 0.008 (95% CI +/-0.006), f1=0.903 +/- 0.007
+independent_set | fastmap_nn_a + svm_rbf: accuracy=0.892 +/- 0.006 (95% CI +/-0.005), f1=0.908 +/- 0.005
+dominating_set | fastmap_nn_a + svm_rbf: accuracy=0.930 +/- 0.006 (95% CI +/-0.005), f1=0.942 +/- 0.005
+clique | fastmap_nn_a + svm_rbf: accuracy=0.907 +/- 0.008 (95% CI +/-0.006), f1=0.922 +/- 0.007
+vertex_cover | fastmap_nn_b + svm_rbf: accuracy=0.905 +/- 0.008 (95% CI +/-0.006), f1=0.919 +/- 0.007
+independent_set | fastmap_nn_b + svm_rbf: accuracy=0.906 +/- 0.009 (95% CI +/-0.006), f1=0.920 +/- 0.008
+dominating_set | fastmap_nn_b + svm_rbf: accuracy=0.944 +/- 0.006 (95% CI +/-0.004), f1=0.953 +/- 0.005
+clique | fastmap_nn_b + svm_rbf: accuracy=0.917 +/- 0.006 (95% CI +/-0.004), f1=0.930 +/- 0.005
+vertex_cover | fastmap_shuffled_nn_b + svm_rbf: accuracy=0.888 +/- 0.005 (95% CI +/-0.004), f1=0.904 +/- 0.005
+independent_set | fastmap_shuffled_nn_b + svm_rbf: accuracy=0.891 +/- 0.006 (95% CI +/-0.004), f1=0.907 +/- 0.006
+dominating_set | fastmap_shuffled_nn_b + svm_rbf: accuracy=0.929 +/- 0.008 (95% CI +/-0.006), f1=0.940 +/- 0.007
+clique | fastmap_shuffled_nn_b + svm_rbf: accuracy=0.909 +/- 0.007 (95% CI +/-0.005), f1=0.923 +/- 0.005
+vertex_cover | fastmap_arrows_only + svm_rbf: accuracy=0.682 +/- 0.016 (95% CI +/-0.011), f1=0.698 +/- 0.024
+independent_set | fastmap_arrows_only + svm_rbf: accuracy=0.683 +/- 0.018 (95% CI +/-0.013), f1=0.697 +/- 0.026
+dominating_set | fastmap_arrows_only + svm_rbf: accuracy=0.794 +/- 0.011 (95% CI +/-0.008), f1=0.831 +/- 0.009
+clique | fastmap_arrows_only + svm_rbf: accuracy=0.734 +/- 0.013 (95% CI +/-0.009), f1=0.760 +/- 0.018
+vertex_cover | fastmap_nn_walk + svm_rbf: accuracy=0.829 +/- 0.009 (95% CI +/-0.007), f1=0.851 +/- 0.009
+independent_set | fastmap_nn_walk + svm_rbf: accuracy=0.835 +/- 0.007 (95% CI +/-0.005), f1=0.858 +/- 0.007
+dominating_set | fastmap_nn_walk + svm_rbf: accuracy=0.906 +/- 0.007 (95% CI +/-0.005), f1=0.920 +/- 0.006
+clique | fastmap_nn_walk + svm_rbf: accuracy=0.837 +/- 0.008 (95% CI +/-0.006), f1=0.859 +/- 0.008
+vertex_cover | fastmap_nn_walk_local + svm_rbf: accuracy=0.894 +/- 0.010 (95% CI +/-0.007), f1=0.907 +/- 0.009
+independent_set | fastmap_nn_walk_local + svm_rbf: accuracy=0.894 +/- 0.010 (95% CI +/-0.007), f1=0.907 +/- 0.009
+dominating_set | fastmap_nn_walk_local + svm_rbf: accuracy=0.938 +/- 0.009 (95% CI +/-0.006), f1=0.947 +/- 0.008
+clique | fastmap_nn_walk_local + svm_rbf: accuracy=0.929 +/- 0.007 (95% CI +/-0.005), f1=0.940 +/- 0.006
+vertex_cover | graph_stats + svm_rbf: accuracy=0.926 +/- 0.008 (95% CI +/-0.006), f1=0.937 +/- 0.007
+independent_set | graph_stats + svm_rbf: accuracy=0.927 +/- 0.009 (95% CI +/-0.006), f1=0.938 +/- 0.008
+dominating_set | graph_stats + svm_rbf: accuracy=0.957 +/- 0.007 (95% CI +/-0.005), f1=0.964 +/- 0.006
+clique | graph_stats + svm_rbf: accuracy=0.940 +/- 0.006 (95% CI +/-0.004), f1=0.949 +/- 0.005
+vertex_cover | node2vec_pure + svm_rbf: accuracy=0.878 +/- 0.012 (95% CI +/-0.009), f1=0.896 +/- 0.011
+independent_set | node2vec_pure + svm_rbf: accuracy=0.879 +/- 0.011 (95% CI +/-0.008), f1=0.896 +/- 0.010
+dominating_set | node2vec_pure + svm_rbf: accuracy=0.934 +/- 0.006 (95% CI +/-0.004), f1=0.945 +/- 0.005
+clique | node2vec_pure + svm_rbf: accuracy=0.900 +/- 0.008 (95% CI +/-0.006), f1=0.916 +/- 0.008
+vertex_cover | node2vec_nn_b + svm_rbf: accuracy=0.907 +/- 0.009 (95% CI +/-0.007), f1=0.921 +/- 0.008
+independent_set | node2vec_nn_b + svm_rbf: accuracy=0.910 +/- 0.008 (95% CI +/-0.006), f1=0.924 +/- 0.007
+dominating_set | node2vec_nn_b + svm_rbf: accuracy=0.938 +/- 0.005 (95% CI +/-0.003), f1=0.948 +/- 0.004
+clique | node2vec_nn_b + svm_rbf: accuracy=0.912 +/- 0.008 (95% CI +/-0.006), f1=0.926 +/- 0.007
+vertex_cover | deepwalk_pure + svm_rbf: accuracy=0.860 +/- 0.012 (95% CI +/-0.009), f1=0.879 +/- 0.011
+independent_set | deepwalk_pure + svm_rbf: accuracy=0.866 +/- 0.013 (95% CI +/-0.009), f1=0.884 +/- 0.012
+dominating_set | deepwalk_pure + svm_rbf: accuracy=0.922 +/- 0.004 (95% CI +/-0.003), f1=0.935 +/- 0.003
+clique | deepwalk_pure + svm_rbf: accuracy=0.885 +/- 0.007 (95% CI +/-0.005), f1=0.902 +/- 0.006
+vertex_cover | deepwalk_nn_b + svm_rbf: accuracy=0.889 +/- 0.009 (95% CI +/-0.006), f1=0.905 +/- 0.008
+independent_set | deepwalk_nn_b + svm_rbf: accuracy=0.891 +/- 0.009 (95% CI +/-0.006), f1=0.907 +/- 0.008
+dominating_set | deepwalk_nn_b + svm_rbf: accuracy=0.940 +/- 0.007 (95% CI +/-0.005), f1=0.950 +/- 0.006
+clique | deepwalk_nn_b + svm_rbf: accuracy=0.910 +/- 0.005 (95% CI +/-0.004), f1=0.924 +/- 0.005
+vertex_cover | graph2vec_pure + svm_rbf: accuracy=0.910 +/- 0.011 (95% CI +/-0.008), f1=0.923 +/- 0.010
+independent_set | graph2vec_pure + svm_rbf: accuracy=0.911 +/- 0.010 (95% CI +/-0.007), f1=0.924 +/- 0.009
+dominating_set | graph2vec_pure + svm_rbf: accuracy=0.945 +/- 0.006 (95% CI +/-0.004), f1=0.954 +/- 0.005
+clique | graph2vec_pure + svm_rbf: accuracy=0.919 +/- 0.006 (95% CI +/-0.004), f1=0.931 +/- 0.005
+vertex_cover | fastmap_only + logistic_regression: accuracy=0.901 +/- 0.008 (95% CI +/-0.006), f1=0.916 +/- 0.007
+independent_set | fastmap_only + logistic_regression: accuracy=0.902 +/- 0.009 (95% CI +/-0.006), f1=0.916 +/- 0.007
+dominating_set | fastmap_only + logistic_regression: accuracy=0.943 +/- 0.007 (95% CI +/-0.005), f1=0.952 +/- 0.006
+clique | fastmap_only + logistic_regression: accuracy=0.905 +/- 0.006 (95% CI +/-0.004), f1=0.919 +/- 0.005
+vertex_cover | fastmap_nn + logistic_regression: accuracy=0.817 +/- 0.011 (95% CI +/-0.008), f1=0.840 +/- 0.011
+independent_set | fastmap_nn + logistic_regression: accuracy=0.817 +/- 0.010 (95% CI +/-0.008), f1=0.840 +/- 0.011
+dominating_set | fastmap_nn + logistic_regression: accuracy=0.910 +/- 0.005 (95% CI +/-0.004), f1=0.925 +/- 0.004
+clique | fastmap_nn + logistic_regression: accuracy=0.863 +/- 0.005 (95% CI +/-0.004), f1=0.884 +/- 0.006
+vertex_cover | fastmap_nn_a + logistic_regression: accuracy=0.900 +/- 0.006 (95% CI +/-0.004), f1=0.915 +/- 0.005
+independent_set | fastmap_nn_a + logistic_regression: accuracy=0.900 +/- 0.006 (95% CI +/-0.004), f1=0.915 +/- 0.005
+dominating_set | fastmap_nn_a + logistic_regression: accuracy=0.942 +/- 0.006 (95% CI +/-0.004), f1=0.951 +/- 0.005
+clique | fastmap_nn_a + logistic_regression: accuracy=0.903 +/- 0.006 (95% CI +/-0.004), f1=0.918 +/- 0.005
+vertex_cover | fastmap_nn_b + logistic_regression: accuracy=0.922 +/- 0.009 (95% CI +/-0.006), f1=0.934 +/- 0.008
+independent_set | fastmap_nn_b + logistic_regression: accuracy=0.921 +/- 0.008 (95% CI +/-0.006), f1=0.934 +/- 0.007
+dominating_set | fastmap_nn_b + logistic_regression: accuracy=0.952 +/- 0.005 (95% CI +/-0.004), f1=0.960 +/- 0.005
+clique | fastmap_nn_b + logistic_regression: accuracy=0.922 +/- 0.006 (95% CI +/-0.004), f1=0.934 +/- 0.005
+vertex_cover | fastmap_shuffled_nn_b + logistic_regression: accuracy=0.912 +/- 0.008 (95% CI +/-0.006), f1=0.925 +/- 0.007
+independent_set | fastmap_shuffled_nn_b + logistic_regression: accuracy=0.912 +/- 0.008 (95% CI +/-0.006), f1=0.926 +/- 0.007
+dominating_set | fastmap_shuffled_nn_b + logistic_regression: accuracy=0.942 +/- 0.006 (95% CI +/-0.004), f1=0.951 +/- 0.005
+clique | fastmap_shuffled_nn_b + logistic_regression: accuracy=0.927 +/- 0.007 (95% CI +/-0.005), f1=0.939 +/- 0.006
+vertex_cover | fastmap_arrows_only + logistic_regression: accuracy=0.685 +/- 0.011 (95% CI +/-0.008), f1=0.725 +/- 0.019
+independent_set | fastmap_arrows_only + logistic_regression: accuracy=0.685 +/- 0.012 (95% CI +/-0.009), f1=0.725 +/- 0.020
+dominating_set | fastmap_arrows_only + logistic_regression: accuracy=0.797 +/- 0.007 (95% CI +/-0.005), f1=0.829 +/- 0.007
+clique | fastmap_arrows_only + logistic_regression: accuracy=0.748 +/- 0.008 (95% CI +/-0.005), f1=0.785 +/- 0.011
+vertex_cover | fastmap_nn_walk + logistic_regression: accuracy=0.770 +/- 0.016 (95% CI +/-0.011), f1=0.801 +/- 0.017
+independent_set | fastmap_nn_walk + logistic_regression: accuracy=0.769 +/- 0.015 (95% CI +/-0.011), f1=0.801 +/- 0.017
+dominating_set | fastmap_nn_walk + logistic_regression: accuracy=0.870 +/- 0.006 (95% CI +/-0.004), f1=0.891 +/- 0.006
+clique | fastmap_nn_walk + logistic_regression: accuracy=0.783 +/- 0.015 (95% CI +/-0.011), f1=0.814 +/- 0.016
+vertex_cover | fastmap_nn_walk_local + logistic_regression: accuracy=0.823 +/- 0.011 (95% CI +/-0.008), f1=0.850 +/- 0.010
+independent_set | fastmap_nn_walk_local + logistic_regression: accuracy=0.828 +/- 0.008 (95% CI +/-0.006), f1=0.854 +/- 0.007
+dominating_set | fastmap_nn_walk_local + logistic_regression: accuracy=0.905 +/- 0.005 (95% CI +/-0.004), f1=0.921 +/- 0.005
+clique | fastmap_nn_walk_local + logistic_regression: accuracy=0.880 +/- 0.011 (95% CI +/-0.008), f1=0.899 +/- 0.009
+vertex_cover | graph_stats + logistic_regression: accuracy=0.926 +/- 0.006 (95% CI +/-0.004), f1=0.937 +/- 0.005
+independent_set | graph_stats + logistic_regression: accuracy=0.926 +/- 0.006 (95% CI +/-0.004), f1=0.937 +/- 0.005
+dominating_set | graph_stats + logistic_regression: accuracy=0.954 +/- 0.007 (95% CI +/-0.005), f1=0.962 +/- 0.006
+clique | graph_stats + logistic_regression: accuracy=0.943 +/- 0.005 (95% CI +/-0.003), f1=0.952 +/- 0.004
+vertex_cover | node2vec_pure + logistic_regression: accuracy=0.887 +/- 0.009 (95% CI +/-0.007), f1=0.903 +/- 0.009
+independent_set | node2vec_pure + logistic_regression: accuracy=0.888 +/- 0.009 (95% CI +/-0.006), f1=0.904 +/- 0.008
+dominating_set | node2vec_pure + logistic_regression: accuracy=0.943 +/- 0.005 (95% CI +/-0.003), f1=0.953 +/- 0.004
+clique | node2vec_pure + logistic_regression: accuracy=0.912 +/- 0.005 (95% CI +/-0.004), f1=0.925 +/- 0.005
+vertex_cover | node2vec_nn_b + logistic_regression: accuracy=0.919 +/- 0.007 (95% CI +/-0.005), f1=0.931 +/- 0.006
+independent_set | node2vec_nn_b + logistic_regression: accuracy=0.920 +/- 0.006 (95% CI +/-0.005), f1=0.932 +/- 0.006
+dominating_set | node2vec_nn_b + logistic_regression: accuracy=0.954 +/- 0.007 (95% CI +/-0.005), f1=0.961 +/- 0.006
+clique | node2vec_nn_b + logistic_regression: accuracy=0.929 +/- 0.006 (95% CI +/-0.004), f1=0.940 +/- 0.005
+vertex_cover | deepwalk_pure + logistic_regression: accuracy=0.861 +/- 0.011 (95% CI +/-0.008), f1=0.881 +/- 0.010
+independent_set | deepwalk_pure + logistic_regression: accuracy=0.862 +/- 0.013 (95% CI +/-0.009), f1=0.881 +/- 0.012
+dominating_set | deepwalk_pure + logistic_regression: accuracy=0.931 +/- 0.008 (95% CI +/-0.006), f1=0.942 +/- 0.007
+clique | deepwalk_pure + logistic_regression: accuracy=0.872 +/- 0.010 (95% CI +/-0.007), f1=0.891 +/- 0.008
+vertex_cover | deepwalk_nn_b + logistic_regression: accuracy=0.912 +/- 0.010 (95% CI +/-0.007), f1=0.926 +/- 0.008
+independent_set | deepwalk_nn_b + logistic_regression: accuracy=0.912 +/- 0.010 (95% CI +/-0.007), f1=0.925 +/- 0.009
+dominating_set | deepwalk_nn_b + logistic_regression: accuracy=0.949 +/- 0.005 (95% CI +/-0.004), f1=0.957 +/- 0.004
+clique | deepwalk_nn_b + logistic_regression: accuracy=0.927 +/- 0.006 (95% CI +/-0.004), f1=0.938 +/- 0.005
+vertex_cover | graph2vec_pure + logistic_regression: accuracy=0.901 +/- 0.010 (95% CI +/-0.007), f1=0.915 +/- 0.009
+independent_set | graph2vec_pure + logistic_regression: accuracy=0.902 +/- 0.009 (95% CI +/-0.006), f1=0.916 +/- 0.008
+dominating_set | graph2vec_pure + logistic_regression: accuracy=0.941 +/- 0.004 (95% CI +/-0.003), f1=0.951 +/- 0.004
+clique | graph2vec_pure + logistic_regression: accuracy=0.920 +/- 0.006 (95% CI +/-0.004), f1=0.932 +/- 0.005
+vertex_cover | fastmap_only + mlp: accuracy=0.883 +/- 0.008 (95% CI +/-0.006), f1=0.903 +/- 0.007
+independent_set | fastmap_only + mlp: accuracy=0.883 +/- 0.008 (95% CI +/-0.006), f1=0.902 +/- 0.007
+dominating_set | fastmap_only + mlp: accuracy=0.933 +/- 0.004 (95% CI +/-0.003), f1=0.944 +/- 0.003
+clique | fastmap_only + mlp: accuracy=0.900 +/- 0.009 (95% CI +/-0.006), f1=0.917 +/- 0.007
+vertex_cover | fastmap_nn + mlp: accuracy=0.817 +/- 0.007 (95% CI +/-0.005), f1=0.846 +/- 0.008
+independent_set | fastmap_nn + mlp: accuracy=0.819 +/- 0.012 (95% CI +/-0.008), f1=0.847 +/- 0.011
+dominating_set | fastmap_nn + mlp: accuracy=0.895 +/- 0.008 (95% CI +/-0.005), f1=0.914 +/- 0.007
+clique | fastmap_nn + mlp: accuracy=0.846 +/- 0.009 (95% CI +/-0.007), f1=0.872 +/- 0.008
+vertex_cover | fastmap_nn_a + mlp: accuracy=0.885 +/- 0.005 (95% CI +/-0.003), f1=0.904 +/- 0.004
+independent_set | fastmap_nn_a + mlp: accuracy=0.884 +/- 0.010 (95% CI +/-0.007), f1=0.903 +/- 0.008
+dominating_set | fastmap_nn_a + mlp: accuracy=0.937 +/- 0.007 (95% CI +/-0.005), f1=0.947 +/- 0.006
+clique | fastmap_nn_a + mlp: accuracy=0.904 +/- 0.010 (95% CI +/-0.007), f1=0.920 +/- 0.009
+vertex_cover | fastmap_nn_b + mlp: accuracy=0.913 +/- 0.008 (95% CI +/-0.006), f1=0.928 +/- 0.007
+independent_set | fastmap_nn_b + mlp: accuracy=0.917 +/- 0.010 (95% CI +/-0.007), f1=0.931 +/- 0.009
+dominating_set | fastmap_nn_b + mlp: accuracy=0.944 +/- 0.007 (95% CI +/-0.005), f1=0.954 +/- 0.005
+clique | fastmap_nn_b + mlp: accuracy=0.916 +/- 0.006 (95% CI +/-0.004), f1=0.930 +/- 0.005
+vertex_cover | fastmap_shuffled_nn_b + mlp: accuracy=0.898 +/- 0.009 (95% CI +/-0.007), f1=0.915 +/- 0.007
+independent_set | fastmap_shuffled_nn_b + mlp: accuracy=0.898 +/- 0.007 (95% CI +/-0.005), f1=0.915 +/- 0.006
+dominating_set | fastmap_shuffled_nn_b + mlp: accuracy=0.936 +/- 0.006 (95% CI +/-0.004), f1=0.947 +/- 0.005
+clique | fastmap_shuffled_nn_b + mlp: accuracy=0.913 +/- 0.008 (95% CI +/-0.005), f1=0.928 +/- 0.006
+vertex_cover | fastmap_arrows_only + mlp: accuracy=0.681 +/- 0.016 (95% CI +/-0.011), f1=0.725 +/- 0.025
+independent_set | fastmap_arrows_only + mlp: accuracy=0.683 +/- 0.014 (95% CI +/-0.010), f1=0.725 +/- 0.021
+dominating_set | fastmap_arrows_only + mlp: accuracy=0.775 +/- 0.013 (95% CI +/-0.009), f1=0.813 +/- 0.013
+clique | fastmap_arrows_only + mlp: accuracy=0.727 +/- 0.015 (95% CI +/-0.011), f1=0.771 +/- 0.016
+vertex_cover | fastmap_nn_walk + mlp: accuracy=0.817 +/- 0.010 (95% CI +/-0.007), f1=0.845 +/- 0.009
+independent_set | fastmap_nn_walk + mlp: accuracy=0.812 +/- 0.009 (95% CI +/-0.007), f1=0.842 +/- 0.006
+dominating_set | fastmap_nn_walk + mlp: accuracy=0.891 +/- 0.009 (95% CI +/-0.006), f1=0.910 +/- 0.007
+clique | fastmap_nn_walk + mlp: accuracy=0.837 +/- 0.009 (95% CI +/-0.007), f1=0.865 +/- 0.010
+vertex_cover | fastmap_nn_walk_local + mlp: accuracy=0.867 +/- 0.011 (95% CI +/-0.008), f1=0.889 +/- 0.009
+independent_set | fastmap_nn_walk_local + mlp: accuracy=0.871 +/- 0.012 (95% CI +/-0.008), f1=0.893 +/- 0.010
+dominating_set | fastmap_nn_walk_local + mlp: accuracy=0.910 +/- 0.006 (95% CI +/-0.004), f1=0.925 +/- 0.005
+clique | fastmap_nn_walk_local + mlp: accuracy=0.896 +/- 0.009 (95% CI +/-0.006), f1=0.914 +/- 0.006
+vertex_cover | graph_stats + mlp: accuracy=0.928 +/- 0.006 (95% CI +/-0.005), f1=0.940 +/- 0.005
+independent_set | graph_stats + mlp: accuracy=0.928 +/- 0.008 (95% CI +/-0.006), f1=0.940 +/- 0.006
+dominating_set | graph_stats + mlp: accuracy=0.952 +/- 0.005 (95% CI +/-0.003), f1=0.960 +/- 0.004
+clique | graph_stats + mlp: accuracy=0.939 +/- 0.007 (95% CI +/-0.005), f1=0.949 +/- 0.005
+vertex_cover | node2vec_pure + mlp: accuracy=0.863 +/- 0.008 (95% CI +/-0.006), f1=0.886 +/- 0.007
+independent_set | node2vec_pure + mlp: accuracy=0.870 +/- 0.010 (95% CI +/-0.007), f1=0.892 +/- 0.009
+dominating_set | node2vec_pure + mlp: accuracy=0.933 +/- 0.007 (95% CI +/-0.005), f1=0.945 +/- 0.006
+clique | node2vec_pure + mlp: accuracy=0.899 +/- 0.006 (95% CI +/-0.004), f1=0.916 +/- 0.005
+vertex_cover | node2vec_nn_b + mlp: accuracy=0.913 +/- 0.007 (95% CI +/-0.005), f1=0.927 +/- 0.005
+independent_set | node2vec_nn_b + mlp: accuracy=0.910 +/- 0.009 (95% CI +/-0.007), f1=0.926 +/- 0.007
+dominating_set | node2vec_nn_b + mlp: accuracy=0.942 +/- 0.005 (95% CI +/-0.004), f1=0.952 +/- 0.004
+clique | node2vec_nn_b + mlp: accuracy=0.910 +/- 0.007 (95% CI +/-0.005), f1=0.926 +/- 0.006
+vertex_cover | deepwalk_pure + mlp: accuracy=0.850 +/- 0.010 (95% CI +/-0.007), f1=0.876 +/- 0.008
+independent_set | deepwalk_pure + mlp: accuracy=0.856 +/- 0.013 (95% CI +/-0.009), f1=0.880 +/- 0.011
+dominating_set | deepwalk_pure + mlp: accuracy=0.923 +/- 0.007 (95% CI +/-0.005), f1=0.936 +/- 0.007
+clique | deepwalk_pure + mlp: accuracy=0.884 +/- 0.008 (95% CI +/-0.006), f1=0.903 +/- 0.007
+vertex_cover | deepwalk_nn_b + mlp: accuracy=0.899 +/- 0.009 (95% CI +/-0.007), f1=0.916 +/- 0.008
+independent_set | deepwalk_nn_b + mlp: accuracy=0.896 +/- 0.007 (95% CI +/-0.005), f1=0.913 +/- 0.005
+dominating_set | deepwalk_nn_b + mlp: accuracy=0.943 +/- 0.006 (95% CI +/-0.005), f1=0.953 +/- 0.005
+clique | deepwalk_nn_b + mlp: accuracy=0.916 +/- 0.006 (95% CI +/-0.004), f1=0.930 +/- 0.005
+vertex_cover | graph2vec_pure + mlp: accuracy=0.900 +/- 0.009 (95% CI +/-0.006), f1=0.916 +/- 0.008
+independent_set | graph2vec_pure + mlp: accuracy=0.900 +/- 0.007 (95% CI +/-0.005), f1=0.916 +/- 0.006
+dominating_set | graph2vec_pure + mlp: accuracy=0.942 +/- 0.006 (95% CI +/-0.005), f1=0.952 +/- 0.006
+clique | graph2vec_pure + mlp: accuracy=0.912 +/- 0.004 (95% CI +/-0.003), f1=0.927 +/- 0.004

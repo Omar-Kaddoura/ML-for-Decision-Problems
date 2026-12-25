@@ -12,8 +12,6 @@ from pathlib import Path
 import numpy as np
 
 warnings.filterwarnings("ignore", message="The `probability` parameter was deprecated", category=FutureWarning)
-warnings.filterwarnings("ignore", message="The default value of `init` will change", category=FutureWarning)
-warnings.filterwarnings("ignore", message="The `dissimilarity` parameter is deprecated", category=FutureWarning)
 
 try:
     import networkx as nx
@@ -21,7 +19,6 @@ try:
     from gensim.models.doc2vec import TaggedDocument
     from sklearn.ensemble import RandomForestClassifier
     from sklearn.linear_model import LogisticRegression
-    from sklearn.manifold import MDS
     from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
     from sklearn.model_selection import train_test_split
     from sklearn.neighbors import KNeighborsClassifier
@@ -536,6 +533,45 @@ def build_graph2vec_feature_rows(
     return vectors, elapsed
 
 
+# Inductive Graph2Vec: WL documents are built once per graph, but the Doc2Vec model is
+# fit inside each train/test split on the training graphs only. Test-graph vectors come
+# from infer_vector with the model frozen, so test graphs never shape the embedding space.
+_WL_DOCS: dict[str, list[str]] = {}
+_G2V_VECTOR_SIZE = 8
+_G2V_CACHE: dict[tuple, tuple[dict[str, np.ndarray], float]] = {}
+
+
+def inductive_graph2vec_vectors(
+    train_graphs: list[str],
+    test_graphs: list[str],
+    random_state: int,
+    infer_train: bool = False,
+) -> tuple[dict[str, np.ndarray], float]:
+    """infer_train=False: training graphs keep the vectors learned during fitting.
+    infer_train=True: training graphs are also re-embedded with infer_vector, so train and
+    test vectors come from the same procedure (no train/test distribution mismatch)."""
+    key = (tuple(sorted(train_graphs)), tuple(sorted(test_graphs)), random_state, _G2V_VECTOR_SIZE, infer_train)
+    if key in _G2V_CACHE:
+        return _G2V_CACHE[key]
+    start = time.perf_counter()
+    model = Doc2Vec(
+        documents=[TaggedDocument(words=_WL_DOCS[path], tags=[path]) for path in train_graphs],
+        vector_size=_G2V_VECTOR_SIZE,
+        window=0,
+        min_count=1,
+        dm=0,
+        epochs=40,
+        workers=1,
+        seed=random_state,
+    )
+    vectors = {} if infer_train else {path: np.array(model.dv[path], dtype=float) for path in train_graphs}
+    for path in (list(train_graphs) + list(test_graphs) if infer_train else test_graphs):
+        vectors[path] = np.array(model.infer_vector(_WL_DOCS[path]), dtype=float)
+    elapsed = time.perf_counter() - start
+    _G2V_CACHE[key] = (vectors, elapsed)
+    return vectors, elapsed
+
+
 def choose_distant_objects(distances: np.ndarray, rng: np.random.Generator) -> tuple[int, int]:
     num_nodes = distances.shape[0]
     second_object = int(rng.integers(num_nodes))
@@ -593,23 +629,6 @@ def run_python_fastmap(graph: dict, dimension: int, random_state: int) -> tuple[
     return coords, small_radius, large_radius, elapsed
 
 
-def run_mds_embedding(graph: dict, dimension: int, random_state: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]:
-    distances = shortest_path_distances(graph["adjacency_list"])
-
-    start = time.perf_counter()
-    model = MDS(
-        n_components=dimension,
-        dissimilarity="precomputed",
-        random_state=random_state,
-        normalized_stress=False,
-    )
-    coords = model.fit_transform(distances)
-    elapsed = time.perf_counter() - start
-
-    small_radius, large_radius = compute_radii(coords, graph["adjacency"])
-    return coords, small_radius, large_radius, elapsed
-
-
 def safe_stats(values: np.ndarray, prefix: str) -> dict:
     clean = values[np.isfinite(values)]
     if clean.size == 0:
@@ -654,6 +673,445 @@ def aggregate_graph_features_fastmap_only(coords: np.ndarray, small_radius: np.n
     features.update(safe_stats(gap, "radius_gap"))
     finite_gap = gap[np.isfinite(gap)]
     features["radius_gap_positive_fraction"] = float(np.mean(finite_gap > 0.0)) if finite_gap.size else 0.0
+    return features
+
+
+def aggregate_graph_features_fastmap_nn(
+    coords: np.ndarray,
+    small_radius: np.ndarray,
+    large_radius: np.ndarray,
+    graph: dict,
+    num_buckets: int = 16,
+) -> dict:
+    # Nearest-neighbour readout: instead of describing the coordinate cloud's shape,
+    # pick one anchor node (the one whose embedded nearest neighbour has the smallest
+    # small_radius) and describe how well the anchor's closest-to-farthest ordering
+    # tracks real adjacency. small_radius/large_radius are used only to pick the anchor
+    # and to threshold "inside the friend circle" -- their magnitudes never become features.
+    features = {
+        "num_nodes": float(graph["num_nodes"]),
+        "k":         float(graph["k"]),
+        "k_ratio":   0.0 if graph["num_nodes"] == 0 else float(graph["k"]) / float(graph["num_nodes"]),
+    }
+    n_nodes = coords.shape[0]
+
+    if n_nodes < 2:
+        features["anchor_degree_ratio"] = 0.0
+        features["first_nonneighbor_rank"] = 0.0
+        features["last_true_neighbor_rank"] = 0.0
+        for bucket in range(num_buckets):
+            features[f"bucket_{bucket}_true_neighbor_fraction"] = 0.0
+            features[f"bucket_{bucket}_mean_hop"] = 0.0
+            features[f"bucket_{bucket}_inside_small_radius_fraction"] = 0.0
+        return features
+
+    adjacency = graph["adjacency"]
+    diffs = coords[:, None, :] - coords[None, :, :]
+    pairwise = np.sqrt((diffs ** 2).sum(-1))
+
+    # nn(i): each node's own closest other node, used only to rank anchor candidates.
+    pairwise_for_nn = pairwise.copy()
+    np.fill_diagonal(pairwise_for_nn, np.inf)
+    nearest_neighbor = np.argmin(pairwise_for_nn, axis=1)
+    nn_small_radius = small_radius[nearest_neighbor]
+    nn_small_radius = np.where(np.isfinite(nn_small_radius), nn_small_radius, np.inf)
+    anchor = int(np.argmin(nn_small_radius))
+
+    others = [j for j in range(n_nodes) if j != anchor]
+    order = sorted(others, key=lambda j: pairwise[anchor, j])
+    is_neighbor = [bool(adjacency[anchor, j]) for j in order]
+
+    # Single-source BFS hop distance from the anchor over the real graph, capped at 4.
+    hop = {anchor: 0}
+    queue = deque([anchor])
+    while queue:
+        node = queue.popleft()
+        if hop[node] >= 4:
+            continue
+        for neighbor in graph["adjacency_list"][node]:
+            if neighbor not in hop:
+                hop[neighbor] = hop[node] + 1
+                queue.append(neighbor)
+    hops = [float(hop.get(j, 4)) for j in order]
+
+    features["anchor_degree_ratio"] = float(np.sum(adjacency[anchor])) / len(others)
+
+    nonneighbor_positions = [pos for pos, flag in enumerate(is_neighbor) if not flag]
+    neighbor_positions = [pos for pos, flag in enumerate(is_neighbor) if flag]
+    features["first_nonneighbor_rank"] = (nonneighbor_positions[0] / len(others)) if nonneighbor_positions else 1.0
+    features["last_true_neighbor_rank"] = (neighbor_positions[-1] / len(others)) if neighbor_positions else 0.0
+
+    anchor_small_radius = small_radius[anchor]
+    inside_ball = [
+        bool(np.isfinite(anchor_small_radius)) and pairwise[anchor, j] <= anchor_small_radius
+        for j in order
+    ]
+
+    bucket_indices = np.array_split(np.arange(len(others)), num_buckets)
+    for bucket, indices in enumerate(bucket_indices):
+        if indices.size == 0:
+            features[f"bucket_{bucket}_true_neighbor_fraction"] = 0.0
+            features[f"bucket_{bucket}_mean_hop"] = 0.0
+            features[f"bucket_{bucket}_inside_small_radius_fraction"] = 0.0
+            continue
+        features[f"bucket_{bucket}_true_neighbor_fraction"] = float(np.mean([is_neighbor[i] for i in indices]))
+        features[f"bucket_{bucket}_mean_hop"] = float(np.mean([hops[i] for i in indices]))
+        features[f"bucket_{bucket}_inside_small_radius_fraction"] = float(np.mean([inside_ball[i] for i in indices]))
+
+    return features
+
+
+def nearest_neighbor_walk_order(coords: np.ndarray) -> list[int]:
+    # Greedy tour in embedded space: start at the vertex with the smallest axis-0
+    # coordinate (FastMap's first pivot end), then repeatedly hop to the closest
+    # unvisited vertex. Ties break by lowest index (np.argmin).
+    n_nodes = coords.shape[0]
+    if n_nodes == 0:
+        return []
+    current = int(np.argmin(coords[:, 0]))
+    order = [current]
+    visited = np.zeros(n_nodes, dtype=bool)
+    visited[current] = True
+    for _ in range(n_nodes - 1):
+        dist = np.linalg.norm(coords - coords[current], axis=1)
+        dist[visited] = np.inf
+        current = int(np.argmin(dist))
+        order.append(current)
+        visited[current] = True
+    return order
+
+
+def aggregate_graph_features_fastmap_nn_walk(coords: np.ndarray, graph: dict, max_nodes: int) -> dict:
+    # Vector = coordinates of each vertex, in nearest-neighbour walk order, concatenated.
+    # Zero-padded to max_nodes vertices so every graph has the same length.
+    # num_nodes/k/k_ratio kept because the label depends on k.
+    features = {
+        "num_nodes": float(graph["num_nodes"]),
+        "k":         float(graph["k"]),
+        "k_ratio":   0.0 if graph["num_nodes"] == 0 else float(graph["k"]) / float(graph["num_nodes"]),
+    }
+    dimension = coords.shape[1]
+    order = nearest_neighbor_walk_order(coords)
+    for step in range(max_nodes):
+        point = coords[order[step]] if step < len(order) else np.zeros(dimension)
+        for axis in range(dimension):
+            features[f"walk_{step}_axis_{axis}"] = float(point[axis])
+    return features
+
+
+def aggregate_graph_features_fastmap_nn_walk_local(coords: np.ndarray, graph: dict, max_nodes: int) -> dict:
+    # Same walk as fastmap_nn_walk, but each step also carries the visited vertex's
+    # degree and local clustering coefficient. Padding steps are all zeros.
+    features = aggregate_graph_features_fastmap_nn_walk(coords, graph, max_nodes)
+    order = nearest_neighbor_walk_order(coords)
+    degree = graph["adjacency"].sum(axis=1)
+    clustering = nx.clustering(to_networkx_graph(graph))
+    for step in range(max_nodes):
+        if step < len(order):
+            vertex = order[step]
+            features[f"walk_{step}_degree"] = float(degree[vertex])
+            features[f"walk_{step}_clustering"] = float(clustering[vertex])
+        else:
+            features[f"walk_{step}_degree"] = 0.0
+            features[f"walk_{step}_clustering"] = 0.0
+    return features
+
+
+def aggregate_graph_features_fastmap_agreement(
+    coords: np.ndarray, small_radius: np.ndarray, large_radius: np.ndarray, graph: dict
+) -> dict:
+    # Candidate A from the nearest-neighbour redesign: keep the existing coordinate-shape
+    # backbone (axis/node-norm/pairwise stats) and only replace the 13 radius-magnitude
+    # features with agreement checks between embedded closeness and real adjacency.
+    features = {
+        "num_nodes": float(graph["num_nodes"]),
+        "k":         float(graph["k"]),
+        "k_ratio":   0.0 if graph["num_nodes"] == 0 else float(graph["k"]) / float(graph["num_nodes"]),
+    }
+    for axis in range(coords.shape[1]):
+        features.update(safe_stats(coords[:, axis], f"axis_{axis}"))
+    node_norms = np.linalg.norm(coords, axis=1)
+    features.update(safe_stats(node_norms, "node_norm"))
+
+    n_nodes = coords.shape[0]
+    if n_nodes < 2:
+        features.update(safe_stats(np.array([0.0]), "embedded_pairwise"))
+        features["nn_edge_precision"] = 0.0
+        features["mutual_nn_fraction"] = 0.0
+        features["separable_fraction"] = 0.0
+        features.update(safe_stats(np.array([0.0]), "ball_jaccard"))
+        features.update(safe_stats(np.array([0.0]), "nn_dist_norm"))
+        return features
+
+    adjacency = graph["adjacency"]
+    diffs = coords[:, None, :] - coords[None, :, :]
+    pairwise = np.sqrt((diffs ** 2).sum(-1))
+    pairwise_array = pairwise[np.triu_indices(n_nodes, k=1)]
+    features.update(safe_stats(pairwise_array, "embedded_pairwise"))
+    median_pairwise = float(np.median(pairwise_array)) if pairwise_array.size else 0.0
+
+    pairwise_for_nn = pairwise.copy()
+    np.fill_diagonal(pairwise_for_nn, np.inf)
+    nearest_neighbor = np.argmin(pairwise_for_nn, axis=1)
+
+    is_true_edge = adjacency[np.arange(n_nodes), nearest_neighbor] == 1
+    features["nn_edge_precision"] = float(np.mean(is_true_edge))
+
+    is_mutual = nearest_neighbor[nearest_neighbor] == np.arange(n_nodes)
+    features["mutual_nn_fraction"] = float(np.mean(is_mutual))
+
+    finite_small = np.isfinite(small_radius)
+    finite_large = np.isfinite(large_radius)
+    both_finite = finite_small & finite_large
+    features["separable_fraction"] = (
+        float(np.mean(small_radius[both_finite] < large_radius[both_finite])) if np.any(both_finite) else 0.0
+    )
+
+    jaccard = np.zeros(n_nodes, dtype=float)
+    for i in range(n_nodes):
+        true_neighbors = set(np.nonzero(adjacency[i])[0].tolist())
+        if finite_small[i]:
+            ball = {j for j in range(n_nodes) if j != i and pairwise[i, j] <= small_radius[i]}
+        else:
+            ball = set()
+        union = true_neighbors | ball
+        jaccard[i] = float(len(true_neighbors & ball)) / len(union) if union else 1.0
+    features.update(safe_stats(jaccard, "ball_jaccard"))
+
+    nn_dist = pairwise[np.arange(n_nodes), nearest_neighbor]
+    nn_dist_norm = nn_dist / median_pairwise if median_pairwise > 0 else np.zeros_like(nn_dist)
+    features.update(safe_stats(nn_dist_norm, "nn_dist_norm"))
+
+    return features
+
+
+def decompose_functional_graph(successor: list[int]) -> dict:
+    # Every node has exactly one outgoing edge i -> successor[i], so each weakly
+    # connected component contains exactly one directed cycle with trees feeding into it.
+    n = len(successor)
+    state = [0] * n
+    component_id = [-1] * n
+    on_cycle = [False] * n
+    tail_depth = [0] * n
+    cycle_length_of: dict[int, int] = {}
+    next_component_id = 0
+
+    for start in range(n):
+        if state[start] != 0:
+            continue
+        path: list[int] = []
+        node = start
+        while state[node] == 0:
+            state[node] = 1
+            path.append(node)
+            node = successor[node]
+
+        if state[node] == 1:
+            cycle_start = path.index(node)
+            cycle_nodes = path[cycle_start:]
+            comp_id = next_component_id
+            next_component_id += 1
+            cycle_length_of[comp_id] = len(cycle_nodes)
+            for c in cycle_nodes:
+                on_cycle[c] = True
+                component_id[c] = comp_id
+                tail_depth[c] = 0
+                state[c] = 2
+            for depth, c in enumerate(reversed(path[:cycle_start])):
+                component_id[c] = comp_id
+                tail_depth[c] = depth + 1
+                state[c] = 2
+        else:
+            comp_id = component_id[node]
+            base_depth = tail_depth[node]
+            for depth, c in enumerate(reversed(path)):
+                component_id[c] = comp_id
+                tail_depth[c] = base_depth + depth + 1
+                state[c] = 2
+
+    return {
+        "component_id": component_id,
+        "on_cycle": on_cycle,
+        "tail_depth": tail_depth,
+        "cycle_length_of": cycle_length_of,
+        "num_components": next_component_id,
+    }
+
+
+def aggregate_graph_features_fastmap_structure(
+    coords: np.ndarray, small_radius: np.ndarray, large_radius: np.ndarray, graph: dict
+) -> dict:
+    # Candidate B from the nearest-neighbour redesign: no coordinate-shape numbers at
+    # all. Coordinates are used once to build the "every node points to its closest
+    # node" arrow graph, then every feature describes that arrow graph and how well it
+    # matches the real edges.
+    del large_radius
+    features = {
+        "num_nodes": float(graph["num_nodes"]),
+        "k":         float(graph["k"]),
+        "k_ratio":   0.0 if graph["num_nodes"] == 0 else float(graph["k"]) / float(graph["num_nodes"]),
+    }
+    n_nodes = coords.shape[0]
+    if n_nodes < 2:
+        for name in [
+            "components_ratio", "mean_cycle_length_ratio", "on_cycle_fraction",
+            "max_tail_depth_ratio", "largest_component_ratio", "largest_cycle_ratio",
+            "indeg_zero_fraction", "indeg_one_fraction", "indeg_two_plus_fraction",
+            "max_indegree_ratio", "indegree_entropy_norm",
+            "nn_edge_precision", "nn_edge_recall", "mutual_and_true_fraction",
+            "knn_precision_k2", "knn_precision_k3", "knn_precision_kavgdeg",
+            "true_edge_rank_mean", "true_edge_rank_median", "true_edge_rank_p90",
+            "nn_hop_1_fraction", "nn_hop_2_fraction", "nn_hop_3_fraction", "nn_hop_4plus_fraction",
+        ]:
+            features[name] = 0.0
+        return features
+
+    adjacency = graph["adjacency"]
+    diffs = coords[:, None, :] - coords[None, :, :]
+    pairwise = np.sqrt((diffs ** 2).sum(-1))
+    pairwise_for_nn = pairwise.copy()
+    np.fill_diagonal(pairwise_for_nn, np.inf)
+    order = np.argsort(pairwise_for_nn, axis=1)
+    nearest_neighbor = order[:, 0]
+
+    # --- functional-graph shape: components, cycles, tails ---
+    decomposition = decompose_functional_graph(nearest_neighbor.tolist())
+    component_sizes: dict[int, int] = {}
+    for comp_id in decomposition["component_id"]:
+        component_sizes[comp_id] = component_sizes.get(comp_id, 0) + 1
+    cap = 8.0
+    cycle_lengths = list(decomposition["cycle_length_of"].values())
+    features["components_ratio"] = decomposition["num_components"] / n_nodes
+    features["mean_cycle_length_ratio"] = (
+        float(np.mean([min(length, cap) for length in cycle_lengths])) / cap if cycle_lengths else 0.0
+    )
+    features["on_cycle_fraction"] = float(np.mean(decomposition["on_cycle"]))
+    features["max_tail_depth_ratio"] = max(decomposition["tail_depth"]) / n_nodes
+    features["largest_component_ratio"] = max(component_sizes.values()) / n_nodes
+    features["largest_cycle_ratio"] = (max(cycle_lengths) / n_nodes) if cycle_lengths else 0.0
+
+    # --- in-degree distribution of the arrow graph ---
+    indegree = np.bincount(nearest_neighbor, minlength=n_nodes).astype(float)
+    features["indeg_zero_fraction"] = float(np.mean(indegree == 0))
+    features["indeg_one_fraction"] = float(np.mean(indegree == 1))
+    features["indeg_two_plus_fraction"] = float(np.mean(indegree >= 2))
+    features["max_indegree_ratio"] = float(np.max(indegree)) / (n_nodes - 1)
+    probabilities = indegree[indegree > 0] / n_nodes
+    entropy = float(-np.sum(probabilities * np.log(probabilities))) if probabilities.size else 0.0
+    features["indegree_entropy_norm"] = entropy / np.log(n_nodes) if n_nodes > 1 else 0.0
+
+    # --- arrow graph vs true edges ---
+    is_true_edge = adjacency[np.arange(n_nodes), nearest_neighbor] == 1
+    features["nn_edge_precision"] = float(np.mean(is_true_edge))
+    num_true_edges = int(np.sum(adjacency)) // 2
+    recovered = 0
+    for i in range(n_nodes):
+        for j in range(i + 1, n_nodes):
+            if adjacency[i, j] == 1 and (nearest_neighbor[i] == j or nearest_neighbor[j] == i):
+                recovered += 1
+    features["nn_edge_recall"] = (recovered / num_true_edges) if num_true_edges else 0.0
+
+    mutual_pairs = [
+        (i, int(nearest_neighbor[i]))
+        for i in range(n_nodes)
+        if nearest_neighbor[nearest_neighbor[i]] == i and i < nearest_neighbor[i]
+    ]
+    features["mutual_and_true_fraction"] = (
+        float(np.mean([adjacency[i, j] == 1 for i, j in mutual_pairs])) if mutual_pairs else 0.0
+    )
+
+    # --- k-NN edge precision sweep ---
+    avg_degree = (2.0 * (int(np.sum(adjacency)) // 2)) / n_nodes
+    for k in (2, 3):
+        k_eff = min(k, n_nodes - 1)
+        knn = order[:, :k_eff]
+        precision = np.mean([np.mean(adjacency[i, knn[i]]) for i in range(n_nodes)])
+        features[f"knn_precision_k{k}"] = float(precision)
+    k_avg_eff = min(max(int(round(avg_degree)), 1), n_nodes - 1)
+    knn_avg = order[:, :k_avg_eff]
+    features["knn_precision_kavgdeg"] = float(np.mean([np.mean(adjacency[i, knn_avg[i]]) for i in range(n_nodes)]))
+
+    # --- rank of the true edge's other endpoint in the closeness ordering ---
+    rank_of = np.empty((n_nodes, n_nodes), dtype=float)
+    for i in range(n_nodes):
+        rank_of[i, order[i]] = np.arange(n_nodes)
+    ranks = [
+        rank_of[i, j] / (n_nodes - 1)
+        for i in range(n_nodes)
+        for j in range(n_nodes)
+        if i != j and adjacency[i, j] == 1
+    ]
+    if ranks:
+        ranks_arr = np.array(ranks)
+        features["true_edge_rank_mean"] = float(np.mean(ranks_arr))
+        features["true_edge_rank_median"] = float(np.median(ranks_arr))
+        features["true_edge_rank_p90"] = float(np.percentile(ranks_arr, 90))
+    else:
+        features["true_edge_rank_mean"] = 0.0
+        features["true_edge_rank_median"] = 0.0
+        features["true_edge_rank_p90"] = 0.0
+
+    # --- real-graph hop distance from each node to its embedded nearest neighbour ---
+    hop_distances = shortest_path_distances(graph["adjacency_list"])
+    hops = hop_distances[np.arange(n_nodes), nearest_neighbor]
+    features["nn_hop_1_fraction"] = float(np.mean(hops == 1))
+    features["nn_hop_2_fraction"] = float(np.mean(hops == 2))
+    features["nn_hop_3_fraction"] = float(np.mean(hops == 3))
+    features["nn_hop_4plus_fraction"] = float(np.mean(hops >= 4))
+
+    return features
+
+
+ARROW_ONLY_FEATURES = (
+    "num_nodes", "k", "k_ratio",
+    "components_ratio", "mean_cycle_length_ratio", "on_cycle_fraction",
+    "max_tail_depth_ratio", "largest_component_ratio", "largest_cycle_ratio",
+    "indeg_zero_fraction", "indeg_one_fraction", "indeg_two_plus_fraction",
+    "max_indegree_ratio", "indegree_entropy_norm",
+)
+
+
+def aggregate_graph_features_fastmap_arrows_only(
+    coords: np.ndarray, small_radius: np.ndarray, large_radius: np.ndarray, graph: dict
+) -> dict:
+    # Embedding-only ablation of Candidate B: keep just the arrow-graph shape and
+    # in-degree features, which never read the real adjacency, so any gain over
+    # fastmap_only comes from the embedding and not from the true edges.
+    features = aggregate_graph_features_fastmap_structure(coords, small_radius, large_radius, graph)
+    return {name: features[name] for name in ARROW_ONLY_FEATURES}
+
+
+def aggregate_graph_statistics(graph: dict) -> dict:
+    # No-embedding baseline: raw graph-theoretic descriptors read straight from the
+    # adjacency matrix, no coordinates involved. Tests whether the embedding pipeline
+    # earns its place over the trivial features a reviewer would try first.
+    n = graph["num_nodes"]
+    features = {
+        "num_nodes": float(n),
+        "k":         float(graph["k"]),
+        "k_ratio":   0.0 if n == 0 else float(graph["k"]) / float(n),
+    }
+    adjacency = graph["adjacency"]
+    degrees = np.asarray(adjacency.sum(axis=1), dtype=float).ravel()
+    num_edges = float(degrees.sum() / 2.0)
+    possible = n * (n - 1) / 2.0
+    features["num_edges"] = num_edges
+    features["density"] = 0.0 if possible == 0 else num_edges / possible
+    features.update(safe_stats(degrees, "degree"))
+    features["degree_median"] = float(np.median(degrees)) if degrees.size else 0.0
+    features["degree_p90"] = float(np.percentile(degrees, 90)) if degrees.size else 0.0
+    features["max_degree_ratio"] = 0.0 if n < 2 else float(degrees.max()) / (n - 1)
+    features["isolated_fraction"] = float(np.mean(degrees == 0)) if degrees.size else 0.0
+
+    nx_graph = to_networkx_graph(graph)
+    triangles = sum(nx.triangles(nx_graph).values()) / 3.0
+    features["triangle_count"] = float(triangles)
+    features["triangles_per_node"] = 0.0 if n == 0 else float(triangles) / n
+    features["transitivity"] = float(nx.transitivity(nx_graph)) if n > 0 else 0.0
+    features["avg_clustering"] = float(nx.average_clustering(nx_graph)) if n > 0 else 0.0
+    components = list(nx.connected_components(nx_graph))
+    features["num_components_ratio"] = 0.0 if n == 0 else len(components) / n
+    features["largest_component_ratio"] = 0.0 if n == 0 else max((len(c) for c in components), default=0) / n
     return features
 
 
@@ -736,11 +1194,17 @@ def build_embedding_feature_tables(
             random_state=random_state,
             dimension=dimension,
         )
+    if "graph2vec_inductive" in embeddings or "graph2vec_inductive_infer" in embeddings:
+        global _G2V_VECTOR_SIZE
+        _G2V_VECTOR_SIZE = max(8, dimension)
+        for graph in graphs:
+            if graph["graph_path"] not in _WL_DOCS:
+                _WL_DOCS[graph["graph_path"]] = wl_subtree_document(graph)
     unique_graph_count = max(1, len({graph["graph_path"] for graph in graphs}))
+    max_nodes = max((graph["num_nodes"] for graph in graphs), default=0)
 
     node_embedding_cache: dict[tuple[str, str], tuple[np.ndarray, np.ndarray, np.ndarray, float]] = {}
     fastmap_cache: dict[tuple[str, str], tuple[np.ndarray, np.ndarray, np.ndarray, float]] = {}
-    mds_cache: dict[tuple[str, str], tuple[np.ndarray, np.ndarray, np.ndarray, float]] = {}
     emitted_embedding_time: set[tuple[str, str]] = set()
 
     total_items = len(graphs) * len(embeddings)
@@ -777,6 +1241,17 @@ def build_embedding_feature_tables(
                 feature_row = aggregate_pure_embedding(coords, graph)
                 feature_row["embedding_time_seconds"] = embed_time if cache_key not in emitted_embedding_time else 0.0
                 emitted_embedding_time.add(cache_key)
+            elif embedding_name == "node2vec_nn_b":
+                cache_key = ("node2vec", graph["graph_path"])
+                if cache_key not in node_embedding_cache:
+                    node_embedding_cache[cache_key] = run_node2vec_embedding(
+                        graph=graph, dimension=dimension, random_state=random_state,
+                    )
+                coords, small_radius, large_radius, embed_time = node_embedding_cache[cache_key]
+                feature_row = aggregate_graph_features_fastmap_structure(coords, small_radius, large_radius, graph)
+                timing_key = ("node2vec_nn_b", graph["graph_path"])
+                feature_row["embedding_time_seconds"] = embed_time if timing_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(timing_key)
             elif embedding_name == "deepwalk_pure":
                 cache_key = ("deepwalk", graph["graph_path"])
                 if cache_key not in node_embedding_cache:
@@ -787,6 +1262,17 @@ def build_embedding_feature_tables(
                 feature_row = aggregate_pure_embedding(coords, graph)
                 feature_row["embedding_time_seconds"] = embed_time if cache_key not in emitted_embedding_time else 0.0
                 emitted_embedding_time.add(cache_key)
+            elif embedding_name == "deepwalk_nn_b":
+                cache_key = ("deepwalk", graph["graph_path"])
+                if cache_key not in node_embedding_cache:
+                    node_embedding_cache[cache_key] = run_deepwalk_embedding(
+                        graph=graph, dimension=dimension, random_state=random_state,
+                    )
+                coords, small_radius, large_radius, embed_time = node_embedding_cache[cache_key]
+                feature_row = aggregate_graph_features_fastmap_structure(coords, small_radius, large_radius, graph)
+                timing_key = ("deepwalk_nn_b", graph["graph_path"])
+                feature_row["embedding_time_seconds"] = embed_time if timing_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(timing_key)
             elif embedding_name == "graph2vec_pure":
                 graph_vector = graph2vec_vectors[graph["graph_path"]]
                 feature_row = aggregate_pure_graph2vec(graph_vector, graph)
@@ -795,6 +1281,10 @@ def build_embedding_feature_tables(
                     graph2vec_total_time / unique_graph_count if timing_key not in emitted_embedding_time else 0.0
                 )
                 emitted_embedding_time.add(timing_key)
+            elif embedding_name in ("graph2vec_inductive", "graph2vec_inductive_infer"):
+                # Vector columns are added per split in evaluate_embeddings.
+                feature_row = aggregate_pure_graph2vec(np.zeros(0), graph)
+                feature_row["embedding_time_seconds"] = 0.0
             elif embedding_name == "fastmap_only":
                 cache_key = ("fastmap_python", graph["graph_path"])
                 if cache_key not in fastmap_cache:
@@ -805,16 +1295,92 @@ def build_embedding_feature_tables(
                 feature_row = aggregate_graph_features_fastmap_only(coords, small_radius, large_radius, graph)
                 feature_row["embedding_time_seconds"] = embed_time if cache_key not in emitted_embedding_time else 0.0
                 emitted_embedding_time.add(cache_key)
-            elif embedding_name == "mds_pure":
-                cache_key = ("mds", graph["graph_path"])
-                if cache_key not in mds_cache:
-                    mds_cache[cache_key] = run_mds_embedding(
+            elif embedding_name == "fastmap_nn":
+                cache_key = ("fastmap_python", graph["graph_path"])
+                if cache_key not in fastmap_cache:
+                    fastmap_cache[cache_key] = run_python_fastmap(
                         graph=graph, dimension=dimension, random_state=random_state,
                     )
-                coords, small_radius, large_radius, embed_time = mds_cache[cache_key]
-                feature_row = aggregate_pure_embedding(coords, graph)
-                feature_row["embedding_time_seconds"] = embed_time if cache_key not in emitted_embedding_time else 0.0
-                emitted_embedding_time.add(cache_key)
+                coords, small_radius, large_radius, embed_time = fastmap_cache[cache_key]
+                feature_row = aggregate_graph_features_fastmap_nn(coords, small_radius, large_radius, graph)
+                timing_key = ("fastmap_nn", graph["graph_path"])
+                feature_row["embedding_time_seconds"] = embed_time if timing_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(timing_key)
+            elif embedding_name == "fastmap_nn_a":
+                cache_key = ("fastmap_python", graph["graph_path"])
+                if cache_key not in fastmap_cache:
+                    fastmap_cache[cache_key] = run_python_fastmap(
+                        graph=graph, dimension=dimension, random_state=random_state,
+                    )
+                coords, small_radius, large_radius, embed_time = fastmap_cache[cache_key]
+                feature_row = aggregate_graph_features_fastmap_agreement(coords, small_radius, large_radius, graph)
+                timing_key = ("fastmap_nn_a", graph["graph_path"])
+                feature_row["embedding_time_seconds"] = embed_time if timing_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(timing_key)
+            elif embedding_name == "fastmap_nn_b":
+                cache_key = ("fastmap_python", graph["graph_path"])
+                if cache_key not in fastmap_cache:
+                    fastmap_cache[cache_key] = run_python_fastmap(
+                        graph=graph, dimension=dimension, random_state=random_state,
+                    )
+                coords, small_radius, large_radius, embed_time = fastmap_cache[cache_key]
+                feature_row = aggregate_graph_features_fastmap_structure(coords, small_radius, large_radius, graph)
+                timing_key = ("fastmap_nn_b", graph["graph_path"])
+                feature_row["embedding_time_seconds"] = embed_time if timing_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(timing_key)
+            elif embedding_name == "fastmap_nn_walk":
+                cache_key = ("fastmap_python", graph["graph_path"])
+                if cache_key not in fastmap_cache:
+                    fastmap_cache[cache_key] = run_python_fastmap(
+                        graph=graph, dimension=dimension, random_state=random_state,
+                    )
+                coords, small_radius, large_radius, embed_time = fastmap_cache[cache_key]
+                feature_row = aggregate_graph_features_fastmap_nn_walk(coords, graph, max_nodes)
+                timing_key = ("fastmap_nn_walk", graph["graph_path"])
+                feature_row["embedding_time_seconds"] = embed_time if timing_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(timing_key)
+            elif embedding_name == "fastmap_nn_walk_local":
+                cache_key = ("fastmap_python", graph["graph_path"])
+                if cache_key not in fastmap_cache:
+                    fastmap_cache[cache_key] = run_python_fastmap(
+                        graph=graph, dimension=dimension, random_state=random_state,
+                    )
+                coords, small_radius, large_radius, embed_time = fastmap_cache[cache_key]
+                feature_row = aggregate_graph_features_fastmap_nn_walk_local(coords, graph, max_nodes)
+                timing_key = ("fastmap_nn_walk_local", graph["graph_path"])
+                feature_row["embedding_time_seconds"] = embed_time if timing_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(timing_key)
+            elif embedding_name == "fastmap_arrows_only":
+                cache_key = ("fastmap_python", graph["graph_path"])
+                if cache_key not in fastmap_cache:
+                    fastmap_cache[cache_key] = run_python_fastmap(
+                        graph=graph, dimension=dimension, random_state=random_state,
+                    )
+                coords, small_radius, large_radius, embed_time = fastmap_cache[cache_key]
+                feature_row = aggregate_graph_features_fastmap_arrows_only(coords, small_radius, large_radius, graph)
+                timing_key = ("fastmap_arrows_only", graph["graph_path"])
+                feature_row["embedding_time_seconds"] = embed_time if timing_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(timing_key)
+            elif embedding_name == "graph_stats":
+                start = time.perf_counter()
+                feature_row = aggregate_graph_statistics(graph)
+                elapsed = time.perf_counter() - start
+                timing_key = ("graph_stats", graph["graph_path"])
+                feature_row["embedding_time_seconds"] = elapsed if timing_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(timing_key)
+            elif embedding_name == "fastmap_shuffled_nn_b":
+                cache_key = ("fastmap_python", graph["graph_path"])
+                if cache_key not in fastmap_cache:
+                    fastmap_cache[cache_key] = run_python_fastmap(
+                        graph=graph, dimension=dimension, random_state=random_state,
+                    )
+                coords, small_radius, large_radius, embed_time = fastmap_cache[cache_key]
+                shuffle_rng = np.random.default_rng(abs(hash(graph["graph_path"])) % (2 ** 32))
+                shuffled_coords = coords[shuffle_rng.permutation(coords.shape[0])]
+                feature_row = aggregate_graph_features_fastmap_structure(shuffled_coords, small_radius, large_radius, graph)
+                timing_key = ("fastmap_shuffled_nn_b", graph["graph_path"])
+                feature_row["embedding_time_seconds"] = embed_time if timing_key not in emitted_embedding_time else 0.0
+                emitted_embedding_time.add(timing_key)
             else:
                 raise ValueError(f"Unknown graph-specific embedding method: {embedding_name}")
             feature_row["graph_path"] = graph["graph_path"]
@@ -850,7 +1416,9 @@ def evaluate_embeddings(
             problem_rows = [row for row in feature_rows if row.get("problem", "vertex_cover") == problem]
             feature_names = [
                 key for key in problem_rows[0].keys()
-                if key not in {"graph_path", "label", "embedding", "problem"}
+                # embedding_time_seconds is only nonzero on each graph's first row (the
+                # smallest k), so as a feature it leaks the label. Keep it for timing only.
+                if key not in {"graph_path", "label", "embedding", "problem", "embedding_time_seconds"}
             ]
             X = np.array([[row[name] for name in feature_names] for row in problem_rows], dtype=float)
             y = np.array([row["label"] for row in problem_rows])
@@ -864,6 +1432,15 @@ def evaluate_embeddings(
             test_graphs = set(unique_graphs[-n_test_graphs:])
             train_indices = np.array([i for i, row in enumerate(problem_rows) if row["graph_path"] not in test_graphs])
             test_indices  = np.array([i for i, row in enumerate(problem_rows) if row["graph_path"] in test_graphs])
+            g2v_time = 0.0
+            if embedding_name in ("graph2vec_inductive", "graph2vec_inductive_infer"):
+                train_graph_list = [path for path in unique_graphs if path not in test_graphs]
+                test_graph_list = [path for path in unique_graphs if path in test_graphs]
+                vectors, g2v_time = inductive_graph2vec_vectors(
+                    train_graph_list, test_graph_list, random_state,
+                    infer_train=(embedding_name == "graph2vec_inductive_infer"),
+                )
+                X = np.hstack([X, np.array([vectors[row["graph_path"]] for row in problem_rows])])
             X_train, X_test = X[train_indices], X[test_indices]
             y_train, y_test = y[train_indices], y[test_indices]
 
@@ -885,7 +1462,7 @@ def evaluate_embeddings(
             else:
                 scores = np.full(len(test_indices), np.nan, dtype=float)
 
-            total_embedding_time = float(sum(row["embedding_time_seconds"] for row in problem_rows))
+            total_embedding_time = float(sum(row["embedding_time_seconds"] for row in problem_rows)) + g2v_time
             embedding_results.append(
                 {
                     "problem": problem,
@@ -1117,7 +1694,12 @@ def main() -> None:
         "--embeddings",
         nargs="+",
         default=["fastmap_only", "node2vec_pure", "deepwalk_pure", "graph2vec_pure"],
-        choices=["fastmap_only", "node2vec_pure", "deepwalk_pure", "graph2vec_pure", "mds_pure"],
+        choices=[
+            "fastmap_only", "fastmap_nn", "fastmap_nn_a", "fastmap_nn_b", "fastmap_nn_walk", "fastmap_nn_walk_local",
+            "fastmap_shuffled_nn_b", "fastmap_arrows_only", "graph_stats",
+            "node2vec_pure", "node2vec_nn_b", "deepwalk_pure", "deepwalk_nn_b",
+            "graph2vec_pure", "graph2vec_inductive", "graph2vec_inductive_infer",
+        ],
         help="Graph-specific embedding backends to compare. Every method is evaluated as a pure embedding (no handcrafted graph-theoretic descriptors).",
     )
     parser.add_argument(

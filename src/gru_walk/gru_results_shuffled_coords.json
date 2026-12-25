@@ -1,0 +1,14 @@
+{
+ "shuffled_coords|42|vertex_cover": 0.8509091138839722,
+ "shuffled_coords|42|independent_set": 0.8521212339401245,
+ "shuffled_coords|42|dominating_set": 0.9272727370262146,
+ "shuffled_coords|42|clique": 0.8860605955123901,
+ "shuffled_coords|43|vertex_cover": 0.8448485136032104,
+ "shuffled_coords|43|independent_set": 0.8521212339401245,
+ "shuffled_coords|43|dominating_set": 0.9175757765769958,
+ "shuffled_coords|43|clique": 0.8739393949508667,
+ "shuffled_coords|44|vertex_cover": 0.8509091138839722,
+ "shuffled_coords|44|independent_set": 0.8472727537155151,
+ "shuffled_coords|44|dominating_set": 0.9066666960716248,
+ "shuffled_coords|44|clique": 0.8727272748947144
+}

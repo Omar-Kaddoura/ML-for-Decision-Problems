@@ -1,0 +1,122 @@
+[1/3] Generating dataset...
+Generated 500 erdos_renyi graphs for problems vertex_cover, independent_set, dominating_set, clique in temporary workspace papers/results/dim_4/erdos_renyi_graphs_l5sebmiw
+[2/3] Computing embeddings (10000 graph instances x 2 embedding method(s))...
+  [-------------------------]     1/20000  fastmap_only              graph 1/10000    0.0s elapsed  ETA   0.0s   
+  [-------------------------]   500/20000  fastmap_nn_b              graph 250/10000    0.3s elapsed  ETA  10.2s   
+  [#------------------------]  1000/20000  fastmap_nn_b              graph 500/10000    0.5s elapsed  ETA   9.7s   
+  [#------------------------]  1500/20000  fastmap_nn_b              graph 750/10000    0.7s elapsed  ETA   9.2s   
+  [##-----------------------]  2000/20000  fastmap_nn_b              graph 1000/10000    1.0s elapsed  ETA   9.0s   
+  [###----------------------]  2500/20000  fastmap_nn_b              graph 1250/10000    1.3s elapsed  ETA   8.8s   
+  [###----------------------]  3000/20000  fastmap_nn_b              graph 1500/10000    1.5s elapsed  ETA   8.6s   
+  [####---------------------]  3500/20000  fastmap_nn_b              graph 1750/10000    1.8s elapsed  ETA   8.3s   
+  [#####--------------------]  4000/20000  fastmap_nn_b              graph 2000/10000    2.0s elapsed  ETA   8.0s   
+  [#####--------------------]  4500/20000  fastmap_nn_b              graph 2250/10000    2.2s elapsed  ETA   7.7s   
+  [######-------------------]  5000/20000  fastmap_nn_b              graph 2500/10000    2.5s elapsed  ETA   7.4s   
+  [######-------------------]  5500/20000  fastmap_nn_b              graph 2750/10000    2.7s elapsed  ETA   7.2s   
+  [#######------------------]  6000/20000  fastmap_nn_b              graph 3000/10000    3.0s elapsed  ETA   6.9s   
+  [########-----------------]  6500/20000  fastmap_nn_b              graph 3250/10000    3.2s elapsed  ETA   6.6s   
+  [########-----------------]  7000/20000  fastmap_nn_b              graph 3500/10000    3.4s elapsed  ETA   6.4s   
+  [#########----------------]  7500/20000  fastmap_nn_b              graph 3750/10000    3.6s elapsed  ETA   6.1s   
+  [##########---------------]  8000/20000  fastmap_nn_b              graph 4000/10000    3.9s elapsed  ETA   5.8s   
+  [##########---------------]  8500/20000  fastmap_nn_b              graph 4250/10000    4.1s elapsed  ETA   5.5s   
+  [###########--------------]  9000/20000  fastmap_nn_b              graph 4500/10000    4.3s elapsed  ETA   5.3s   
+  [###########--------------]  9500/20000  fastmap_nn_b              graph 4750/10000    4.6s elapsed  ETA   5.0s   
+  [############-------------] 10000/20000  fastmap_nn_b              graph 5000/10000    4.8s elapsed  ETA   4.8s   
+  [#############------------] 10500/20000  fastmap_nn_b              graph 5250/10000    5.0s elapsed  ETA   4.5s   
+  [#############------------] 11000/20000  fastmap_nn_b              graph 5500/10000    5.3s elapsed  ETA   4.3s   
+  [##############-----------] 11500/20000  fastmap_nn_b              graph 5750/10000    5.5s elapsed  ETA   4.1s   
+  [###############----------] 12000/20000  fastmap_nn_b              graph 6000/10000    5.8s elapsed  ETA   3.8s   
+  [###############----------] 12500/20000  fastmap_nn_b              graph 6250/10000    6.0s elapsed  ETA   3.6s   
+  [################---------] 13000/20000  fastmap_nn_b              graph 6500/10000    6.2s elapsed  ETA   3.4s   
+  [################---------] 13500/20000  fastmap_nn_b              graph 6750/10000    6.5s elapsed  ETA   3.1s   
+  [#################--------] 14000/20000  fastmap_nn_b              graph 7000/10000    6.7s elapsed  ETA   2.9s   
+  [##################-------] 14500/20000  fastmap_nn_b              graph 7250/10000    7.0s elapsed  ETA   2.6s   
+  [##################-------] 15000/20000  fastmap_nn_b              graph 7500/10000    7.2s elapsed  ETA   2.4s   
+  [###################------] 15500/20000  fastmap_nn_b              graph 7750/10000    7.4s elapsed  ETA   2.2s   
+  [####################-----] 16000/20000  fastmap_nn_b              graph 8000/10000    7.7s elapsed  ETA   1.9s   
+  [####################-----] 16500/20000  fastmap_nn_b              graph 8250/10000    7.9s elapsed  ETA   1.7s   
+  [#####################----] 17000/20000  fastmap_nn_b              graph 8500/10000    8.1s elapsed  ETA   1.4s   
+  [#####################----] 17500/20000  fastmap_nn_b              graph 8750/10000    8.4s elapsed  ETA   1.2s   
+  [######################---] 18000/20000  fastmap_nn_b              graph 9000/10000    8.6s elapsed  ETA   1.0s   
+  [#######################--] 18500/20000  fastmap_nn_b              graph 9250/10000    8.9s elapsed  ETA   0.7s   
+  [#######################--] 19000/20000  fastmap_nn_b              graph 9500/10000    9.1s elapsed  ETA   0.5s   
+  [########################-] 19500/20000  fastmap_nn_b              graph 9750/10000    9.3s elapsed  ETA   0.2s   
+  [#########################] 20000/20000  fastmap_nn_b              graph 10000/10000    9.6s elapsed  ETA   0.0s   
+  [#########################] 20000/20000  done  9.6s total                              
+[3/3] Training & evaluating 4 classifier(s) x 10 seed(s) = 40 run(s)...
+  [-------------------------]  1/40  random_forest         seed 42    9.5s elapsed  ETA   0.0s   
+  [#------------------------]  2/40  random_forest         seed 43   19.1s elapsed  ETA 362.1s   
+  [#------------------------]  3/40  random_forest         seed 44   28.5s elapsed  ETA 352.0s   
+  [##-----------------------]  4/40  random_forest         seed 45   38.0s elapsed  ETA 342.0s   
+  [###----------------------]  5/40  random_forest         seed 46   47.5s elapsed  ETA 332.2s   
+  [###----------------------]  6/40  random_forest         seed 47   56.6s elapsed  ETA 320.6s   
+  [####---------------------]  7/40  random_forest         seed 48   66.9s elapsed  ETA 315.3s   
+  [#####--------------------]  8/40  random_forest         seed 49   77.5s elapsed  ETA 310.1s   
+  [#####--------------------]  9/40  random_forest         seed 50   88.3s elapsed  ETA 304.2s   
+  [######-------------------] 10/40  random_forest         seed 51   99.0s elapsed  ETA 297.0s   
+  [######-------------------] 11/40  svm_rbf               seed 42  100.5s elapsed  ETA 265.1s   
+  [#######------------------] 12/40  svm_rbf               seed 43  102.1s elapsed  ETA 238.2s   
+  [########-----------------] 13/40  svm_rbf               seed 44  103.7s elapsed  ETA 215.3s   
+  [########-----------------] 14/40  svm_rbf               seed 45  105.2s elapsed  ETA 195.4s   
+  [#########----------------] 15/40  svm_rbf               seed 46  106.8s elapsed  ETA 178.0s   
+  [##########---------------] 16/40  svm_rbf               seed 47  108.5s elapsed  ETA 162.7s   
+  [##########---------------] 17/40  svm_rbf               seed 48  110.0s elapsed  ETA 148.8s   
+  [###########--------------] 18/40  svm_rbf               seed 49  111.6s elapsed  ETA 136.4s   
+  [###########--------------] 19/40  svm_rbf               seed 50  113.2s elapsed  ETA 125.1s   
+  [############-------------] 20/40  svm_rbf               seed 51  114.8s elapsed  ETA 114.8s   
+  [#############------------] 21/40  logistic_regression   seed 42  115.0s elapsed  ETA 104.0s   
+  [#############------------] 22/40  logistic_regression   seed 43  115.2s elapsed  ETA  94.3s   
+  [##############-----------] 23/40  logistic_regression   seed 44  115.5s elapsed  ETA  85.3s   
+  [###############----------] 24/40  logistic_regression   seed 45  115.7s elapsed  ETA  77.1s   
+  [###############----------] 25/40  logistic_regression   seed 46  115.9s elapsed  ETA  69.5s   
+  [################---------] 26/40  logistic_regression   seed 47  116.1s elapsed  ETA  62.5s   
+  [################---------] 27/40  logistic_regression   seed 48  116.3s elapsed  ETA  56.0s   
+  [#################--------] 28/40  logistic_regression   seed 49  116.6s elapsed  ETA  50.0s   
+  [##################-------] 29/40  logistic_regression   seed 50  116.8s elapsed  ETA  44.3s   
+  [##################-------] 30/40  logistic_regression   seed 51  117.0s elapsed  ETA  39.0s   
+  [###################------] 31/40  mlp                   seed 42  123.0s elapsed  ETA  35.7s   
+  [####################-----] 32/40  mlp                   seed 43  129.8s elapsed  ETA  32.5s   
+  [####################-----] 33/40  mlp                   seed 44  136.4s elapsed  ETA  28.9s   
+  [#####################----] 34/40  mlp                   seed 45  142.6s elapsed  ETA  25.2s   
+  [#####################----] 35/40  mlp                   seed 46  149.4s elapsed  ETA  21.3s   
+  [######################---] 36/40  mlp                   seed 47  156.4s elapsed  ETA  17.4s   
+  [#######################--] 37/40  mlp                   seed 48  163.3s elapsed  ETA  13.2s   
+  [#######################--] 38/40  mlp                   seed 49  169.5s elapsed  ETA   8.9s   
+  [########################-] 39/40  mlp                   seed 50  176.3s elapsed  ETA   4.5s   
+  [#########################] 40/40  mlp                   seed 51  183.2s elapsed  ETA   0.0s   
+Wrote graph-level features to papers/results/dim_4/fastmap_features.csv
+Wrote embedding comparison to papers/results/dim_4/classifier_results.csv
+Wrote per-sample predictions to papers/results/dim_4/classifier_predictions.csv
+Wrote aggregated statistics (10 seeds) to papers/results/dim_4/classifier_results_stats.csv
+vertex_cover | fastmap_only + random_forest: accuracy=0.876 +/- 0.007 (95% CI +/-0.005), f1=0.891 +/- 0.006
+independent_set | fastmap_only + random_forest: accuracy=0.885 +/- 0.006 (95% CI +/-0.005), f1=0.900 +/- 0.006
+dominating_set | fastmap_only + random_forest: accuracy=0.941 +/- 0.005 (95% CI +/-0.003), f1=0.951 +/- 0.004
+clique | fastmap_only + random_forest: accuracy=0.904 +/- 0.008 (95% CI +/-0.006), f1=0.917 +/- 0.008
+vertex_cover | fastmap_nn_b + random_forest: accuracy=0.896 +/- 0.009 (95% CI +/-0.006), f1=0.910 +/- 0.008
+independent_set | fastmap_nn_b + random_forest: accuracy=0.905 +/- 0.007 (95% CI +/-0.005), f1=0.918 +/- 0.007
+dominating_set | fastmap_nn_b + random_forest: accuracy=0.945 +/- 0.005 (95% CI +/-0.004), f1=0.954 +/- 0.004
+clique | fastmap_nn_b + random_forest: accuracy=0.927 +/- 0.006 (95% CI +/-0.005), f1=0.938 +/- 0.006
+vertex_cover | fastmap_only + svm_rbf: accuracy=0.880 +/- 0.009 (95% CI +/-0.006), f1=0.897 +/- 0.007
+independent_set | fastmap_only + svm_rbf: accuracy=0.885 +/- 0.010 (95% CI +/-0.007), f1=0.901 +/- 0.008
+dominating_set | fastmap_only + svm_rbf: accuracy=0.936 +/- 0.005 (95% CI +/-0.004), f1=0.947 +/- 0.005
+clique | fastmap_only + svm_rbf: accuracy=0.904 +/- 0.007 (95% CI +/-0.005), f1=0.919 +/- 0.007
+vertex_cover | fastmap_nn_b + svm_rbf: accuracy=0.903 +/- 0.009 (95% CI +/-0.007), f1=0.917 +/- 0.009
+independent_set | fastmap_nn_b + svm_rbf: accuracy=0.907 +/- 0.009 (95% CI +/-0.006), f1=0.921 +/- 0.008
+dominating_set | fastmap_nn_b + svm_rbf: accuracy=0.942 +/- 0.003 (95% CI +/-0.002), f1=0.951 +/- 0.003
+clique | fastmap_nn_b + svm_rbf: accuracy=0.909 +/- 0.008 (95% CI +/-0.006), f1=0.924 +/- 0.007
+vertex_cover | fastmap_only + logistic_regression: accuracy=0.884 +/- 0.006 (95% CI +/-0.004), f1=0.901 +/- 0.005
+independent_set | fastmap_only + logistic_regression: accuracy=0.885 +/- 0.006 (95% CI +/-0.004), f1=0.902 +/- 0.005
+dominating_set | fastmap_only + logistic_regression: accuracy=0.940 +/- 0.004 (95% CI +/-0.003), f1=0.950 +/- 0.003
+clique | fastmap_only + logistic_regression: accuracy=0.898 +/- 0.009 (95% CI +/-0.006), f1=0.913 +/- 0.009
+vertex_cover | fastmap_nn_b + logistic_regression: accuracy=0.917 +/- 0.008 (95% CI +/-0.006), f1=0.930 +/- 0.007
+independent_set | fastmap_nn_b + logistic_regression: accuracy=0.917 +/- 0.008 (95% CI +/-0.006), f1=0.929 +/- 0.007
+dominating_set | fastmap_nn_b + logistic_regression: accuracy=0.950 +/- 0.005 (95% CI +/-0.004), f1=0.958 +/- 0.004
+clique | fastmap_nn_b + logistic_regression: accuracy=0.923 +/- 0.009 (95% CI +/-0.006), f1=0.935 +/- 0.008
+vertex_cover | fastmap_only + mlp: accuracy=0.872 +/- 0.010 (95% CI +/-0.007), f1=0.893 +/- 0.008
+independent_set | fastmap_only + mlp: accuracy=0.874 +/- 0.009 (95% CI +/-0.006), f1=0.895 +/- 0.006
+dominating_set | fastmap_only + mlp: accuracy=0.935 +/- 0.006 (95% CI +/-0.005), f1=0.946 +/- 0.005
+clique | fastmap_only + mlp: accuracy=0.898 +/- 0.007 (95% CI +/-0.005), f1=0.915 +/- 0.006
+vertex_cover | fastmap_nn_b + mlp: accuracy=0.906 +/- 0.007 (95% CI +/-0.005), f1=0.922 +/- 0.006
+independent_set | fastmap_nn_b + mlp: accuracy=0.907 +/- 0.007 (95% CI +/-0.005), f1=0.923 +/- 0.006
+dominating_set | fastmap_nn_b + mlp: accuracy=0.945 +/- 0.005 (95% CI +/-0.004), f1=0.955 +/- 0.004
+clique | fastmap_nn_b + mlp: accuracy=0.910 +/- 0.013 (95% CI +/-0.009), f1=0.926 +/- 0.010

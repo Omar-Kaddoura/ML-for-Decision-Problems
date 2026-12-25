@@ -1,0 +1,289 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\graphicspath{{../figures/}}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\newcommand{\NNG}{\textsc{NN-Graph}}
+\newcommand{\Shape}{\textsc{Shape}}
+
+\begin{document}
+
+\title{Training-Free Graph Embeddings for NP-hard Decision Problems: FastMap Matches Learned Embeddings at a Fraction of the Cost\thanks{This research project was supported by the Lebanese American University under the President's Intramural Research Fund PIRF0056.}}
+\titlerunning{FastMap vs.\ Learned Embeddings for NP-hard Decision Problems}
+
+\author{Faisal N. Abu-Khzam \and Omar Kaddoura}
+\authorrunning{Abu-Khzam and Kaddoura}
+\institute{Department of Computer Science and Mathematics\\
+Lebanese American University, Beirut, Lebanon}
+
+\maketitle
+
+\begin{abstract}
+Learning to predict the answer to an NP-hard graph decision problem requires turning each graph into a vector. The usual choices are learned embeddings: DeepWalk and Node2Vec train a skip-gram model on random walks for every graph, and Graph2Vec trains a document model over a whole corpus. We ask whether this training is necessary. We compare these three methods with FastMap, a training-free embedding that places vertices in Euclidean space by projecting shortest-path distances onto pivot pairs. The comparison covers Vertex Cover, Independent Set, Dominating Set and Clique on 10{,}000 exactly labelled instances, four classifiers, ten random graph-level splits and three random-graph families. We make three methodological changes to earlier comparisons. First, we hold the readout (the map from node coordinates to a graph vector) fixed across embeddings, so that differences reflect the embedding rather than the summary. Second, we train Graph2Vec on the training graphs only and infer vectors for unseen graphs, instead of training it on the whole corpus including the test graphs. Third, we time the full path from graph to feature vector for every method. With a matched readout, FastMap is as accurate as or more accurate than every learned embedding on Erd\H{o}s--R\'enyi graphs (92.3\% vs.\ 92.1\% for Node2Vec, 91.4\% for DeepWalk and 88.5\% for Graph2Vec). It is the most accurate embedding on Barab\'asi--Albert graphs and 0.7 points behind Graph2Vec on Watts--Strogatz graphs. Training Graph2Vec on the test graphs, as is common, would overstate it by up to 3.4 points. It is 52--89$\times$ faster than Node2Vec and 33--56$\times$ faster than DeepWalk end to end, and it processes each graph independently. We also show that the choice of readout changes accuracy more than the choice of embedding, and that a vector of classical graph statistics remains a strong reference that all embeddings trail.
+\keywords{FastMap \and graph embedding \and Node2Vec \and DeepWalk \and Graph2Vec \and NP-hard decision problems}
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Many combinatorial questions about graphs are NP-complete in their decision form~\cite{garey1979computers}. Does $G$ have a vertex cover of at most $k$ vertices? An independent set or a clique of at least $k$? A dominating set of at most $k$? Exact algorithms answer these questions but scale exponentially. Learned predictors that answer them quickly, without a guarantee, are useful as a filter before an exact solver, for instance generation, and for studying which structural properties make instances hard~\cite{bengio2021machine,cappart2023combinatorial}.
+
+A simple and widely used pipeline embeds each graph, summarises the embedding into a fixed-length vector, and trains an off-the-shelf classifier. The embedding is usually learned. DeepWalk~\cite{perozzi2014deepwalk} and Node2Vec~\cite{grover2016node2vec} generate random walks and train a skip-gram model~\cite{mikolov2013distributed} to produce vertex vectors, and Graph2Vec~\cite{narayanan2017graph2vec} trains a document model~\cite{le2014distributed} on Weisfeiler--Lehman subtree patterns~\cite{shervashidze2011weisfeiler} to produce one vector per graph. These methods work, but they introduce training into what is otherwise a preprocessing step. Their cost grows with the number of graphs, they depend on random seeds, and Graph2Vec must be retrained (or extended by inference) when a new graph arrives.
+
+FastMap~\cite{faloutsos1995fastmap,cohen2018fastmap} offers a different trade-off. It embeds the vertices of a graph in $\mathbb{R}^d$ by repeatedly choosing two distant pivot vertices and projecting all vertices onto the line through them, so that Euclidean distances approximate shortest-path distances. It involves no optimisation and no corpus, and each graph is embedded independently. The question we address is whether this simplicity costs accuracy on decision problems.
+
+Answering the question fairly requires care on two points that earlier comparisons, including our own preliminary work, handled loosely.
+
+\emph{The readout.} Node-level embeddings must be summarised into a graph vector, and accuracy depends heavily on how. When different embeddings are paired with different summaries, an apparent difference between embeddings may be a difference between summaries. We therefore evaluate every node-level embedding with the same two readouts.
+
+\emph{The Graph2Vec protocol.} Graph2Vec learns one vector per graph from a corpus, and it is often trained on every graph available, test graphs included. The labels stay hidden, but the test graphs still shape the embedding space, which a deployed system meeting a new graph cannot do. We train it on the training graphs of each split only and infer vectors for the rest.
+
+\emph{The cost.} Embedding times are often reported for the model-fitting step only. That excludes random-walk generation for DeepWalk and Node2Vec, corpus construction for Graph2Vec, and the distance computation for FastMap. We time the complete path from graph to feature vector for every method, on the same machine, with nothing else running.
+
+Our contributions are:
+\begin{enumerate}
+\item A readout-controlled comparison of FastMap, DeepWalk, Node2Vec and Graph2Vec on four NP-hard decision problems and three graph families, with ten paired random splits and four classifiers per configuration.
+\item Evidence that FastMap matches or exceeds the learned embeddings when the readout is held fixed. FastMap with the \NNG{} readout is the most accurate embedding-based method on Erd\H{o}s--R\'enyi graphs, and FastMap is the most accurate embedding on Barab\'asi--Albert graphs.
+\item Evidence that the transductive Graph2Vec protocol inflates its accuracy, by 3.4 points on Erd\H{o}s--R\'enyi and 1.8 points on Barab\'asi--Albert graphs, enough to change its rank among the embeddings.
+\item End-to-end timings showing that FastMap is one to two orders of magnitude cheaper than the walk-based methods, and cheaper than Graph2Vec without needing a training corpus.
+\item Evidence that the readout matters more than the embedding. A single readout raises every node-level embedding by 1.8 to 3.0 points and compresses the gaps between them from 2.1 points to 0.9.
+\end{enumerate}
+
+%======================================================================
+\section{Related Work}
+%======================================================================
+
+\paragraph{Learning for NP-hard problems.} Graph neural networks have been trained to decide satisfiability~\cite{selsam2019learning} and the travelling salesperson problem~\cite{prates2019learning}, and to construct solutions for vertex cover, maximum independent set and related problems~\cite{khalil2017learning,li2018combinatorial}. See~\cite{bengio2021machine,cappart2023combinatorial} for surveys. Our setting is lighter: a fixed embedding followed by a standard classifier, with no end-to-end training.
+
+\paragraph{Graph embeddings.} DeepWalk~\cite{perozzi2014deepwalk} treats truncated uniform random walks as sentences and learns vertex vectors with skip-gram. Node2Vec~\cite{grover2016node2vec} biases the walks with return and in-out parameters to interpolate between breadth-first and depth-first exploration. Graph2Vec~\cite{narayanan2017graph2vec} learns whole-graph vectors from rooted subgraphs. FastMap was introduced for general distance functions~\cite{faloutsos1995fastmap} and adapted to graphs by Cohen et al.~\cite{cohen2018fastmap}, who showed that it needs only $O(d)$ single-source shortest-path computations. Li et al.~\cite{li2019fastmap} used it to solve graph problems in Euclidean space.
+
+\paragraph{Fair comparison.} Errica et al.~\cite{errica2020fair} showed that graph classifiers are often compared under inconsistent protocols and that simple structural baselines are competitive. B\"other et al.~\cite{bother2022s} reached a similar conclusion for learned combinatorial optimisation. We adopt their recommendations: shared splits, paired comparisons and a non-learned baseline.
+
+%======================================================================
+\section{Methods}
+%======================================================================
+
+\subsection{Embeddings}
+
+All embeddings use dimension $d=8$.
+
+\paragraph{FastMap.} Given the shortest-path distance matrix $D$ (with unreachable pairs set to one more than the largest finite distance), FastMap repeats $d$ times: choose pivots $a,b$ by five rounds of farthest-point search from a random vertex; set $x_{v,c}=(D_{av}^2+D_{ab}^2-D_{bv}^2)/(2D_{ab})$; replace $D$ by the residual $\sqrt{|D_{uv}^2-(x_{u,c}-x_{v,c})^2|}$. For each vertex we also compute a small radius $r_v$ (largest embedded distance to a neighbour) and a large radius $R_v$ (smallest embedded distance to a non-neighbour).
+
+\paragraph{DeepWalk and Node2Vec.} Ten walks of length 20 start at each vertex. DeepWalk uses uniform transitions, and Node2Vec uses return parameter $p=0.5$ and in-out parameter $q=2$. A skip-gram model with window 5 is trained for 20 epochs with a single worker (gensim~\cite{rehurek2010software}).
+
+\paragraph{Graph2Vec.} Each graph becomes a document of Weisfeiler--Lehman labels (initial label = degree, two iterations), and a PV-DBOW model is trained for 40 epochs on the training graphs of each split only. The model is then frozen, and a vector is inferred for every graph, training and test, with gensim's inference step, so that both sides of the split are embedded by the same procedure. This was more accurate than keeping the fitted vectors for the training graphs on all three families ($+0.6$, $+1.6$ and $+1.5$ points), so it is the version we report. For reference, we also report the \emph{transductive} variant used in earlier comparisons, including our own preliminary work, in which the model is trained once on all 500 graphs, test graphs included (without labels).
+
+\subsection{Readouts}
+
+Each feature vector contains $n$, $k$ and $k/n$, since the label depends on $k$.
+
+\paragraph{\Shape{} statistics.} For node-level embeddings: the mean, standard deviation, minimum and maximum of each coordinate, of the vertex norms and of all embedded pairwise distances. FastMap additionally contributes the same four statistics of $r_v$, $R_v$ and $R_v-r_v$, and the fraction of vertices with $R_v>r_v$ (56 features in total, 43 for DeepWalk and Node2Vec).
+
+\paragraph{\NNG{}.} Each vertex points to its embedded nearest neighbour. The 27 features describe the resulting functional graph (components, cycles, tails and in-degree distribution) and its agreement with the true edges (arrow precision and recall, $k$-NN edge precision, ranks of true neighbours in the distance ordering, and hop distances from each vertex to its nearest embedded neighbour). The readout is defined for any node-level embedding, which lets us apply the identical readout to FastMap, DeepWalk and Node2Vec. Unlike \Shape{} statistics, it reads the true edge set as well as the coordinates, which is why we apply it to all node-level embeddings alike and report a non-embedding baseline that also reads the edges. A companion paper studies this readout in detail.
+
+\paragraph{Graph2Vec.} Graph2Vec has no vertex vectors, so it is read out as its 8-dimensional graph vector.
+
+\paragraph{Reference: graph statistics.} As a non-embedding reference we use 19 classical statistics: edge count, density, degree mean, standard deviation, extrema, median and 90th percentile, maximum-degree ratio, isolated-vertex fraction, triangle count and triangles per vertex, transitivity, average clustering, number of components and largest-component fraction.
+
+\subsection{Data and protocol}
+
+We generate 500 distinct Erd\H{o}s--R\'enyi graphs~\cite{erdos1960evolution} with $n\in\{18,20,22,25\}$ and $p\in\{0.20,0.35,0.50,0.65\}$, and 500 graphs each from the Barab\'asi--Albert~\cite{barabasi1999emergence} ($m\in\{2,3,4\}$) and Watts--Strogatz~\cite{watts1998collective} (ring degree 4 or 6, rewiring probability 0.1 to 0.5) families with the same sizes. Exact optima come from branch and bound. Independent Set uses Gallai's identity $\alpha(G)=n-\tau(G)$ and Clique uses the complement graph. Each graph yields five instances per problem with $k\in\{\mathrm{opt}-2,\dots,\mathrm{opt}+2\}$, for 10{,}000 instances per family. The majority-class rate is 60\%.
+
+We split at the graph level (67\% train, 33\% test), so all instances of a graph fall on the same side. Every method uses the same ten splits (seeds 42--51), which makes comparisons paired. For each problem we train logistic regression (LR), a 500-tree random forest (RF), an RBF SVM and a three-layer MLP with fixed hyperparameters~\cite{pedregosa2011scikit}. We report accuracy averaged over problems and classifiers with a 95\% $t$-interval over seeds. For a pair of methods we report the mean per-seed difference with its interval and the number of the 16 problem--classifier cells won.
+
+\paragraph{Timing.} We measure wall-clock time from the edge list to the final feature vector, for all 500 Erd\H{o}s--R\'enyi graphs, on one core of an Apple-silicon laptop with no other workload. For FastMap this includes all-pairs shortest paths, the projection, the radii and the readout. For DeepWalk and Node2Vec it includes walk generation, skip-gram training and the readout. For Graph2Vec it includes building the WL documents, fitting the model on 67\% of the graphs and inferring a vector for every graph. We report the median of three runs (one run for the walk-based methods, whose run-to-run variation is small compared with the gaps).
+
+%======================================================================
+\section{Results}
+%======================================================================
+
+\subsection{Accuracy with a shared readout}
+
+\Cref{tab:shape} compares the embeddings when node-level methods use \Shape{} statistics, the readout used in most prior comparisons. FastMap (90.5\%) and Node2Vec (90.1\%) are statistically tied ($+0.43\pm0.32$, 9/16 cells). FastMap beats DeepWalk by $+2.09\pm0.32$ points in all 16 cells. Graph2Vec (88.5\%) ties with DeepWalk and is $2.08\pm1.00$ points behind FastMap (11/16 cells). Its accuracy varies more across splits than that of any other method ($\pm0.9$), and it is weakest with the MLP (84.8\%).
+
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) on Erd\H{o}s--R\'enyi graphs with the \Shape{} readout for node-level embeddings. Left: by problem (mean over classifiers). Right: by classifier (mean over problems). ``All'' has a 95\% CI over ten seeds.}\label{tab:shape}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc|cccc|c}
+\toprule
+ & VC & IS & DS & Clique & LR & RF & SVM & MLP & All \\
+\midrule
+FastMap   & 88.8 & 89.2 & 93.8 & 90.4 & 91.3 & 90.3 & 90.6 & 90.0 & 90.5 $\pm$0.2 \\
+Node2Vec  & 87.9 & 88.2 & 93.8 & 90.6 & 90.7 & 90.7 & 89.8 & 89.1 & 90.1 $\pm$0.3 \\
+DeepWalk  & 86.0 & 86.6 & 92.8 & 88.4 & 88.2 & 89.4 & 88.3 & 87.8 & 88.4 $\pm$0.4 \\
+Graph2Vec & 85.9 & 85.2 & 92.4 & 90.3 & 89.8 & 90.4 & 88.9 & 84.8 & 88.5 $\pm$0.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accuracy with a matched, stronger readout}
+
+\Shape{} statistics ignore which embedded points correspond to adjacent vertices. \Cref{tab:nng} applies the \NNG{} readout to all three node-level embeddings. Every embedding improves, by $+1.76\pm0.25$ points for FastMap, $+1.98\pm0.17$ for Node2Vec and $+2.95\pm0.28$ for DeepWalk, each in 16 of 16 cells. The ranking then favours FastMap. FastMap with \NNG{} reaches 92.3\%, ahead of Node2Vec with \NNG{} ($+0.22\pm0.17$, 12/16 cells), DeepWalk with \NNG{} ($+0.90\pm0.16$, 14/16) and Graph2Vec ($+3.84\pm1.02$, 16/16). It is also ahead of transductive Graph2Vec, which was trained on the test graphs (91.8\%). It is the most accurate embedding-based method on all four problems.
+
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) on Erd\H{o}s--R\'enyi graphs with the \NNG{} readout for every node-level embedding. Graph2Vec has no vertex vectors and keeps its own readout; it and the graph-statistics reference are repeated for comparison. $^\dagger$Transductive Graph2Vec, trained on all graphs including the test graphs; shown for reference and not bolded.}\label{tab:nng}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc|cccc|c}
+\toprule
+ & VC & IS & DS & Clique & LR & RF & SVM & MLP & All \\
+\midrule
+\textbf{FastMap} & \textbf{91.1} & \textbf{91.4} & \textbf{94.7} & \textbf{92.0} & 93.0 & \textbf{92.1} & \textbf{91.8} & \textbf{92.3} & \textbf{92.3} $\pm$0.3 \\
+Node2Vec & 90.9 & 91.1 & 94.5 & 91.8 & 93.0 & 91.7 & 91.7 & 91.9 & 92.1 $\pm$0.3 \\
+DeepWalk & 89.7 & 89.9 & 94.3 & 91.7 & 92.5 & 90.9 & 90.8 & 91.4 & 91.4 $\pm$0.3 \\
+Graph2Vec         & 85.9 & 85.2 & 92.4 & 90.3 & 89.8 & 90.4 & 88.9 & 84.8 & 88.5 $\pm$0.9 \\
+\midrule
+Graph2Vec$^\dagger$ & 90.5 & 90.6 & 94.3 & 91.8 & 91.6 & 92.1 & 92.1 & 91.4 & 91.8 $\pm$0.4 \\
+Graph statistics  & 92.4 & 92.5 & 95.4 & 93.9 & 93.7 & 93.1 & 93.7 & 93.7 & 93.6 $\pm$0.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Readout versus embedding.} Under \Shape{} statistics, the three node-level embeddings span 2.1 points (88.4 to 90.5). Under \NNG{} they span 0.9 points (91.4 to 92.3). Changing the readout raises each node-level embedding by 1.8 to 3.0 points, more than the gap between the two best node-level embeddings under either readout (0.4 points under \Shape{}, 0.2 under \NNG{}). Comparisons of graph embeddings for decision problems that do not control the readout can therefore mislead in either direction.
+
+\paragraph{Transductive versus inductive Graph2Vec.} Training Graph2Vec on the full corpus, test graphs included, raises its accuracy by $3.35\pm1.10$ points on Erd\H{o}s--R\'enyi graphs (16/16 cells) and $1.83\pm0.41$ on Barab\'asi--Albert graphs (10/16), and lowers it slightly on Watts--Strogatz graphs ($-0.37\pm0.19$). On Erd\H{o}s--R\'enyi graphs this changes the conclusion. Under the protocol of our preliminary comparison (\Shape{} statistics, transductive Graph2Vec), Graph2Vec ranks first among the embeddings. With a matched readout and inductive Graph2Vec, it ranks last.
+
+\subsection{Cost}
+
+\Cref{tab:time} and \cref{fig:tradeoff} report end-to-end feature-extraction time. FastMap with \Shape{} statistics takes 0.37\,ms per graph. Node2Vec with the same readout takes 33.2\,ms, 89 times longer, and DeepWalk 20.9\,ms, 56 times longer. With \NNG{}, whose readout is slightly more expensive, the ratios are 52$\times$ and 33$\times$. Almost all of the walk-based cost is walk generation and skip-gram training, which are paid for every graph. Graph2Vec costs 0.98\,ms per graph, 2.6 times FastMap, amortised over fitting on the training graphs and inferring every graph. Once the model is fitted, a new graph costs 0.50\,ms (1.4 times FastMap). That figure needs a fitted model, and so a training corpus from the same distribution, whereas FastMap processes each graph on its own.
+
+\begin{table}[t]
+\centering
+\caption{End-to-end feature-extraction time on 500 Erd\H{o}s--R\'enyi graphs (single core). The ratio is relative to FastMap with the \Shape{} readout.}\label{tab:time}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & ms / graph & total (s) & ratio \\
+\midrule
+FastMap coordinates only       & 0.25 & 0.12 & 0.7$\times$ \\
+FastMap + \Shape{}             & 0.37 & 0.19 & 1.0$\times$ \\
+FastMap + \NNG{}               & 0.64 & 0.32 & 1.7$\times$ \\
+Graph2Vec, new graph (fitted model) & 0.50 & 0.25 & 1.4$\times$ \\
+Graph2Vec, fit + infer (amortised)  & 0.98 & 0.49 & 2.6$\times$ \\
+DeepWalk + \Shape{}            & 20.94 & 10.47 & 56$\times$ \\
+DeepWalk + \NNG{}              & 21.25 & 10.63 & 57$\times$ \\
+Node2Vec + \Shape{}            & 33.22 & 16.61 & 89$\times$ \\
+Node2Vec + \NNG{}              & 33.47 & 16.74 & 90$\times$ \\
+\midrule
+Graph statistics               & 0.36 & 0.18 & 1.0$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{accuracy_vs_time.pdf}
+\caption{Accuracy against end-to-end feature-extraction time per graph (log scale) on Erd\H{o}s--R\'enyi graphs. FastMap in blue, learned embeddings in orange, graph statistics in grey.}\label{fig:tradeoff}
+\end{figure}
+
+Among embedding-based methods, FastMap with \NNG{} lies on the accuracy--cost frontier: no other embedding is both more accurate and cheaper. FastMap with \Shape{} statistics is the cheapest embedding-based configuration overall.
+
+\subsection{Other graph families}
+
+\Cref{tab:families} repeats the comparison with the \Shape{} readout on Barab\'asi--Albert and Watts--Strogatz graphs. FastMap with \NNG{} was also run on both families.
+
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) by graph family, mean over four problems, four classifiers and ten seeds (95\% CIs are at most $\pm0.5$, except inductive Graph2Vec on Erd\H{o}s--R\'enyi graphs, $\pm0.9$). Node-level embeddings use the \Shape{} readout unless marked. $^\dagger$Transductive Graph2Vec, trained on all graphs including the test graphs; shown for reference and not bolded.}\label{tab:families}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccc}
+\toprule
+Embedding & Erd\H{o}s--R\'enyi & Barab\'asi--Albert & Watts--Strogatz \\
+\midrule
+FastMap            & 90.5 & \textbf{89.1} & 91.9 \\
+FastMap + \NNG{}   & \textbf{92.3} & \textbf{89.1} & 93.6 \\
+Node2Vec           & 90.1 & 87.8 & 92.3 \\
+DeepWalk           & 88.4 & 87.2 & 89.4 \\
+Graph2Vec          & 88.5 & 86.8 & \textbf{94.3} \\
+\midrule
+Graph2Vec$^\dagger$ & 91.8 & 88.6 & 93.9 \\
+Graph statistics   & 93.6 & 91.7 & 95.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On Barab\'asi--Albert graphs, FastMap is the most accurate embedding with either readout. With \Shape{} statistics it beats Node2Vec by $+1.28\pm0.33$ (14/16 cells), and with \NNG{} it beats Graph2Vec by $+2.37\pm0.35$ (12/16). On Watts--Strogatz graphs, Graph2Vec is the most accurate embedding. FastMap with \NNG{} is $0.67\pm0.25$ points behind and wins 1 of 16 cells, a small but consistent gap. With \Shape{} statistics, FastMap is slightly behind Node2Vec ($-0.38\pm0.24$). DeepWalk and Graph2Vec are the two weakest embeddings on Erd\H{o}s--R\'enyi and Barab\'asi--Albert graphs. Taken together, FastMap is the most accurate embedding on two of the three families and second on the third, at a cost one to two orders of magnitude below the walk-based methods.
+
+\subsection{Embedding dimension}
+
+FastMap is insensitive to $d$. Over $d\in\{2,4,8,16\}$ on Erd\H{o}s--R\'enyi graphs, accuracy with \Shape{} varies between 89.5\% and 90.5\%, and with \NNG{} between 91.9\% and 92.3\%. FastMap with \NNG{} at $d=2$ (91.9\%) is already more accurate than Node2Vec and DeepWalk with \Shape{} statistics at $d=8$, and close to Node2Vec with \NNG{}.
+
+%======================================================================
+\section{Discussion}
+%======================================================================
+
+\paragraph{Training is not what makes an embedding useful here.} For deciding vertex cover, independent set, dominating set and clique, a training-free distance embedding carries as much usable information as embeddings learned from random walks or subtree patterns, provided it is read out appropriately. A plausible reason is that all four problems are defined by short-range distance relations: cover and independence constrain pairs at distance 1, domination concerns distance at most 1, and cliques are sets of diameter 1. FastMap's objective, preserving shortest-path distances, is aligned with these relations, whereas skip-gram objectives preserve co-occurrence along walks, which is a more indirect proxy.
+
+\paragraph{Practical advantages.} Beyond accuracy and speed, FastMap is inductive, so a new graph is embedded with no retraining. It is deterministic given a seed and has a single hyperparameter, $d$, to which accuracy is insensitive. Its coordinates are interpretable as projections onto pivot pairs. DeepWalk and Node2Vec require choosing walk counts, walk lengths, window size, epochs and (for Node2Vec) $p$ and $q$. Graph2Vec requires a training corpus from the same distribution as the graphs it will embed.
+
+\paragraph{The reference that all embeddings trail.} Nineteen classical graph statistics reach 93.6\%, ahead of every embedding (1.3 points ahead of FastMap with \NNG{}, 0/16 cells), and they cost about as much as FastMap. We report this because it bounds what embedding-based pipelines currently deliver on these problems. It also suggests where to look next: the best use of an embedding may be to complement structural statistics, or to support solution-level reasoning, rather than to replace them.
+
+\paragraph{Limitations.} Exact labels restrict our graphs to at most 25 vertices. Our FastMap implementation computes all-pairs distances, which is affordable at this size. The graph variant of FastMap needs only $O(d)$ single-source shortest-path computations~\cite{cohen2018fastmap}, so its advantage should grow with graph size, but we have not measured this. Walk generation is implemented in Python, and optimised walk samplers would narrow the walk-based gap by a constant factor without removing the per-graph training. Hyperparameters of all embeddings follow common defaults and were not tuned per problem. Graph2Vec was evaluated with one inference setting (40 epochs, corpus of 335 graphs). Longer inference or a larger corpus might narrow its gap on Erd\H{o}s--R\'enyi and Barab\'asi--Albert graphs.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+
+We compared a training-free embedding, FastMap, with three learned embeddings for predicting four NP-hard graph decision problems, controlling for the readout and timing every method end to end. With a matched readout, FastMap is as accurate as or more accurate than DeepWalk, Node2Vec and Graph2Vec on Erd\H{o}s--R\'enyi and Barab\'asi--Albert graphs, and 0.7 points behind Graph2Vec on Watts--Strogatz graphs. It is 33--89$\times$ cheaper than the walk-based embeddings and needs no corpus. Training Graph2Vec on the test graphs, a common shortcut, overstates it by up to 3.4 points. The readout turned out to matter more than the embedding, and classical graph statistics remain a strong reference. For this class of problems, learning an embedding buys little or no accuracy beyond what a distance-preserving projection already provides.
+
+\begin{thebibliography}{99}
+
+\bibitem{barabasi1999emergence} Barab\'asi, A.L., Albert, R.: Emergence of scaling in random networks. Science \textbf{286}(5439), 509--512 (1999)
+
+\bibitem{bengio2021machine} Bengio, Y., Lodi, A., Prouvost, A.: Machine learning for combinatorial optimization: a methodological tour d'horizon. European Journal of Operational Research \textbf{290}(2), 405--421 (2021)
+
+\bibitem{bother2022s} B\"other, M., Ki{\ss}ig, O., Taraz, M., Cohen, S., Seidel, K., Friedrich, T.: What's wrong with deep learning in tree search for combinatorial optimization. In: International Conference on Learning Representations (ICLR) (2022)
+
+\bibitem{cappart2023combinatorial} Cappart, Q., Ch\'etelat, D., Khalil, E.B., Lodi, A., Morris, C., Veli\v{c}kovi\'c, P.: Combinatorial optimization and reasoning with graph neural networks. Journal of Machine Learning Research \textbf{24}(130), 1--61 (2023)
+
+\bibitem{cohen2018fastmap} Cohen, L., Uras, T., Jahangiri, S., Arunasalam, A., Koenig, S., Kumar, T.K.S.: The FastMap algorithm for shortest path computations. In: Proceedings of IJCAI, pp. 1427--1433 (2018)
+
+\bibitem{erdos1960evolution} Erd\H{o}s, P., R\'enyi, A.: On the evolution of random graphs. Publications of the Mathematical Institute of the Hungarian Academy of Sciences \textbf{5}, 17--61 (1960)
+
+\bibitem{errica2020fair} Errica, F., Podda, M., Bacciu, D., Micheli, A.: A fair comparison of graph neural networks for graph classification. In: International Conference on Learning Representations (ICLR) (2020)
+
+\bibitem{faloutsos1995fastmap} Faloutsos, C., Lin, K.I.: FastMap: a fast algorithm for indexing, data-mining and visualization of traditional and multimedia datasets. In: Proceedings of ACM SIGMOD, pp. 163--174 (1995)
+
+\bibitem{garey1979computers} Garey, M.R., Johnson, D.S.: Computers and Intractability: A Guide to the Theory of NP-Completeness. W.H. Freeman (1979)
+
+\bibitem{grover2016node2vec} Grover, A., Leskovec, J.: node2vec: scalable feature learning for networks. In: Proceedings of ACM SIGKDD, pp. 855--864 (2016)
+
+\bibitem{khalil2017learning} Khalil, E., Dai, H., Zhang, Y., Dilkina, B., Song, L.: Learning combinatorial optimization algorithms over graphs. In: Advances in Neural Information Processing Systems (NeurIPS), vol.~30 (2017)
+
+\bibitem{le2014distributed} Le, Q., Mikolov, T.: Distributed representations of sentences and documents. In: Proceedings of ICML, pp. 1188--1196 (2014)
+
+\bibitem{li2019fastmap} Li, J., Felner, A., Koenig, S., Kumar, T.K.S.: Using FastMap to solve graph problems in a Euclidean space. In: Proceedings of ICAPS, pp. 273--278 (2019)
+
+\bibitem{li2018combinatorial} Li, Z., Chen, Q., Koltun, V.: Combinatorial optimization with graph convolutional networks and guided tree search. In: Advances in Neural Information Processing Systems (NeurIPS), vol.~31 (2018)
+
+\bibitem{mikolov2013distributed} Mikolov, T., Sutskever, I., Chen, K., Corrado, G.S., Dean, J.: Distributed representations of words and phrases and their compositionality. In: Advances in Neural Information Processing Systems (NeurIPS), vol.~26 (2013)
+
+\bibitem{narayanan2017graph2vec} Narayanan, A., Chandramohan, M., Venkatesan, R., Chen, L., Liu, Y., Jaiswal, S.: graph2vec: learning distributed representations of graphs. arXiv preprint arXiv:1707.05005 (2017)
+
+\bibitem{pedregosa2011scikit} Pedregosa, F., et al.: Scikit-learn: machine learning in Python. Journal of Machine Learning Research \textbf{12}, 2825--2830 (2011)
+
+\bibitem{perozzi2014deepwalk} Perozzi, B., Al-Rfou, R., Skiena, S.: DeepWalk: online learning of social representations. In: Proceedings of ACM SIGKDD, pp. 701--710 (2014)
+
+\bibitem{prates2019learning} Prates, M., Avelar, P.H.C., Lemos, H., Lamb, L.C., Vardi, M.Y.: Learning to solve NP-complete problems: a graph neural network for decision TSP. In: Proceedings of AAAI, vol.~33, pp. 4731--4738 (2019)
+
+\bibitem{rehurek2010software} \v{R}eh\r{u}\v{r}ek, R., Sojka, P.: Software framework for topic modelling with large corpora. In: Proceedings of the LREC 2010 Workshop on New Challenges for NLP Frameworks, pp. 45--50 (2010)
+
+\bibitem{selsam2019learning} Selsam, D., Lamm, M., B\"unz, B., Liang, P., de Moura, L., Dill, D.L.: Learning a SAT solver from single-bit supervision. In: International Conference on Learning Representations (ICLR) (2019)
+
+\bibitem{shervashidze2011weisfeiler} Shervashidze, N., Schweitzer, P., van Leeuwen, E.J., Mehlhorn, K., Borgwardt, K.M.: Weisfeiler--Lehman graph kernels. Journal of Machine Learning Research \textbf{12}, 2539--2561 (2011)
+
+\bibitem{watts1998collective} Watts, D.J., Strogatz, S.H.: Collective dynamics of `small-world' networks. Nature \textbf{393}(6684), 440--442 (1998)
+
+\end{thebibliography}
+
+\end{document}

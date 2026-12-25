@@ -1,0 +1,158 @@
+<title>Nearest-Neighbour Walk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one column; controls, then graph | embedding side by side, then the vector being built */
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --fg:#1b2230; --muted:#5d6878; --line:#d9dee6;
+  --edge:#b7c0cc; --accent:#1f6feb; --accent-soft:#dbe8fd; --start:#c2410c; --unvisited:#9aa5b4;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141b; --panel:#161d27; --fg:#e4e9f0; --muted:#97a3b4; --line:#2a3442;
+  --edge:#3c4858; --accent:#5b9cff; --accent-soft:#1c2c47; --start:#fb923c; --unvisited:#6b7789; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --panel:#161d27; --fg:#e4e9f0; --muted:#97a3b4; --line:#2a3442;
+  --edge:#3c4858; --accent:#5b9cff; --accent-soft:#1c2c47; --start:#fb923c; --unvisited:#6b7789; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+h1{font-family:var(--display);font-weight:600;font-size:1.9rem;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;font-size:1.05rem;margin:0 0 4px}
+p{margin:0;max-width:68ch;color:var(--muted)}
+ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px;max-width:75ch}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lbl{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:5px 11px;border-radius:6px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{width:180px;accent-color:var(--accent)}
+.stepread{font-family:var(--mono);font-size:.9rem;min-width:7ch}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.panels{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0;display:grid;gap:8px}
+svg{width:100%;height:auto;display:block}
+.vec{overflow-x:auto}
+table{border-collapse:collapse;font-family:var(--mono);font-size:.82rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:3px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-family:var(--body);font-weight:500;color:var(--muted);font-size:.75rem}
+tr.cur td{background:var(--accent-soft)}
+tr.pad td{color:var(--muted)}
+.flat{font-family:var(--mono);font-size:.8rem;line-height:1.7;word-break:break-all;color:var(--muted)}
+.flat b{color:var(--fg);font-weight:500}
+.flat .new{color:var(--accent);font-weight:500}
+.note{font-size:.85rem}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+  <header style="display:grid;gap:8px">
+    <h1>Nearest-Neighbour Walk</h1>
+    <p>How <code>fastmap_nn_walk</code> turns one graph into one feature vector. These are real outputs of the pipeline's FastMap and walk functions on three small example graphs.</p>
+  </header>
+  <ol class="steps">
+    <li>Embed every vertex with FastMap.</li>
+    <li>Start at the vertex with the smallest axis-0 coordinate.</li>
+    <li>Jump to the closest vertex in the embedding that hasn't been visited yet. Repeat until all vertices are visited.</li>
+    <li>Write down each vertex's coordinates in the order visited. That list, zero-padded to the largest graph size, is the vector.</li>
+  </ol>
+  <div class="controls">
+    <div class="group" role="group" aria-label="Example graph"><span class="lbl">Graph</span><span id="gbtns" class="group"></span></div>
+    <div class="group" role="group" aria-label="Embedding dimension"><span class="lbl">Dimension</span>
+      <button id="d2" aria-pressed="true">2D</button><button id="d8" aria-pressed="false">8D (pipeline default)</button></div>
+    <div class="group"><span class="lbl">Step</span>
+      <button id="prev" aria-label="Previous step">&larr;</button>
+      <input id="slider" type="range" min="1" value="1" aria-label="Walk step">
+      <button id="next" aria-label="Next step">&rarr;</button>
+      <button id="play">Play</button>
+      <span id="stepread" class="stepread"></span></div>
+  </div>
+  <p id="dimnote" class="note"></p>
+  <div class="panels">
+    <div class="panel"><h2>Original graph</h2><p class="note">Numbers inside visited vertices are the visit order. The walk ignores these edges.</p><svg id="gsvg" viewBox="0 0 400 400" role="img" aria-label="Original graph"></svg></div>
+    <div class="panel"><h2 id="etitle">FastMap embedding</h2><p class="note" id="enote">Arrows are the nearest-neighbour hops. Dashed circle: distance to the next hop.</p><svg id="esvg" viewBox="0 0 400 400" role="img" aria-label="Embedding with walk"></svg></div>
+  </div>
+  <div class="legend"><span><i class="dot" style="background:var(--start)"></i>start vertex</span><span><i class="dot" style="background:var(--accent)"></i>visited</span><span><i class="dot" style="background:var(--unvisited)"></i>not yet visited</span></div>
+  <div class="panel">
+    <h2>The vector being built</h2>
+    <p class="note" id="vnote"></p>
+    <div class="vec"><table id="vtab"></table></div>
+    <div class="flat" id="flat"></div>
+  </div>
+</div>
+<script>const DATA=[{"n": 10, "edges": [[0, 1], [0, 9], [1, 3], [1, 9], [2, 3], [2, 4], [2, 8], [3, 7], [3, 9], [4, 5], [4, 9], [5, 8], [6, 9]], "d2": {"coords": [[4.0, 1.291], [3.0, 2.195], [1.0, 2.066], [2.0, 2.84], [2.0, 0.775], [1.0, 0.0], [3.5, 1.42], [2.0, 3.873], [0.0, 1.291], [3.0, 1.549]], "order": [8, 2, 3, 7, 1, 9, 6, 0, 4, 5]}, "d8": {"coords": [[4.0, 1.291, 0.0, 0.688, 0.636, 0.708, 0.43, 0.235], [3.0, 2.195, 0.362, 0.3, 0.772, 0.0, 0.329, 0.277], [1.0, 2.066, 0.518, 0.0, 0.777, 0.357, 0.677, 0.0], [2.0, 2.84, 1.518, 0.633, 0.378, 0.808, 0.329, 0.277], [2.0, 0.775, 0.69, 1.279, 0.777, 0.357, 0.677, 0.0], [1.0, 0.0, 1.208, 0.592, 0.0, 0.426, 0.0, 0.0], [3.5, 1.42, 1.932, 0.688, 0.636, 0.708, 0.43, 0.235], [2.0, 3.873, 1.208, 0.592, 0.0, 0.426, 0.0, 0.0], [0.0, 1.291, 0.0, 0.688, 0.636, 0.708, 0.43, 0.235], [3.0, 1.549, 0.794, 0.484, 1.489, 0.426, 0.0, 0.0]], "order": [8, 2, 3, 7, 1, 9, 6, 0, 4, 5]}}, {"n": 12, "edges": [[0, 2], [0, 7], [0, 8], [0, 11], [1, 3], [1, 4], [1, 5], [2, 3], [2, 6], [3, 8], [4, 5], [4, 7], [4, 9], [4, 10], [4, 11], [5, 6], [5, 7], [7, 10], [7, 11], [8, 9], [10, 11]], "d2": {"coords": [[0.0, 1.5], [3.0, 1.5], [1.0, 0.167], [2.0, 1.5], [2.0, 2.0], [2.0, 1.0], [1.5, 0.0], [1.0, 1.5], [1.0, 2.833], [1.5, 3.0], [1.5, 2.333], [1.0, 2.333]], "order": [0, 7, 11, 8, 9, 10, 4, 3, 5, 1, 6, 2]}, "d8": {"coords": [[0.0, 1.5, 1.582, 1.403, 0.949, 0.18, 0.7, 0.585], [3.0, 1.5, 1.582, 1.403, 0.949, 0.18, 0.7, 0.585], [1.0, 0.167, 1.296, 0.0, 1.157, 0.614, 1.052, 0.565], [2.0, 1.5, 0.381, 0.827, 2.347, 0.841, 0.0, 0.565], [2.0, 2.0, 1.744, 2.107, 1.157, 0.614, 1.052, 0.565], [2.0, 1.0, 1.915, 1.503, 1.024, 0.0, 0.546, 0.671], [1.5, 0.0, 0.972, 1.118, 1.085, 0.617, 0.454, 1.195], [1.0, 1.5, 1.829, 1.456, 0.0, 0.841, 0.0, 0.565], [1.0, 2.833, 0.0, 1.219, 1.086, 0.942, 0.546, 0.671], [1.5, 3.0, 0.972, 1.118, 1.085, 0.617, 0.454, 1.195], [1.5, 2.333, 2.915, 1.219, 1.086, 0.942, 0.546, 0.671], [1.0, 2.333, 1.972, 1.096, 0.205, 0.328, 0.585, 0.0]], "order": [0, 11, 7, 5, 1, 4, 10, 9, 8, 3, 6, 2]}}, {"n": 14, "edges": [[0, 6], [0, 13], [1, 9], [2, 12], [3, 4], [3, 5], [3, 6], [3, 7], [3, 9], [3, 13], [4, 7], [4, 12], [5, 10], [6, 10], [7, 9], [7, 13], [8, 11], [8, 13], [9, 11], [9, 13], [10, 11], [10, 13], [12, 13]], "d2": {"coords": [[2.0, 2.934], [4.0, 0.975], [0.0, 0.975], [2.625, 0.948], [1.375, 0.0], [2.875, 0.362], [2.875, 1.725], [2.625, 0.948], [2.0, 2.253], [3.0, 1.188], [2.0, 2.253], [3.5, 1.081], [1.0, 1.102], [2.0, 1.912]], "order": [2, 12, 4, 5, 3, 7, 9, 11, 1, 6, 13, 8, 10, 0]}, "d8": {"coords": [[2.0, 2.934, 1.001, 0.911, 0.276, 1.767, 0.753, 0.0], [4.0, 0.975, 2.085, 0.0, 0.735, 0.911, 1.028, 0.381], [0.0, 0.975, 2.085, 0.0, 0.735, 0.911, 1.028, 0.381], [2.625, 0.948, 1.131, 1.363, 0.268, 1.177, 0.375, 0.063], [1.375, 0.0, 1.001, 0.911, 0.276, 1.767, 0.753, 0.0], [2.875, 0.362, 0.964, 2.47, 0.735, 0.911, 1.028, 0.381], [2.875, 1.725, 0.0, 1.562, 0.726, 0.883, 0.354, 0.786], [2.625, 0.948, 1.663, 0.998, 0.0, 0.953, 0.404, 0.553], [2.0, 2.253, 2.821, 1.562, 0.726, 0.883, 0.354, 0.786], [3.0, 1.188, 1.735, 0.703, 1.036, 1.058, 0.405, 0.543], [2.0, 2.253, 0.709, 0.871, 0.847, 0.0, 0.753, 0.0], [3.5, 1.081, 1.955, 1.561, 1.677, 0.953, 0.404, 0.553], [1.0, 1.102, 2.016, 0.463, 0.656, 0.818, 0.529, 0.637], [2.0, 1.912, 1.821, 1.379, 0.583, 0.802, 0.0, 0.381]], "order": [2, 12, 13, 8, 9, 7, 3, 5, 11, 1, 6, 10, 0, 4]}}];
+const NS="http://www.w3.org/2000/svg";
+const MAXN=Math.max(...DATA.map(d=>d.n));
+let gi=0, dim=2, step=1, timer=null;
+const $=id=>document.getElementById(id);
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+const names=["A","B","C"];
+DATA.forEach((d,i)=>{const b=document.createElement("button");b.textContent=`${names[i]} (${d.n} vertices)`;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{gi=i;step=1;stop();render()};$("gbtns").appendChild(b)});
+$("d2").onclick=()=>{dim=2;step=1;stop();render()};
+$("d8").onclick=()=>{dim=8;step=1;stop();render()};
+$("slider").oninput=e=>{step=+e.target.value;stop();render()};
+$("prev").onclick=()=>{step=Math.max(1,step-1);stop();render()};
+$("next").onclick=()=>{step=Math.min(cur().n,step+1);stop();render()};
+$("play").onclick=()=>{if(timer){stop();return}if(step>=cur().n)step=1;$("play").textContent="Pause";timer=setInterval(()=>{if(step>=cur().n){stop();return}step++;render()},800);render()};
+function stop(){if(timer)clearInterval(timer);timer=null;$("play").textContent="Play"}
+const cur=()=>DATA[gi];
+function dist(a,b){let s=0;for(let i=0;i<a.length;i++)s+=(a[i]-b[i])**2;return Math.sqrt(s)}
+function nodeStyle(v,order){const pos=order.indexOf(v);if(pos===0)return{fill:"var(--start)",label:1};if(pos>-1&&pos<step)return{fill:"var(--accent)",label:pos+1};return{fill:"var(--unvisited)",label:null}}
+function drawNode(svg,x,y,v,order,r){const st=nodeStyle(v,order);el("circle",{cx:x,cy:y,r,fill:st.fill,stroke:"var(--panel)","stroke-width":2},svg);
+  const t=el("text",{x,y:y+4,"text-anchor":"middle","font-size":11,"font-family":"IBM Plex Mono, monospace",fill:"#fff","font-weight":600},svg);t.textContent=st.label??"";
+  const n=el("text",{x:x+r+2,y:y-r+2,"font-size":10,"font-family":"IBM Plex Sans, sans-serif",fill:"var(--muted)"},svg);n.textContent="v"+v}
+function render(){
+  const d=cur(), E=d["d"+dim], order=E.order, coords=E.coords;
+  document.querySelectorAll("#gbtns button").forEach((b,i)=>b.setAttribute("aria-pressed",i===gi));
+  $("d2").setAttribute("aria-pressed",dim===2);$("d8").setAttribute("aria-pressed",dim===8);
+  const s=$("slider");s.max=d.n;s.value=step;$("stepread").textContent=`${step} / ${d.n}`;
+  $("dimnote").textContent= dim===2
+    ? "2D: FastMap run with 2 dimensions, so the picture shows exactly the distances the walk uses."
+    : "8D: the pipeline's default. Only axes 0 and 1 are drawn, so a hop can look longer than another option on screen while being shorter in all 8 dimensions.";
+  $("etitle").textContent = dim===2 ? "FastMap embedding (2D)" : "FastMap embedding (8D, axes 0 and 1 shown)";
+  // graph panel, circular layout
+  const g=$("gsvg");g.innerHTML="";const R=150,C=200;
+  const pos=[...Array(d.n).keys()].map(i=>[C+R*Math.cos(2*Math.PI*i/d.n-Math.PI/2),C+R*Math.sin(2*Math.PI*i/d.n-Math.PI/2)]);
+  d.edges.forEach(([a,b])=>el("line",{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1],stroke:"var(--edge)","stroke-width":1.5},g));
+  pos.forEach((p,v)=>drawNode(g,p[0],p[1],v,order,11));
+  // embedding panel
+  const e=$("esvg");e.innerHTML="";
+  const defs=el("defs",{},e);const m=el("marker",{id:"arr",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);el("path",{d:"M0 0L10 5L0 10z",fill:"var(--accent)"},m);
+  const xs=coords.map(c=>c[0]),ys=coords.map(c=>c[1]);
+  const pad=40,minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const span=Math.max(maxx-minx,maxy-miny)||1;
+  const sx=x=>pad+(x-minx)/span*(400-2*pad), sy=y=>400-pad-(y-miny)/span*(400-2*pad);
+  // offset coincident points so both are visible
+  const seen={};const P=coords.map((c,v)=>{const k=c[0]+","+c[1];const n=seen[k]=(seen[k]||0)+1;return[sx(c[0])+(n-1)*9,sy(c[1])-(n-1)*9]});
+  // axes
+  el("line",{x1:pad-14,y1:400-pad+14,x2:400-pad+10,y2:400-pad+14,stroke:"var(--line)"},e);
+  el("line",{x1:pad-14,y1:400-pad+14,x2:pad-14,y2:pad-10,stroke:"var(--line)"},e);
+  const ax=el("text",{x:400-pad+10,y:400-pad+30,"text-anchor":"end","font-size":10,fill:"var(--muted)","font-family":"IBM Plex Sans, sans-serif"},e);ax.textContent="axis 0";
+  const ay=el("text",{x:pad-10,y:pad-14,"font-size":10,fill:"var(--muted)","font-family":"IBM Plex Sans, sans-serif"},e);ay.textContent="axis 1";
+  // search radius for next hop (2D only, exact)
+  if(step<d.n&&dim===2){const a=order[step-1],b=order[step];const r=dist(coords[a],coords[b])/span*(400-2*pad);
+    el("circle",{cx:P[a][0],cy:P[a][1],r:Math.max(r,0.1),fill:"none",stroke:"var(--accent)","stroke-dasharray":"4 4","stroke-opacity":.7},e)}
+  for(let i=1;i<step;i++){const a=P[order[i-1]],b=P[order[i]];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;
+    el("line",{x1:a[0]+dx/L*12,y1:a[1]+dy/L*12,x2:b[0]-dx/L*13,y2:b[1]-dy/L*13,stroke:"var(--accent)","stroke-width":2,"marker-end":"url(#arr)"},e)}
+  if(step<d.n){const a=P[order[step-1]],b=P[order[step]];el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"var(--accent)","stroke-width":1.5,"stroke-dasharray":"2 4","stroke-opacity":.6},e)}
+  P.forEach((p,v)=>drawNode(e,p[0],p[1],v,order,11));
+  $("enote").textContent = dim===2
+    ? "Solid arrows: hops taken. Dotted line: the next hop. Dashed circle: no unvisited vertex is closer than that."
+    : "Solid arrows: hops taken. Dotted line: the next hop. Nearness is measured in all 8 dimensions.";
+  // vector table
+  const t=$("vtab");t.innerHTML="";
+  let h="<tr><th>step</th><th>vertex</th>"+[...Array(dim).keys()].map(i=>`<th>axis ${i}</th>`).join("")+"<th>hop length</th></tr>";
+  for(let i=0;i<MAXN;i++){
+    if(i<d.n){const v=order[i],c=coords[v];const hop=i===0?"start":dist(coords[order[i-1]],c).toFixed(3);
+      const cls=i===step-1?"cur":"";const vis=i<step;
+      h+=`<tr class="${cls}"><td>${i+1}</td><td>${vis?"v"+v:"·"}</td>`+c.map(x=>`<td>${vis?x.toFixed(3):"·"}</td>`).join("")+`<td>${vis?hop:"·"}</td></tr>`}
+    else h+=`<tr class="pad"><td>${i+1}</td><td>pad</td>`+Array(dim).fill("<td>0</td>").join("")+"<td></td></tr>"}
+  t.innerHTML=h;
+  $("vnote").textContent=`Each row adds ${dim} numbers. This graph has ${d.n} vertices; rows after ${d.n} are zeros so every example here has ${MAXN}×${dim} = ${MAXN*dim} coordinates. In the real run the padding goes up to the largest graph in the dataset. num_nodes, k and k_ratio are added at the front.`;
+  const parts=[];for(let i=0;i<step;i++){const c=coords[order[i]];parts.push(c.map(x=>x.toFixed(2)).join(", "))}
+  const last=parts.pop();
+  $("flat").innerHTML=`<b>vector so far</b> = [ num_nodes, k, k_ratio, ${parts.length?parts.join(", ")+", ":""}<span class="new">${last}</span>${step<d.n?", …":""}${d.n<MAXN?", 0, …, 0":""} ]`;
+}
+render();
+</script>

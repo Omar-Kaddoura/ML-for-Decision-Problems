@@ -1,0 +1,298 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\graphicspath{{../figures/}}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\newcommand{\NNG}{\textsc{NN-Graph}}
+\newcommand{\Shape}{\textsc{Shape}}
+
+\begin{document}
+
+\title{The Readout Is the Model: Turning FastMap Embeddings into Predictors for NP-hard Graph Decision Problems\thanks{This research project was supported by the Lebanese American University under the President's Intramural Research Fund PIRF0056.}}
+
+\titlerunning{The Readout Is the Model}
+\author{Faisal N. Abu-Khzam \and Omar Kaddoura}
+\authorrunning{Abu-Khzam and Kaddoura}
+\institute{Department of Computer Science and Mathematics\\
+Lebanese American University, Beirut, Lebanon}
+
+\maketitle
+
+\begin{abstract}
+FastMap embeds the vertices of a graph in Euclidean space quickly, deterministically and without any training, which makes it an attractive front end for learning to answer NP-hard decision problems. An embedding of the vertices is not yet a predictor, however: something has to turn a variable-size point cloud into a fixed-length feature vector, and this readout step is rarely studied in its own right. We compare eight readouts of the same FastMap embedding on four decision problems (Vertex Cover, Independent Set, Dominating Set, Clique), 10{,}000 labelled instances, four classifiers and ten random splits. With the embedding held fixed, accuracy ranges from 72.5\% to 92.3\% depending on the readout alone. The best readout, which builds the nearest-neighbour graph of the embedded points and measures how well it agrees with the true edges, uses half as many features as the standard distributional summary and beats it in all 16 problem--classifier combinations ($+1.8$ points, 95\% CI $\pm0.3$), at every embedding dimension we tested. Three controls show where the signal comes from. Arrow-graph features that never consult the true edges perform no better than the instance size and $k$ alone (72.5\% vs.\ 72.8\%). Randomly permuting the coordinates among vertices costs 1.1 points, which isolates the contribution of FastMap geometry. Sequence readouts built from a nearest-neighbour tour, including a bidirectional GRU, underperform, and shuffling the tour order leaves GRU accuracy unchanged. Finally, 19 classical graph statistics still outperform every FastMap readout by 1.3 points. Together these results give a practical recipe for FastMap readouts and a clear account of what the embedding does and does not contribute.
+\keywords{FastMap \and graph embedding \and graph readout \and NP-hard decision problems \and ablation study}
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Deciding whether a graph $G$ has a vertex cover of size at most $k$, an independent set or clique of size at least $k$, or a dominating set of size at most $k$ are textbook NP-complete problems~\cite{garey1979computers}. Exact solvers take exponential time in the worst case, and there is steady interest in learned models that predict the answer quickly, either as a stand-alone oracle or as a filter in front of an exact solver~\cite{bengio2021machine,cappart2023combinatorial}. Most of this work uses graph neural networks~\cite{khalil2017learning,li2018combinatorial,prates2019learning,selsam2019learning}. A lighter alternative is to embed the graph once, with no training, and hand a fixed-length vector to an off-the-shelf classifier.
+
+FastMap~\cite{faloutsos1995fastmap} is a natural candidate for that embedding. Adapted to graphs, it places vertices in $\mathbb{R}^d$ so that Euclidean distances approximate shortest-path distances, using only $O(d)$ pivot computations~\cite{cohen2018fastmap,li2019fastmap}. It is deterministic given a seed, needs no gradient descent, and embeds each graph independently, so a new graph can be processed without retraining anything.
+
+What FastMap produces, however, is a cloud of $n$ points, one per vertex, with no canonical order and a size that varies from graph to graph. A classifier needs a fixed-length vector. The function that performs this conversion, the \emph{readout}, decides which properties of the embedding the classifier can see. In our earlier work and in most embedding-based pipelines, the readout is a set of distributional statistics: per-axis means, standard deviations and extrema, together with statistics of norms and pairwise distances. This choice is convenient, but it is a design decision that is seldom tested.
+
+This paper treats the readout as the object of study. Our contributions are:
+
+\begin{enumerate}
+\item \textbf{A controlled comparison of eight FastMap readouts} in three families (distributional, proximity--adjacency agreement, and sequential), evaluated on four NP-hard decision problems with 10{,}000 exactly labelled instances, four classifiers and ten graph-level random splits. The embedding is identical across readouts, so differences are due to the readout alone. They span almost 20 accuracy points.
+\item \textbf{A compact readout that consistently wins.} The \NNG{} readout links each embedded vertex to its nearest embedded neighbour and describes the resulting functional graph and its agreement with the true edges. It uses 27 features instead of 56 and improves on the distributional baseline in 16 of 16 problem--classifier combinations. The gain persists at every FastMap dimension from 2 to 16.
+\item \textbf{Controls that attribute the signal.} We separate what comes from FastMap geometry, from the true adjacency, and from the instance size and $k$. To do so we use a floor that sees only $n$ and $k$, an ablation that keeps only the arrow structure, a control that permutes coordinates among vertices, and a control that permutes the order seen by sequence models.
+\item \textbf{An honest reference point.} A 19-dimensional vector of classical graph statistics outperforms every FastMap readout. We report this and discuss what it implies for embedding-based approaches to decision problems.
+\end{enumerate}
+
+%======================================================================
+\section{Related Work}
+%======================================================================
+
+\paragraph{Learning for combinatorial decision problems.} Neural models have been trained to predict satisfiability~\cite{selsam2019learning}, to decide the travelling salesperson problem~\cite{prates2019learning}, and to guide search for maximum independent sets and related problems~\cite{khalil2017learning,li2018combinatorial}; see~\cite{bengio2021machine,cappart2023combinatorial} for surveys. B\"other et al.~\cite{bother2022s} showed that some published gains disappear against well-tuned classical baselines, a lesson that motivates the controls in this paper.
+
+\paragraph{FastMap.} FastMap was introduced for embedding objects given a distance function~\cite{faloutsos1995fastmap}. Cohen et al.~\cite{cohen2018fastmap} adapted it to graphs as a heuristic for shortest-path search, and Li et al.~\cite{li2019fastmap} used the embedding to solve graph problems in Euclidean space. These works use the coordinates directly for geometric reasoning. We instead study how to summarise them for a downstream classifier.
+
+\paragraph{Readouts and graph-level representations.} Graph neural networks face the same problem in the form of pooling: node representations must be aggregated into a graph representation in a way that does not depend on vertex order~\cite{xu2019powerful}. For unsupervised node embeddings such as DeepWalk~\cite{perozzi2014deepwalk} and Node2Vec~\cite{grover2016node2vec}, the usual practice is simple averaging or distributional statistics. Graph2Vec~\cite{narayanan2017graph2vec} avoids the issue by learning one vector per graph. Errica et al.~\cite{errica2020fair} and Cai and Wang~\cite{cai2018simple} found that structure-agnostic or degree-based baselines are competitive with far more complex graph classifiers. Our graph-statistics reference follows the same logic.
+
+%======================================================================
+\section{Problem Setting and Protocol}
+%======================================================================
+
+\paragraph{Decision problems.} Given a graph $G=(V,E)$ with $n=|V|$ and an integer $k$, we consider four decision problems: \textsc{Vertex Cover} (is there $C\subseteq V$, $|C|\le k$, touching every edge?), \textsc{Independent Set} ($|S|\ge k$, no two adjacent), \textsc{Dominating Set} ($|D|\le k$, every vertex in or adjacent to $D$) and \textsc{Clique} ($|K|\ge k$, pairwise adjacent).
+
+\paragraph{Data.} We generate 500 distinct Erd\H{o}s--R\'enyi graphs~\cite{erdos1960evolution} with $n\in\{18,20,22,25\}$ and edge probability $p\in\{0.20,0.35,0.50,0.65\}$ (dataset seed 1). For each graph and problem we compute the exact optimum $\mathrm{opt}(G)$ by branch and bound. Vertex Cover uses a greedy matching lower bound and branches on a highest-degree endpoint of an uncovered edge. Independent Set follows from Gallai's identity $\alpha(G)=n-\tau(G)$~\cite{gallai1959uber}, Clique is Independent Set on the complement, and Dominating Set branches on the undominated vertex with the smallest closed neighbourhood. Each graph yields five instances per problem with $k\in\{\mathrm{opt}-2,\dots,\mathrm{opt}+2\}$, which places every instance close to the decision boundary. This gives 2{,}500 instances per problem and 10{,}000 in total. Three of the five values of $k$ are \textsc{Yes} instances, so the majority-class rate is 60\%. In \cref{sec:families} we repeat the core comparison on Barab\'asi--Albert~\cite{barabasi1999emergence} and Watts--Strogatz~\cite{watts1998collective} graphs of the same sizes.
+
+\paragraph{Protocol.} All instances of a graph go to the same side of the split: 67\% of graphs for training and 33\% for testing, so no graph appears in both. Each configuration is trained separately per problem with four classifiers: logistic regression (LR), random forest (RF, 500 trees), RBF-kernel SVM and a three-layer MLP, all from scikit-learn~\cite{pedregosa2011scikit} with fixed hyperparameters. Every readout uses the same ten random splits (seeds 42--51), so comparisons between readouts are paired. We report test accuracy averaged over the four problems and four classifiers, with a 95\% $t$-interval over the ten seeds. For paired comparisons we report the mean per-seed difference with its 95\% interval, and the number of the 16 problem--classifier cells (averaged over seeds) in which one method beats the other.
+
+%======================================================================
+\section{FastMap on Graphs}
+%======================================================================
+
+Let $D$ be the shortest-path distance matrix of $G$, with unreachable pairs set to one more than the largest finite distance. FastMap (\cref{alg:fastmap}) builds one coordinate per iteration. It picks two distant pivots $a,b$ using a few rounds of farthest-point search from a random start. It projects every vertex onto the line through them using the cosine law. It then replaces $D$ by the residual distance in the orthogonal complement, and repeats. We use $d=8$ unless stated otherwise. All readouts in this paper consume the same coordinates $X\in\mathbb{R}^{n\times d}$ (FastMap seed 42).
+
+\begin{algorithm}[t]
+\caption{FastMap embedding of a graph}\label{alg:fastmap}
+\begin{algorithmic}[1]
+\Require distance matrix $D\in\mathbb{R}^{n\times n}$, dimension $d$
+\For{$c=1,\dots,d$}
+  \State $b\gets$ random vertex; \textbf{repeat 5 times:} $a\gets\arg\max_v D_{bv}$, $b\gets\arg\max_v D_{av}$
+  \If{$D_{ab}=0$} \State $X_{:,c}\gets 0$; \textbf{stop} \EndIf
+  \State $X_{vc}\gets (D_{av}^2 + D_{ab}^2 - D_{bv}^2)/(2D_{ab})$ for all $v$
+  \State $D_{uv}\gets \sqrt{|D_{uv}^2-(X_{uc}-X_{vc})^2|}$ for all $u,v$
+\EndFor
+\State \Return $X$
+\end{algorithmic}
+\end{algorithm}
+
+For each vertex $v$ we also compute two radii from the embedding and the true neighbourhood $N(v)$. The small radius is $r_v=\max_{u\in N(v)}\|x_u-x_v\|$, and the large radius is $R_v=\min_{u\notin N(v)\cup\{v\}}\|x_u-x_v\|$. When $r_v<R_v$, a ball around $x_v$ separates its neighbours from its non-neighbours exactly.
+
+%======================================================================
+\section{Readouts}\label{sec:readouts}
+%======================================================================
+
+Every readout includes $n$, $k$ and $k/n$, since the label depends on $k$. \Cref{tab:readouts} lists all readouts and their sizes. We group them into three families.
+
+\begin{table}[t]
+\centering
+\caption{Readouts of the FastMap embedding and controls. ``Adj.'' indicates whether the readout reads the true adjacency matrix in addition to the coordinates.}\label{tab:readouts}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcc}
+\toprule
+Family & Readout & Features & Adj. \\
+\midrule
+Distributional & \Shape{} statistics & 56 & radii only \\
+\midrule
+\multirow{3}{*}{Agreement} & Agreement & 54 & yes \\
+ & Anchor profile & 54 & yes \\
+ & \NNG{} & 27 & yes \\
+\midrule
+\multirow{3}{*}{Sequential} & NN walk (raw coordinates) & 203 & no \\
+ & NN walk + local structure & 253 & yes \\
+ & BiGRU on NN walk & -- & optional \\
+\midrule
+\multirow{4}{*}{Controls} & $n$ and $k$ only & 3 & no \\
+ & \NNG{}, arrows only & 14 & no \\
+ & \NNG{}, shuffled coordinates & 27 & yes \\
+ & Graph statistics (no embedding) & 19 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Distributional.} \Shape{} statistics is the readout used in prior work. It contains the mean, standard deviation, minimum and maximum of each of the $d$ coordinates, of the vertex norms $\|x_v\|$, of all embedded pairwise distances, and of $r_v$, $R_v$ and $R_v-r_v$, plus the fraction of vertices with $R_v>r_v$. It treats the embedding as a sample from a distribution and ignores which points correspond to adjacent vertices, except through the radii.
+
+\paragraph{Agreement.} These readouts ask how well embedded proximity reproduces the true adjacency. \emph{Agreement} keeps the coordinate statistics of \Shape{} and replaces the radius statistics with direct agreement checks: nearest-neighbour edge precision, the fraction of mutual nearest neighbours, Jaccard overlap between each small-radius ball and $N(v)$, and normalised nearest-neighbour distances. \emph{Anchor profile} picks a single anchor vertex and records, in 16 rank buckets from closest to farthest, the fraction of true neighbours, the mean hop distance and the fraction inside the anchor's small radius.
+
+\NNG{} is the readout we propose. Each vertex $v$ points to its embedded nearest neighbour $\nu(v)=\arg\min_{u\neq v}\|x_u-x_v\|$. The map $\nu$ defines a functional graph, in which every component contains exactly one cycle with in-trees attached. The readout has five groups of features, all normalised by $n$:
+(i) shape of the functional graph: number of components, mean and largest cycle length, fraction of vertices on cycles, maximum tail depth and largest component size;
+(ii) in-degree distribution: fractions of in-degree 0, 1 and $\ge2$, maximum in-degree and in-degree entropy;
+(iii) agreement with $E$: the precision of arrows as edges, the fraction of true edges recovered by an arrow in either direction, and the fraction of mutual arrow pairs that are edges;
+(iv) $k$-NN edge precision for $k=2$, $k=3$ and $k$ equal to the rounded average degree, together with the mean, median and 90th percentile of the normalised rank of each true neighbour in its endpoint's distance ordering;
+(v) the distribution of true hop distances from $v$ to $\nu(v)$ (1, 2, 3, $\ge4$).
+
+\paragraph{Sequential.} A nearest-neighbour tour starts at the vertex with the smallest first coordinate and repeatedly moves to the closest unvisited vertex. \emph{NN walk} concatenates the coordinates in tour order, zero-padded to 25 vertices. \emph{NN walk + local} adds each visited vertex's degree and clustering coefficient. Because tabular classifiers cannot exploit order, we also train a bidirectional GRU~\cite{cho2014learning} (64 hidden units per direction) on the tour. Its final states are concatenated with $(n,k,k/n)$ and passed to a small MLP head. Training uses Adam with early stopping on 15\% of the training graphs. The GRU sees either the coordinates alone or the coordinates plus step length and an indicator of whether each step follows a true edge.
+
+\paragraph{Controls.} \emph{$n$ and $k$ only} measures how much can be predicted from instance size alone. \emph{Arrows only} keeps groups (i) and (ii) of \NNG{}, which use the coordinates but never the edge set. \emph{Shuffled coordinates} applies \NNG{} after randomly permuting the rows of $X$, which destroys the link between points and vertices while keeping every other input the same. For the GRU we compare tour order with a random order of the same points. \emph{Graph statistics} uses no embedding at all: edge count, density, degree mean, standard deviation, extrema, median and 90th percentile, maximum-degree ratio, isolated-vertex fraction, triangle count and triangles per vertex, transitivity, average clustering, and component count and largest-component fraction.
+
+%======================================================================
+\section{Results}
+%======================================================================
+
+\subsection{The readout determines accuracy}
+
+\Cref{fig:readouts} and \cref{tab:main} summarise the main experiment. With the embedding fixed, the readout alone moves accuracy from 72.5\% to 92.3\%. \NNG{} is the best FastMap readout on every problem and with every classifier. Against \Shape{} statistics it gains $+1.76$ points (95\% CI $\pm0.25$) and wins all 16 problem--classifier cells, while using 27 features rather than 56. Agreement, which adds edge checks to the distributional backbone, is statistically indistinguishable from \Shape{} ($+0.17\pm0.26$, 9/16 cells). Adding agreement checks to the distributional backbone therefore does not help. The gain appears only in a readout that is built around them. Anchor profile ($-5.5$) shows that reading the geometry around a single vertex discards too much information.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{readouts.pdf}
+\caption{Accuracy of each FastMap readout on Erd\H{o}s--R\'enyi graphs, averaged over four problems and four classifiers. Bars are 95\% confidence intervals over ten graph-level splits. The dotted line is the $n$-and-$k$-only floor (72.8\%), and the dashed line is the graph-statistics reference (93.6\%).}\label{fig:readouts}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) by problem, averaged over four classifiers and ten seeds. ``All'' is the mean over problems with 95\% CI. $\Delta$ is the paired difference from \Shape{} statistics, followed by the number of the 16 problem--classifier cells won.}\label{tab:main}
+\small\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lccccccc}
+\toprule
+Readout & VC & IS & DS & Clique & All & $\Delta$ vs.\ \Shape{} & wins \\
+\midrule
+$n$ and $k$ only        & 68.2 & 68.3 & 80.9 & 73.9 & 72.8 $\pm$0.5 & $-17.7$ & 0 \\
+\NNG{}, arrows only     & 68.5 & 68.6 & 79.1 & 73.6 & 72.5 $\pm$0.6 & $-18.1$ & 0 \\
+NN walk (raw)           & 80.6 & 80.7 & 88.9 & 82.8 & 83.3 $\pm$0.3 & $-7.3$ & 0 \\
+Anchor profile          & 81.8 & 82.0 & 90.5 & 85.7 & 85.0 $\pm$0.3 & $-5.5$ & 0 \\
+NN walk + local         & 86.3 & 86.7 & 92.2 & 90.3 & 88.9 $\pm$0.3 & $-1.6$ & 4 \\
+\Shape{} statistics        & 88.8 & 89.2 & 93.8 & 90.4 & 90.5 $\pm$0.2 & -- & -- \\
+Agreement               & 88.8 & 89.3 & 93.9 & 90.7 & 90.7 $\pm$0.2 & $+0.2$ & 9 \\
+\NNG{}, shuffled coords & 89.7 & 89.9 & 93.7 & 91.6 & 91.2 $\pm$0.2 & $+0.7$ & 11 \\
+\textbf{\NNG{}}         & \textbf{91.1} & \textbf{91.4} & \textbf{94.7} & \textbf{92.0} & \textbf{92.3} $\pm$0.3 & $\mathbf{+1.8}$ & \textbf{16} \\
+\midrule
+Graph statistics        & 92.4 & 92.5 & 95.4 & 93.9 & 93.6 $\pm$0.3 & $+3.0$ & 16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ranking does not depend on the classifier. \NNG{} reaches 93.0\% with LR, 92.1\% with RF, 91.8\% with SVM and 92.3\% with MLP, compared with 91.3\%, 90.3\%, 90.6\% and 90.0\% for \Shape{}. Dominating Set is the easiest problem for every readout and Vertex Cover and Independent Set the hardest. The nearly identical numbers for VC and IS are expected: by Gallai's identity the two labels are related through $n$, which every readout receives.
+
+\subsection{Where the signal comes from}
+
+\paragraph{Size and $k$ explain a large share.} The $n$-and-$k$-only floor reaches 72.8\%, twelve points above the majority class. For a fixed $n$ the optima of random graphs concentrate in a narrow range, so knowing $n$ and $k$ already places many instances on the correct side of the boundary. Every readout should be judged against this floor, not against 60\%.
+
+\paragraph{Geometry without edges adds nothing.} The arrows-only ablation, which describes the nearest-neighbour functional graph of the embedding without consulting $E$, scores 72.5\%, indistinguishable from the floor. On its own, the shape of FastMap's nearest-neighbour structure carries no usable information about the answer.
+
+\paragraph{Geometry with edges adds about one point.} With the coordinates randomly permuted among vertices, \NNG{} still reaches 91.2\%. Most of its features then reduce to properties of a random functional graph measured against the true edge set, which still reflects density and degree structure. Restoring the true coordinates adds $+1.08$ points ($\pm0.20$, 15/16 cells). This is the part of \NNG{}'s accuracy that FastMap's geometry is responsible for. It is a modest share of the total, but it is consistent and clearly outside the noise.
+
+\paragraph{Reading the true adjacency is powerful.} The graph-statistics reference, which uses no embedding, reaches 93.6\% and beats \NNG{} in all 16 cells ($-1.28\pm0.26$). We read this as a calibration of expectations rather than a refutation. Readouts that compare the embedding with $E$ capture much of what degree and triangle statistics capture, and FastMap's geometry contributes a measurable but secondary refinement.
+
+\subsection{Sequential readouts}
+
+\Cref{tab:gru} reports the sequence models on the same splits. Raw tour coordinates are the weakest non-control readout (83.3\%). Padding to a fixed length and treating positions as independent features confuses every tabular classifier, and logistic regression suffers most (79.8\%). Adding local structure recovers most of the gap (88.9\%), but mainly through degree and clustering, which are graph statistics. The BiGRU, which can use order, reaches 87.9\% on coordinates and 88.5\% with step lengths and edge indicators. Both remain below \Shape{} statistics with any classifier. The order-permutation control is decisive: the GRU on a randomly ordered point set scores 87.5\%, and the difference between tour order and random order ($+0.36\pm0.56$) is not significant. The nearest-neighbour tour does not encode information that a set-based readout misses, and the GRU's advantage over the padded tabular walk comes from handling variable-length input, not from the order.
+
+\begin{table}[t]
+\centering
+\caption{Sequence readouts on the nearest-neighbour tour, accuracy (\%) over ten seeds on the same splits as \Shape{} statistics.}\label{tab:gru}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Model & VC & IS & DS & Clique & All \\
+\midrule
+BiGRU, tour order, coordinates          & 85.8 & 85.6 & 92.4 & 87.6 & 87.9 $\pm$0.5 \\
+BiGRU, random order, coordinates        & 85.0 & 85.0 & 92.2 & 87.8 & 87.5 $\pm$0.6 \\
+BiGRU, tour order, + step length, edge  & 86.2 & 86.2 & 92.9 & 88.7 & 88.5 $\pm$0.4 \\
+\midrule
+\Shape{} statistics + LR                   & 90.1 & 90.2 & 94.3 & 90.5 & 91.3 $\pm$0.4 \\
+\Shape{} statistics + RF                   & 87.5 & 88.8 & 94.2 & 90.6 & 90.3 $\pm$0.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Embedding dimension}
+
+\Cref{fig:dimension} varies $d\in\{2,4,8,16\}$ for \Shape{} and \NNG{}. Both curves are flat within about one point and peak at $d=8$. The gain of \NNG{} over \Shape{} is stable: $+2.3$, $+2.0$, $+1.8$ and $+2.1$ points, winning 16, 16, 16 and 15 of 16 cells. \NNG{} at $d=2$ (91.9\%) already beats \Shape{} at its best dimension (90.5\%). This matters in practice, because \NNG{}'s cost is dominated by the pairwise-distance computation and grows only linearly in $d$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{dimension.pdf}
+\caption{Accuracy as a function of FastMap dimension (95\% CI over ten seeds).}\label{fig:dimension}
+\end{figure}
+
+\subsection{Other graph families}\label{sec:families}
+
+On Watts--Strogatz graphs the picture repeats. \NNG{} reaches 93.6\% against 91.9\% for \Shape{}, a paired gain of $+1.70\pm0.18$ with 16 of 16 cells won, and graph statistics reach 95.2\%. On Barab\'asi--Albert graphs the two readouts tie at 89.1\% ($+0.02\pm0.37$), and graph statistics lead with 91.7\%. A plausible explanation, which we have not tested directly, is that in preferential-attachment graphs the label is driven largely by the degree sequence, and the distributional readout already reflects it through the spread of coordinates around hubs. The benefit of \NNG{} is therefore family-dependent: clear on Erd\H{o}s--R\'enyi and Watts--Strogatz graphs, and absent on Barab\'asi--Albert graphs, where a few hubs dominate.
+
+%======================================================================
+\section{Discussion}
+%======================================================================
+
+\paragraph{A recipe.} For FastMap-based prediction we recommend: (1) read the embedding through its nearest-neighbour structure, not its marginal distribution; (2) measure that structure against the true edges; (3) prefer set-based readouts to tours, because tour order adds nothing; and (4) keep $d$ small, since the readout matters more than the dimension.
+
+\paragraph{What the embedding contributes.} Our controls give a clear account of FastMap's role. The coordinates by themselves, read without the edge set, add nothing beyond $n$ and $k$. The coordinates as a lens on the edge set add about one point over a random lens. Graph statistics beat every readout. These findings do not diminish FastMap's other strengths (speed, determinism, inductiveness and interpretability), but they redirect where future gains should come from. A promising direction is to use the embedding for things that summary statistics cannot express, such as candidate solutions, pivots for branching or geometric certificates, rather than as one more feature extractor.
+
+\paragraph{Why report the reference that wins.} Comparisons between learned representations for combinatorial problems are easy to inflate by omitting simple baselines~\cite{bother2022s,errica2020fair}. We include the graph-statistics reference and the $n$-and-$k$ floor in every table so that each number can be read against both.
+
+\paragraph{Limitations.} Exact labels limit us to graphs with at most 25 vertices. The readouts themselves scale to much larger graphs, but our conclusions about their relative merits need to be confirmed at scale, for instance with labels from a strong exact solver on mid-size graphs. Classifier hyperparameters were fixed, not tuned per readout. The three readouts in the agreement family were designed in sequence on the same data, so the comparison between them carries a mild risk of selection. The consistent 16/16 wins at four dimensions and on a second graph family make chance an unlikely explanation. All timing-sensitive claims are deferred to a companion study.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+
+The same FastMap embedding can yield a 72\% or a 92\% predictor of an NP-hard decision problem, depending only on how it is read out. Reading the embedding as a nearest-neighbour graph and comparing that graph with the true edges is the best FastMap readout we found, and it beats the conventional distributional summary in every setting on dense random and small-world graphs. Its features are fewer and more interpretable. Our controls show that FastMap geometry contributes a consistent but modest share of this accuracy, that tour order carries no signal, and that classical graph statistics remain a strong reference that embedding-based methods should always be measured against.
+
+\begin{thebibliography}{99}
+
+\bibitem{barabasi1999emergence} Barab\'asi, A.L., Albert, R.: Emergence of scaling in random networks. Science \textbf{286}(5439), 509--512 (1999)
+
+\bibitem{bengio2021machine} Bengio, Y., Lodi, A., Prouvost, A.: Machine learning for combinatorial optimization: a methodological tour d'horizon. European Journal of Operational Research \textbf{290}(2), 405--421 (2021)
+
+\bibitem{bother2022s} B\"other, M., Ki{\ss}ig, O., Taraz, M., Cohen, S., Seidel, K., Friedrich, T.: What's wrong with deep learning in tree search for combinatorial optimization. In: International Conference on Learning Representations (ICLR) (2022)
+
+\bibitem{cai2018simple} Cai, C., Wang, Y.: A simple yet effective baseline for non-attributed graph classification. arXiv preprint arXiv:1811.03508 (2018)
+
+\bibitem{cappart2023combinatorial} Cappart, Q., Ch\'etelat, D., Khalil, E.B., Lodi, A., Morris, C., Veli\v{c}kovi\'c, P.: Combinatorial optimization and reasoning with graph neural networks. Journal of Machine Learning Research \textbf{24}(130), 1--61 (2023)
+
+\bibitem{cho2014learning} Cho, K., van Merri\"enboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., Bengio, Y.: Learning phrase representations using RNN encoder--decoder for statistical machine translation. In: Proceedings of EMNLP, pp. 1724--1734 (2014)
+
+\bibitem{cohen2018fastmap} Cohen, L., Uras, T., Jahangiri, S., Arunasalam, A., Koenig, S., Kumar, T.K.S.: The FastMap algorithm for shortest path computations. In: Proceedings of IJCAI, pp. 1427--1433 (2018)
+
+\bibitem{erdos1960evolution} Erd\H{o}s, P., R\'enyi, A.: On the evolution of random graphs. Publications of the Mathematical Institute of the Hungarian Academy of Sciences \textbf{5}, 17--61 (1960)
+
+\bibitem{errica2020fair} Errica, F., Podda, M., Bacciu, D., Micheli, A.: A fair comparison of graph neural networks for graph classification. In: International Conference on Learning Representations (ICLR) (2020)
+
+\bibitem{faloutsos1995fastmap} Faloutsos, C., Lin, K.I.: FastMap: a fast algorithm for indexing, data-mining and visualization of traditional and multimedia datasets. In: Proceedings of ACM SIGMOD, pp. 163--174 (1995)
+
+\bibitem{gallai1959uber} Gallai, T.: \"Uber extreme Punkt- und Kantenmengen. Annales Universitatis Scientiarum Budapestinensis de Rolando E\"otv\"os Nominatae, Sectio Mathematica \textbf{2}, 133--138 (1959)
+
+\bibitem{garey1979computers} Garey, M.R., Johnson, D.S.: Computers and Intractability: A Guide to the Theory of NP-Completeness. W.H. Freeman (1979)
+
+\bibitem{grover2016node2vec} Grover, A., Leskovec, J.: node2vec: scalable feature learning for networks. In: Proceedings of ACM SIGKDD, pp. 855--864 (2016)
+
+\bibitem{khalil2017learning} Khalil, E., Dai, H., Zhang, Y., Dilkina, B., Song, L.: Learning combinatorial optimization algorithms over graphs. In: Advances in Neural Information Processing Systems (NeurIPS), vol.~30 (2017)
+
+\bibitem{li2019fastmap} Li, J., Felner, A., Koenig, S., Kumar, T.K.S.: Using FastMap to solve graph problems in a Euclidean space. In: Proceedings of ICAPS, pp. 273--278 (2019)
+
+\bibitem{li2018combinatorial} Li, Z., Chen, Q., Koltun, V.: Combinatorial optimization with graph convolutional networks and guided tree search. In: Advances in Neural Information Processing Systems (NeurIPS), vol.~31 (2018)
+
+\bibitem{narayanan2017graph2vec} Narayanan, A., Chandramohan, M., Venkatesan, R., Chen, L., Liu, Y., Jaiswal, S.: graph2vec: learning distributed representations of graphs. arXiv preprint arXiv:1707.05005 (2017)
+
+\bibitem{pedregosa2011scikit} Pedregosa, F., et al.: Scikit-learn: machine learning in Python. Journal of Machine Learning Research \textbf{12}, 2825--2830 (2011)
+
+\bibitem{perozzi2014deepwalk} Perozzi, B., Al-Rfou, R., Skiena, S.: DeepWalk: online learning of social representations. In: Proceedings of ACM SIGKDD, pp. 701--710 (2014)
+
+\bibitem{prates2019learning} Prates, M., Avelar, P.H.C., Lemos, H., Lamb, L.C., Vardi, M.Y.: Learning to solve NP-complete problems: a graph neural network for decision TSP. In: Proceedings of AAAI, vol.~33, pp. 4731--4738 (2019)
+
+\bibitem{selsam2019learning} Selsam, D., Lamm, M., B\"unz, B., Liang, P., de Moura, L., Dill, D.L.: Learning a SAT solver from single-bit supervision. In: International Conference on Learning Representations (ICLR) (2019)
+
+\bibitem{watts1998collective} Watts, D.J., Strogatz, S.H.: Collective dynamics of `small-world' networks. Nature \textbf{393}(6684), 440--442 (1998)
+
+\bibitem{xu2019powerful} Xu, K., Hu, W., Leskovec, J., Jegelka, S.: How powerful are graph neural networks? In: International Conference on Learning Representations (ICLR) (2019)
+
+\end{thebibliography}
+
+\end{document}

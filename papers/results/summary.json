@@ -1,0 +1,4223 @@
+{
+ "main": {
+  "fastmap_only": {
+   "overall": [
+    0.9052424242424243,
+    0.0021573071868509893
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8875454545454545,
+    "independent_set": 0.8917272727272728,
+    "dominating_set": 0.9378787878787879,
+    "clique": 0.9038181818181819
+   },
+   "per_clf": {
+    "logistic_regression": 0.9127575757575759,
+    "random_forest": 0.9028181818181817,
+    "svm_rbf": 0.9058181818181819,
+    "mlp": 0.8995757575757576
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9012121212121211,
+     0.005940606060606063
+    ],
+    "vertex_cover|random_forest": [
+     0.8747878787878788,
+     0.005105805674420084
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8913939393939394,
+     0.004992485437064592
+    ],
+    "vertex_cover|mlp": [
+     0.8827878787878788,
+     0.005979846159238076
+    ],
+    "independent_set|logistic_regression": [
+     0.901818181818182,
+     0.0061445009361137445
+    ],
+    "independent_set|random_forest": [
+     0.8882424242424243,
+     0.005118060606060603
+    ],
+    "independent_set|svm_rbf": [
+     0.8941818181818182,
+     0.008396810410221103
+    ],
+    "independent_set|mlp": [
+     0.8826666666666666,
+     0.005863475034661065
+    ],
+    "dominating_set|logistic_regression": [
+     0.9432727272727274,
+     0.005068863110977932
+    ],
+    "dominating_set|random_forest": [
+     0.9421818181818182,
+     0.003493353260515567
+    ],
+    "dominating_set|svm_rbf": [
+     0.9332121212121214,
+     0.002218068962189528
+    ],
+    "dominating_set|mlp": [
+     0.932848484848485,
+     0.002686422205176041
+    ],
+    "clique|logistic_regression": [
+     0.9047272727272728,
+     0.00431007461643825
+    ],
+    "clique|random_forest": [
+     0.906060606060606,
+     0.005141670650663046
+    ],
+    "clique|svm_rbf": [
+     0.9044848484848484,
+     0.0055412168819311425
+    ],
+    "clique|mlp": [
+     0.9,
+     0.006387776044254511
+    ]
+   }
+  },
+  "fastmap_nn": {
+   "overall": [
+    0.8500681818181818,
+    0.0029171496003570236
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8183030303030303,
+    "independent_set": 0.8198484848484849,
+    "dominating_set": 0.9053939393939394,
+    "clique": 0.8567272727272727
+   },
+   "per_clf": {
+    "logistic_regression": 0.8518181818181819,
+    "random_forest": 0.856969696969697,
+    "svm_rbf": 0.8472424242424242,
+    "mlp": 0.8442424242424243
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8174545454545454,
+     0.0077356210390313275
+    ],
+    "vertex_cover|random_forest": [
+     0.8223030303030303,
+     0.007325211414193193
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8167272727272727,
+     0.004566039748647163
+    ],
+    "vertex_cover|mlp": [
+     0.8167272727272727,
+     0.0052310556935881965
+    ],
+    "independent_set|logistic_regression": [
+     0.8173333333333334,
+     0.007503770811844812
+    ],
+    "independent_set|random_forest": [
+     0.8254545454545454,
+     0.005559276300417989
+    ],
+    "independent_set|svm_rbf": [
+     0.8174545454545455,
+     0.006160792173551495
+    ],
+    "independent_set|mlp": [
+     0.8191515151515153,
+     0.008263953003456781
+    ],
+    "dominating_set|logistic_regression": [
+     0.9099393939393939,
+     0.003540851746271304
+    ],
+    "dominating_set|random_forest": [
+     0.9149090909090909,
+     0.004223942732728092
+    ],
+    "dominating_set|svm_rbf": [
+     0.9015757575757577,
+     0.005586255961023931
+    ],
+    "dominating_set|mlp": [
+     0.8951515151515151,
+     0.005379835752815568
+    ],
+    "clique|logistic_regression": [
+     0.8625454545454545,
+     0.0038167229613180966
+    ],
+    "clique|random_forest": [
+     0.8652121212121212,
+     0.004745449337819816
+    ],
+    "clique|svm_rbf": [
+     0.8532121212121211,
+     0.003756057413667391
+    ],
+    "clique|mlp": [
+     0.8459393939393939,
+     0.006608862529504167
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.055174242424242424,
+    0.0023133808827311285
+   ],
+   "wins_vs_fastmap_only": 0,
+   "cells": 16
+  },
+  "fastmap_nn_a": {
+   "overall": [
+    0.9068939393939395,
+    0.0019760967546753163
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8876060606060605,
+    "independent_set": 0.8933939393939394,
+    "dominating_set": 0.9393333333333335,
+    "clique": 0.9072424242424241
+   },
+   "per_clf": {
+    "logistic_regression": 0.9114848484848483,
+    "random_forest": 0.9098181818181817,
+    "svm_rbf": 0.9038484848484849,
+    "mlp": 0.9024242424242426
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9004848484848484,
+     0.0042367769928826435
+    ],
+    "vertex_cover|random_forest": [
+     0.8786666666666667,
+     0.00660886252950418
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8863030303030304,
+     0.005920183076115899
+    ],
+    "vertex_cover|mlp": [
+     0.884969696969697,
+     0.003306642326401128
+    ],
+    "independent_set|logistic_regression": [
+     0.9002424242424244,
+     0.004149123798770121
+    ],
+    "independent_set|random_forest": [
+     0.8976969696969697,
+     0.005332270505669988
+    ],
+    "independent_set|svm_rbf": [
+     0.8915151515151514,
+     0.004628721830605507
+    ],
+    "independent_set|mlp": [
+     0.8841212121212122,
+     0.007198687018330412
+    ],
+    "dominating_set|logistic_regression": [
+     0.941939393939394,
+     0.004410645380876745
+    ],
+    "dominating_set|random_forest": [
+     0.9483636363636364,
+     0.004231845345310956
+    ],
+    "dominating_set|svm_rbf": [
+     0.9303030303030303,
+     0.004537596342704994
+    ],
+    "dominating_set|mlp": [
+     0.9367272727272727,
+     0.005166789670267804
+    ],
+    "clique|logistic_regression": [
+     0.9032727272727271,
+     0.004083171917425749
+    ],
+    "clique|random_forest": [
+     0.9145454545454544,
+     0.005395339634391103
+    ],
+    "clique|svm_rbf": [
+     0.9072727272727272,
+     0.005532919948712542
+    ],
+    "clique|mlp": [
+     0.903878787878788,
+     0.007380308186108957
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.0016515151515151517,
+    0.0025922962937095302
+   ],
+   "wins_vs_fastmap_only": 9,
+   "cells": 16
+  },
+  "fastmap_nn_b": {
+   "overall": [
+    0.9228409090909091,
+    0.002521531138079211
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9110606060606059,
+    "independent_set": 0.9138181818181819,
+    "dominating_set": 0.9466060606060605,
+    "clique": 0.919878787878788
+   },
+   "per_clf": {
+    "logistic_regression": 0.9295151515151516,
+    "random_forest": 0.9211818181818181,
+    "svm_rbf": 0.918060606060606,
+    "mlp": 0.9226060606060607
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9224242424242425,
+     0.0064366254126986214
+    ],
+    "vertex_cover|random_forest": [
+     0.9036363636363637,
+     0.006817889868496943
+    ],
+    "vertex_cover|svm_rbf": [
+     0.9049696969696971,
+     0.005953948652643084
+    ],
+    "vertex_cover|mlp": [
+     0.9132121212121213,
+     0.005797575103744907
+    ],
+    "independent_set|logistic_regression": [
+     0.9214545454545455,
+     0.005920183076115903
+    ],
+    "independent_set|random_forest": [
+     0.9106666666666667,
+     0.005392242424242423
+    ],
+    "independent_set|svm_rbf": [
+     0.9056969696969697,
+     0.006276308690373631
+    ],
+    "independent_set|mlp": [
+     0.9174545454545454,
+     0.00710819264675611
+    ],
+    "dominating_set|logistic_regression": [
+     0.9520000000000002,
+     0.003794774976239553
+    ],
+    "dominating_set|random_forest": [
+     0.9461818181818182,
+     0.0025590303030303195
+    ],
+    "dominating_set|svm_rbf": [
+     0.9442424242424241,
+     0.004383099355851861
+    ],
+    "dominating_set|mlp": [
+     0.944,
+     0.0046566086588868865
+    ],
+    "clique|logistic_regression": [
+     0.9221818181818181,
+     0.004263309312691731
+    ],
+    "clique|random_forest": [
+     0.9242424242424242,
+     0.0039680128928372485
+    ],
+    "clique|svm_rbf": [
+     0.9173333333333333,
+     0.004454927241524007
+    ],
+    "clique|mlp": [
+     0.9157575757575758,
+     0.004291624285543251
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.017598484848484846,
+    0.0025186568448960275
+   ],
+   "wins_vs_fastmap_only": 16,
+   "cells": 16
+  },
+  "fastmap_shuffled_nn_b": {
+   "overall": [
+    0.9120757575757577,
+    0.0019610470006715596
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8966060606060605,
+    "independent_set": 0.898969696969697,
+    "dominating_set": 0.9366060606060607,
+    "clique": 0.9161212121212122
+   },
+   "per_clf": {
+    "logistic_regression": 0.9235757575757576,
+    "random_forest": 0.9093939393939394,
+    "svm_rbf": 0.9041212121212119,
+    "mlp": 0.9112121212121214
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9122424242424243,
+     0.0058119647389434275
+    ],
+    "vertex_cover|random_forest": [
+     0.8883636363636362,
+     0.006150615206897924
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8877575757575759,
+     0.0037504937053641405
+    ],
+    "vertex_cover|mlp": [
+     0.898060606060606,
+     0.006558112210175179
+    ],
+    "independent_set|logistic_regression": [
+     0.9123636363636363,
+     0.0057809827437841545
+    ],
+    "independent_set|random_forest": [
+     0.8944242424242426,
+     0.004076005758355707
+    ],
+    "independent_set|svm_rbf": [
+     0.8909090909090909,
+     0.004458675603349548
+    ],
+    "independent_set|mlp": [
+     0.8981818181818181,
+     0.0052342482820414
+    ],
+    "dominating_set|logistic_regression": [
+     0.9424242424242424,
+     0.004444602946668611
+    ],
+    "dominating_set|random_forest": [
+     0.9392727272727273,
+     0.004577915034628655
+    ],
+    "dominating_set|svm_rbf": [
+     0.9288484848484849,
+     0.005951843916118482
+    ],
+    "dominating_set|mlp": [
+     0.935878787878788,
+     0.00417721296535658
+    ],
+    "clique|logistic_regression": [
+     0.9272727272727274,
+     0.0047665247161433185
+    ],
+    "clique|random_forest": [
+     0.9155151515151516,
+     0.005314225545270494
+    ],
+    "clique|svm_rbf": [
+     0.9089696969696968,
+     0.00468611228239704
+    ],
+    "clique|mlp": [
+     0.9127272727272727,
+     0.0053759527961546455
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.006833333333333335,
+    0.002028213296098807
+   ],
+   "wins_vs_fastmap_only": 11,
+   "cells": 16
+  },
+  "fastmap_arrows_only": {
+   "overall": [
+    0.7244924242424242,
+    0.0061735875657366384
+   ],
+   "per_problem": {
+    "vertex_cover": 0.6853333333333333,
+    "independent_set": 0.6856666666666666,
+    "dominating_set": 0.791060606060606,
+    "clique": 0.735909090909091
+   },
+   "per_clf": {
+    "logistic_regression": 0.7287878787878788,
+    "random_forest": 0.7292727272727272,
+    "svm_rbf": 0.7234545454545455,
+    "mlp": 0.7164545454545455
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.6847272727272727,
+     0.007940760728060785
+    ],
+    "vertex_cover|random_forest": [
+     0.6934545454545455,
+     0.018638314526713363
+    ],
+    "vertex_cover|svm_rbf": [
+     0.6821818181818181,
+     0.011154554484367356
+    ],
+    "vertex_cover|mlp": [
+     0.680969696969697,
+     0.01110201272034075
+    ],
+    "independent_set|logistic_regression": [
+     0.6854545454545454,
+     0.008517307144381711
+    ],
+    "independent_set|random_forest": [
+     0.6913939393939394,
+     0.015217571199991604
+    ],
+    "independent_set|svm_rbf": [
+     0.6832727272727273,
+     0.012544962634771197
+    ],
+    "independent_set|mlp": [
+     0.6825454545454545,
+     0.009719177179894312
+    ],
+    "dominating_set|logistic_regression": [
+     0.7972121212121211,
+     0.004871391277727158
+    ],
+    "dominating_set|random_forest": [
+     0.7976969696969697,
+     0.009571960892130596
+    ],
+    "dominating_set|svm_rbf": [
+     0.7944242424242425,
+     0.007527665577022264
+    ],
+    "dominating_set|mlp": [
+     0.774909090909091,
+     0.009392255939870713
+    ],
+    "clique|logistic_regression": [
+     0.7477575757575757,
+     0.005459975215300781
+    ],
+    "clique|random_forest": [
+     0.7345454545454545,
+     0.01078293568739829
+    ],
+    "clique|svm_rbf": [
+     0.7339393939393939,
+     0.009178154172427903
+    ],
+    "clique|mlp": [
+     0.7273939393939395,
+     0.010817352073433883
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.18075000000000002,
+    0.005768985090270476
+   ],
+   "wins_vs_fastmap_only": 0,
+   "cells": 16
+  },
+  "fastmap_nn_walk": {
+   "overall": [
+    0.8326136363636364,
+    0.003410691264938687
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8064848484848485,
+    "independent_set": 0.807121212121212,
+    "dominating_set": 0.8886969696969697,
+    "clique": 0.8281515151515151
+   },
+   "per_clf": {
+    "logistic_regression": 0.7978181818181819,
+    "random_forest": 0.8416969696969696,
+    "svm_rbf": 0.8517575757575757,
+    "mlp": 0.839181818181818
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.7695757575757576,
+     0.011367069544575741
+    ],
+    "vertex_cover|random_forest": [
+     0.811030303030303,
+     0.011159420810363465
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8286060606060606,
+     0.006529391810432382
+    ],
+    "vertex_cover|mlp": [
+     0.8167272727272727,
+     0.007332049951311127
+    ],
+    "independent_set|logistic_regression": [
+     0.769090909090909,
+     0.01091574257817844
+    ],
+    "independent_set|random_forest": [
+     0.8127272727272727,
+     0.01026911673387887
+    ],
+    "independent_set|svm_rbf": [
+     0.835030303030303,
+     0.004861092341729473
+    ],
+    "independent_set|mlp": [
+     0.8116363636363637,
+     0.006643528490386062
+    ],
+    "dominating_set|logistic_regression": [
+     0.8698181818181819,
+     0.004481099930563381
+    ],
+    "dominating_set|random_forest": [
+     0.8872727272727271,
+     0.00763563409694587
+    ],
+    "dominating_set|svm_rbf": [
+     0.9064242424242425,
+     0.005294541702740369
+    ],
+    "dominating_set|mlp": [
+     0.8912727272727272,
+     0.006226201640246955
+    ],
+    "clique|logistic_regression": [
+     0.7827878787878787,
+     0.010703631168829914
+    ],
+    "clique|random_forest": [
+     0.8557575757575757,
+     0.005498847589427627
+    ],
+    "clique|svm_rbf": [
+     0.8369696969696969,
+     0.005532919948712561
+    ],
+    "clique|mlp": [
+     0.8370909090909091,
+     0.006730963534642204
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.07262878787878788,
+    0.0027677629324722357
+   ],
+   "wins_vs_fastmap_only": 0,
+   "cells": 16
+  },
+  "fastmap_nn_walk_local": {
+   "overall": [
+    0.8888787878787878,
+    0.0026767611918922752
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8633030303030302,
+    "independent_set": 0.867060606060606,
+    "dominating_set": 0.9223636363636363,
+    "clique": 0.9027878787878787
+   },
+   "per_clf": {
+    "logistic_regression": 0.858878787878788,
+    "random_forest": 0.8970303030303028,
+    "svm_rbf": 0.9137272727272728,
+    "mlp": 0.8858787878787879
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8233939393939392,
+     0.008205628631931798
+    ],
+    "vertex_cover|random_forest": [
+     0.8690909090909089,
+     0.009436175284704766
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8939393939393939,
+     0.00704682241006339
+    ],
+    "vertex_cover|mlp": [
+     0.8667878787878788,
+     0.007695022348743275
+    ],
+    "independent_set|logistic_regression": [
+     0.8275151515151515,
+     0.00593779327348786
+    ],
+    "independent_set|random_forest": [
+     0.876121212121212,
+     0.010562229566785972
+    ],
+    "independent_set|svm_rbf": [
+     0.8935757575757576,
+     0.007489843462499433
+    ],
+    "independent_set|mlp": [
+     0.871030303030303,
+     0.008348424905685922
+    ],
+    "dominating_set|logistic_regression": [
+     0.9050909090909091,
+     0.003747151515151503
+    ],
+    "dominating_set|random_forest": [
+     0.9363636363636363,
+     0.0057838717908129484
+    ],
+    "dominating_set|svm_rbf": [
+     0.9381818181818181,
+     0.006331957861366938
+    ],
+    "dominating_set|mlp": [
+     0.9098181818181817,
+     0.003966960229894511
+    ],
+    "clique|logistic_regression": [
+     0.8795151515151515,
+     0.007593950967608281
+    ],
+    "clique|random_forest": [
+     0.9065454545454547,
+     0.004963120088590855
+    ],
+    "clique|svm_rbf": [
+     0.9292121212121212,
+     0.004992485437064604
+    ],
+    "clique|mlp": [
+     0.895878787878788,
+     0.006191222702568589
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.016363636363636365,
+    0.002101098017415627
+   ],
+   "wins_vs_fastmap_only": 4,
+   "cells": 16
+  },
+  "graph_stats": {
+   "overall": [
+    0.935651515151515,
+    0.002613780783713059
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9241818181818182,
+    "independent_set": 0.9246060606060607,
+    "dominating_set": 0.9543333333333333,
+    "clique": 0.9394848484848485
+   },
+   "per_clf": {
+    "logistic_regression": 0.9372121212121213,
+    "random_forest": 0.9314545454545454,
+    "svm_rbf": 0.9373030303030303,
+    "mlp": 0.9366363636363637
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9256969696969696,
+     0.004108663311979079
+    ],
+    "vertex_cover|random_forest": [
+     0.9170909090909092,
+     0.008032274277435523
+    ],
+    "vertex_cover|svm_rbf": [
+     0.925939393939394,
+     0.005872727352784805
+    ],
+    "vertex_cover|mlp": [
+     0.9279999999999999,
+     0.004573351266138373
+    ],
+    "independent_set|logistic_regression": [
+     0.9258181818181818,
+     0.004083171917425761
+    ],
+    "independent_set|random_forest": [
+     0.918060606060606,
+     0.005075450330275772
+    ],
+    "independent_set|svm_rbf": [
+     0.9267878787878787,
+     0.0063609131304456735
+    ],
+    "independent_set|mlp": [
+     0.9277575757575758,
+     0.005925824033161352
+    ],
+    "dominating_set|logistic_regression": [
+     0.9540606060606059,
+     0.005304786416068983
+    ],
+    "dominating_set|random_forest": [
+     0.9546666666666667,
+     0.00407087934988977
+    ],
+    "dominating_set|svm_rbf": [
+     0.9566060606060607,
+     0.00526289442756921
+    ],
+    "dominating_set|mlp": [
+     0.952,
+     0.0032749140707503967
+    ],
+    "clique|logistic_regression": [
+     0.9432727272727274,
+     0.0034147593784172353
+    ],
+    "clique|random_forest": [
+     0.9359999999999999,
+     0.004204121212121207
+    ],
+    "clique|svm_rbf": [
+     0.9398787878787879,
+     0.004192183314254297
+    ],
+    "clique|mlp": [
+     0.9387878787878788,
+     0.004891924103306067
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.030409090909090913,
+    0.003376941131946451
+   ],
+   "wins_vs_fastmap_only": 16,
+   "cells": 16
+  },
+  "node2vec_pure": {
+   "overall": [
+    0.900909090909091,
+    0.0031709219140691695
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8785757575757576,
+    "independent_set": 0.8815757575757577,
+    "dominating_set": 0.9376363636363637,
+    "clique": 0.9058484848484849
+   },
+   "per_clf": {
+    "logistic_regression": 0.9073636363636364,
+    "random_forest": 0.9072121212121212,
+    "svm_rbf": 0.8978181818181818,
+    "mlp": 0.8912424242424242
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8866666666666667,
+     0.006593678448490929
+    ],
+    "vertex_cover|random_forest": [
+     0.8867878787878787,
+     0.00800101611912359
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8783030303030304,
+     0.008614333321341037
+    ],
+    "vertex_cover|mlp": [
+     0.8625454545454545,
+     0.0055622805029071545
+    ],
+    "independent_set|logistic_regression": [
+     0.8877575757575757,
+     0.006308168330065458
+    ],
+    "independent_set|random_forest": [
+     0.8894545454545455,
+     0.0050357977671383084
+    ],
+    "independent_set|svm_rbf": [
+     0.879030303030303,
+     0.007785132963413982
+    ],
+    "independent_set|mlp": [
+     0.8700606060606061,
+     0.006824624797942423
+    ],
+    "dominating_set|logistic_regression": [
+     0.9432727272727274,
+     0.00339021010695939
+    ],
+    "dominating_set|random_forest": [
+     0.9400000000000001,
+     0.0025606618175747454
+    ],
+    "dominating_set|svm_rbf": [
+     0.933939393939394,
+     0.00433037562973263
+    ],
+    "dominating_set|mlp": [
+     0.9333333333333333,
+     0.005297696032303914
+    ],
+    "clique|logistic_regression": [
+     0.9117575757575758,
+     0.003785960156027842
+    ],
+    "clique|random_forest": [
+     0.9126060606060606,
+     0.003666024975655575
+    ],
+    "clique|svm_rbf": [
+     0.9,
+     0.005841352674269665
+    ],
+    "clique|mlp": [
+     0.8990303030303031,
+     0.0044783030303030295
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.004333333333333332,
+    0.003241728182296778
+   ],
+   "wins_vs_fastmap_only": 6,
+   "cells": 16
+  },
+  "node2vec_nn_b": {
+   "overall": [
+    0.9206742424242425,
+    0.0030441318988632723
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9093030303030304,
+    "independent_set": 0.9109393939393939,
+    "dominating_set": 0.9446060606060606,
+    "clique": 0.9178484848484849
+   },
+   "per_clf": {
+    "logistic_regression": 0.9304848484848485,
+    "random_forest": 0.9167878787878788,
+    "svm_rbf": 0.9166666666666666,
+    "mlp": 0.9187575757575758
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9191515151515152,
+     0.004784889524839831
+    ],
+    "vertex_cover|random_forest": [
+     0.8984242424242425,
+     0.008424122027480628
+    ],
+    "vertex_cover|svm_rbf": [
+     0.9070303030303031,
+     0.006766238443750404
+    ],
+    "vertex_cover|mlp": [
+     0.9126060606060605,
+     0.004668253557817269
+    ],
+    "independent_set|logistic_regression": [
+     0.9200000000000002,
+     0.0045513814772768476
+    ],
+    "independent_set|random_forest": [
+     0.9033939393939393,
+     0.00951594820521112
+    ],
+    "independent_set|svm_rbf": [
+     0.9100606060606061,
+     0.005541216881931147
+    ],
+    "independent_set|mlp": [
+     0.9103030303030304,
+     0.006526832769844016
+    ],
+    "dominating_set|logistic_regression": [
+     0.9539393939393939,
+     0.005088599187362222
+    ],
+    "dominating_set|random_forest": [
+     0.9448484848484847,
+     0.004823141430631224
+    ],
+    "dominating_set|svm_rbf": [
+     0.9379393939393939,
+     0.0032901818181818128
+    ],
+    "dominating_set|mlp": [
+     0.9416969696969696,
+     0.003800273856063993
+    ],
+    "clique|logistic_regression": [
+     0.9288484848484849,
+     0.004307166660670523
+    ],
+    "clique|random_forest": [
+     0.9204848484848485,
+     0.004405908353002771
+    ],
+    "clique|svm_rbf": [
+     0.9116363636363636,
+     0.005520829423586136
+    ],
+    "clique|mlp": [
+     0.9104242424242424,
+     0.004946261615666458
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.015431818181818182,
+    0.0036142022296610753
+   ],
+   "wins_vs_fastmap_only": 16,
+   "cells": 16
+  },
+  "deepwalk_pure": {
+   "overall": [
+    0.8843787878787879,
+    0.003899651387847389
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8596666666666668,
+    "independent_set": 0.8655757575757577,
+    "dominating_set": 0.9282424242424243,
+    "clique": 0.8840303030303029
+   },
+   "per_clf": {
+    "logistic_regression": 0.8815454545454544,
+    "random_forest": 0.8944848484848485,
+    "svm_rbf": 0.8831515151515152,
+    "mlp": 0.8783333333333335
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8612121212121211,
+     0.00793865665787862
+    ],
+    "vertex_cover|random_forest": [
+     0.8669090909090909,
+     0.004379286306538685
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8601212121212122,
+     0.008825077536240754
+    ],
+    "vertex_cover|mlp": [
+     0.8504242424242424,
+     0.0070224809818536195
+    ],
+    "independent_set|logistic_regression": [
+     0.8619393939393939,
+     0.009234406731373742
+    ],
+    "independent_set|random_forest": [
+     0.8784242424242426,
+     0.004888507954772616
+    ],
+    "independent_set|svm_rbf": [
+     0.865939393939394,
+     0.009122928197774268
+    ],
+    "independent_set|mlp": [
+     0.8559999999999999,
+     0.009246609902483457
+    ],
+    "dominating_set|logistic_regression": [
+     0.9307878787878788,
+     0.0060685851039901486
+    ],
+    "dominating_set|random_forest": [
+     0.9372121212121212,
+     0.004263309312691735
+    ],
+    "dominating_set|svm_rbf": [
+     0.9218181818181819,
+     0.002527831462108649
+    ],
+    "dominating_set|mlp": [
+     0.9231515151515153,
+     0.005269239088616375
+    ],
+    "clique|logistic_regression": [
+     0.8722424242424243,
+     0.006878266832755866
+    ],
+    "clique|random_forest": [
+     0.8953939393939395,
+     0.006117935151645759
+    ],
+    "clique|svm_rbf": [
+     0.8847272727272726,
+     0.005079563004421363
+    ],
+    "clique|mlp": [
+     0.8837575757575757,
+     0.0058869332936008325
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.020863636363636355,
+    0.003241466479049653
+   ],
+   "wins_vs_fastmap_only": 0,
+   "cells": 16
+  },
+  "deepwalk_nn_b": {
+   "overall": [
+    0.9138333333333334,
+    0.002704217363853035
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8969393939393939,
+    "independent_set": 0.8985151515151515,
+    "dominating_set": 0.943090909090909,
+    "clique": 0.9167878787878788
+   },
+   "per_clf": {
+    "logistic_regression": 0.925060606060606,
+    "random_forest": 0.909,
+    "svm_rbf": 0.9077272727272728,
+    "mlp": 0.9135454545454544
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9124848484848485,
+     0.006861244403325614
+    ],
+    "vertex_cover|random_forest": [
+     0.8869090909090909,
+     0.0063457939025344644
+    ],
+    "vertex_cover|svm_rbf": [
+     0.889090909090909,
+     0.006282294679994017
+    ],
+    "vertex_cover|mlp": [
+     0.8992727272727272,
+     0.006771174602308646
+    ],
+    "independent_set|logistic_regression": [
+     0.9119999999999999,
+     0.007198687018330406
+    ],
+    "independent_set|random_forest": [
+     0.8955151515151517,
+     0.006750789685195164
+    ],
+    "independent_set|svm_rbf": [
+     0.8909090909090909,
+     0.006265652810548355
+    ],
+    "independent_set|mlp": [
+     0.8956363636363637,
+     0.005144918705725261
+    ],
+    "dominating_set|logistic_regression": [
+     0.948969696969697,
+     0.003733752837509072
+    ],
+    "dominating_set|random_forest": [
+     0.9397575757575757,
+     0.003540851746271289
+    ],
+    "dominating_set|svm_rbf": [
+     0.9404848484848485,
+     0.004843878787878785
+    ],
+    "dominating_set|mlp": [
+     0.9431515151515152,
+     0.00454127647010854
+    ],
+    "clique|logistic_regression": [
+     0.9267878787878789,
+     0.004091346443961693
+    ],
+    "clique|random_forest": [
+     0.9138181818181819,
+     0.004410645380876735
+    ],
+    "clique|svm_rbf": [
+     0.9104242424242426,
+     0.003929939393939394
+    ],
+    "clique|mlp": [
+     0.9161212121212122,
+     0.004021333333333341
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.00859090909090909,
+    0.0028507090468493663
+   ],
+   "wins_vs_fastmap_only": 13,
+   "cells": 16
+  },
+  "graph2vec_pure": {
+   "overall": [
+    0.9179621212121212,
+    0.003631709886408301
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9049090909090909,
+    "independent_set": 0.9060303030303029,
+    "dominating_set": 0.9432121212121214,
+    "clique": 0.9176969696969696
+   },
+   "per_clf": {
+    "logistic_regression": 0.915969696969697,
+    "random_forest": 0.9212424242424243,
+    "svm_rbf": 0.9210606060606061,
+    "mlp": 0.9135757575757577
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9010909090909089,
+     0.0069627547655149785
+    ],
+    "vertex_cover|random_forest": [
+     0.9084848484848486,
+     0.008585681119972224
+    ],
+    "vertex_cover|svm_rbf": [
+     0.910060606060606,
+     0.008017702302251557
+    ],
+    "vertex_cover|mlp": [
+     0.8999999999999998,
+     0.0061478985039355154
+    ],
+    "independent_set|logistic_regression": [
+     0.9024242424242424,
+     0.006295576501754222
+    ],
+    "independent_set|random_forest": [
+     0.9105454545454545,
+     0.008980820699529527
+    ],
+    "independent_set|svm_rbf": [
+     0.9106666666666667,
+     0.007185330833597446
+    ],
+    "independent_set|mlp": [
+     0.9004848484848484,
+     0.004791867129020328
+    ],
+    "dominating_set|logistic_regression": [
+     0.9406060606060607,
+     0.003165978930683461
+    ],
+    "dominating_set|random_forest": [
+     0.9455757575757575,
+     0.003281284265586973
+    ],
+    "dominating_set|svm_rbf": [
+     0.9448484848484849,
+     0.00434962183847528
+    ],
+    "dominating_set|mlp": [
+     0.9418181818181818,
+     0.0046422363756591575
+    ],
+    "clique|logistic_regression": [
+     0.9197575757575758,
+     0.004379286306538682
+    ],
+    "clique|random_forest": [
+     0.9203636363636363,
+     0.004973207741455146
+    ],
+    "clique|svm_rbf": [
+     0.9186666666666667,
+     0.00441064538087675
+    ],
+    "clique|mlp": [
+     0.9119999999999999,
+     0.0030090682510056825
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.012719696969696964,
+    0.002905718499825746
+   ],
+   "wins_vs_fastmap_only": 14,
+   "cells": 16
+  },
+  "nk_only": {
+   "overall": [
+    0.7283939393939394,
+    0.004788638525357504
+   ],
+   "per_problem": {
+    "vertex_cover": 0.6819393939393938,
+    "independent_set": 0.6827878787878787,
+    "dominating_set": 0.8094242424242424,
+    "clique": 0.7394242424242424
+   },
+   "per_clf": {
+    "logistic_regression": 0.7234848484848484,
+    "random_forest": 0.7298787878787879,
+    "svm_rbf": 0.7293030303030303,
+    "mlp": 0.7309090909090908
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.6785454545454546,
+     0.00744510086702054
+    ],
+    "vertex_cover|random_forest": [
+     0.6854545454545453,
+     0.011555100248146705
+    ],
+    "vertex_cover|svm_rbf": [
+     0.6786666666666666,
+     0.01631042575711403
+    ],
+    "vertex_cover|mlp": [
+     0.6850909090909092,
+     0.007923385439261434
+    ],
+    "independent_set|logistic_regression": [
+     0.6785454545454546,
+     0.00744510086702054
+    ],
+    "independent_set|random_forest": [
+     0.6853333333333332,
+     0.010438132186756861
+    ],
+    "independent_set|svm_rbf": [
+     0.6855757575757575,
+     0.010357800592626844
+    ],
+    "independent_set|mlp": [
+     0.6816969696969697,
+     0.006986706521031162
+    ],
+    "dominating_set|logistic_regression": [
+     0.7953939393939394,
+     0.00846369069062189
+    ],
+    "dominating_set|random_forest": [
+     0.8151515151515152,
+     0.007094077406654595
+    ],
+    "dominating_set|svm_rbf": [
+     0.8174545454545454,
+     0.006878266832755887
+    ],
+    "dominating_set|mlp": [
+     0.8096969696969696,
+     0.009056765879219861
+    ],
+    "clique|logistic_regression": [
+     0.7414545454545455,
+     0.005752012465008449
+    ],
+    "clique|random_forest": [
+     0.7335757575757575,
+     0.009487377659500766
+    ],
+    "clique|svm_rbf": [
+     0.7355151515151516,
+     0.008980820699529522
+    ],
+    "clique|mlp": [
+     0.7471515151515151,
+     0.004050308832447242
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.17684848484848487,
+    0.004172758303949225
+   ],
+   "wins_vs_fastmap_only": 0,
+   "cells": 16
+  },
+  "graph2vec_inductive": {
+   "overall": [
+    0.8782954545454545,
+    0.008160470389067342
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8653939393939394,
+    "independent_set": 0.8584242424242425,
+    "dominating_set": 0.9047575757575756,
+    "clique": 0.8846060606060606
+   },
+   "per_clf": {
+    "logistic_regression": 0.8725757575757574,
+    "random_forest": 0.9185757575757576,
+    "svm_rbf": 0.8814545454545453,
+    "mlp": 0.8405757575757576
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.867030303030303,
+     0.027997142699810185
+    ],
+    "vertex_cover|random_forest": [
+     0.9077575757575758,
+     0.00849963636363636
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8627878787878787,
+     0.02141740481724156
+    ],
+    "vertex_cover|mlp": [
+     0.8239999999999998,
+     0.02986722616949367
+    ],
+    "independent_set|logistic_regression": [
+     0.8687272727272728,
+     0.026381205329779268
+    ],
+    "independent_set|random_forest": [
+     0.9047272727272728,
+     0.007571920312055666
+    ],
+    "independent_set|svm_rbf": [
+     0.8638787878787879,
+     0.01931874186558364
+    ],
+    "independent_set|mlp": [
+     0.7963636363636364,
+     0.04175412916593851
+    ],
+    "dominating_set|logistic_regression": [
+     0.881090909090909,
+     0.028022192607218836
+    ],
+    "dominating_set|random_forest": [
+     0.943030303030303,
+     0.00503911406500656
+    ],
+    "dominating_set|svm_rbf": [
+     0.9105454545454545,
+     0.01621978518866927
+    ],
+    "dominating_set|mlp": [
+     0.8843636363636364,
+     0.0345469090909091
+    ],
+    "clique|logistic_regression": [
+     0.8734545454545455,
+     0.016553155656525556
+    ],
+    "clique|random_forest": [
+     0.9187878787878787,
+     0.007904387018701317
+    ],
+    "clique|svm_rbf": [
+     0.8886060606060605,
+     0.02455573343294295
+    ],
+    "clique|mlp": [
+     0.8575757575757577,
+     0.04579784865165934
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.026946969696969702,
+    0.008919328661227148
+   ],
+   "wins_vs_fastmap_only": 4,
+   "cells": 16
+  },
+  "graph2vec_inductive_infer": {
+   "overall": [
+    0.8844848484848484,
+    0.009217204527319472
+   ],
+   "per_problem": {
+    "vertex_cover": 0.858939393939394,
+    "independent_set": 0.8524848484848485,
+    "dominating_set": 0.9236363636363636,
+    "clique": 0.9028787878787877
+   },
+   "per_clf": {
+    "logistic_regression": 0.8979696969696971,
+    "random_forest": 0.9038484848484849,
+    "svm_rbf": 0.8885454545454546,
+    "mlp": 0.8475757575757574
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8876363636363637,
+     0.017745728477766447
+    ],
+    "vertex_cover|random_forest": [
+     0.8879999999999999,
+     0.01102197268120022
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8543030303030303,
+     0.022553387439808253
+    ],
+    "vertex_cover|mlp": [
+     0.8058181818181819,
+     0.04232200615921556
+    ],
+    "independent_set|logistic_regression": [
+     0.8886060606060605,
+     0.017458156328524058
+    ],
+    "independent_set|random_forest": [
+     0.8816969696969696,
+     0.010486035752712399
+    ],
+    "independent_set|svm_rbf": [
+     0.8534545454545455,
+     0.024316456390860722
+    ],
+    "independent_set|mlp": [
+     0.7861818181818181,
+     0.0403174706714639
+    ],
+    "dominating_set|logistic_regression": [
+     0.903878787878788,
+     0.02713045677850082
+    ],
+    "dominating_set|random_forest": [
+     0.9368484848484849,
+     0.007061032115120446
+    ],
+    "dominating_set|svm_rbf": [
+     0.9334545454545455,
+     0.008014055168416563
+    ],
+    "dominating_set|mlp": [
+     0.9203636363636363,
+     0.01929278219983061
+    ],
+    "clique|logistic_regression": [
+     0.9117575757575758,
+     0.01140631514609873
+    ],
+    "clique|random_forest": [
+     0.9088484848484848,
+     0.008840208413251102
+    ],
+    "clique|svm_rbf": [
+     0.9129696969696971,
+     0.009934651533811097
+    ],
+    "clique|mlp": [
+     0.8779393939393939,
+     0.030051933850735183
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.02075757575757576,
+    0.009982101382571584
+   ],
+   "wins_vs_fastmap_only": 5,
+   "cells": 16
+  }
+ },
+ "main_feature_counts": {
+  "fastmap_only": 56,
+  "fastmap_nn": 54,
+  "fastmap_nn_a": 54,
+  "fastmap_nn_b": 27,
+  "fastmap_shuffled_nn_b": 27,
+  "fastmap_arrows_only": 14,
+  "fastmap_nn_walk": 203,
+  "fastmap_nn_walk_local": 253,
+  "graph_stats": 19,
+  "node2vec_pure": 43,
+  "node2vec_nn_b": 27,
+  "deepwalk_pure": 43,
+  "deepwalk_nn_b": 27,
+  "graph2vec_pure": 11
+ },
+ "pairs": {
+  "fastmap_nn_b-graph_stats": {
+   "diff_vs_graph_stats": [
+    -0.012810606060606064,
+    0.002550505297574749
+   ],
+   "wins_vs_graph_stats": 0,
+   "cells": 16
+  },
+  "fastmap_nn_b-fastmap_shuffled_nn_b": {
+   "diff_vs_fastmap_shuffled_nn_b": [
+    0.01076515151515151,
+    0.0019753453383960146
+   ],
+   "wins_vs_fastmap_shuffled_nn_b": 15,
+   "cells": 16
+  },
+  "fastmap_nn_b-node2vec_nn_b": {
+   "diff_vs_node2vec_nn_b": [
+    0.0021666666666666666,
+    0.001699526455679267
+   ],
+   "wins_vs_node2vec_nn_b": 12,
+   "cells": 16
+  },
+  "fastmap_nn_b-graph2vec_pure": {
+   "diff_vs_graph2vec_pure": [
+    0.004878787878787882,
+    0.003050208545460281
+   ],
+   "wins_vs_graph2vec_pure": 11,
+   "cells": 16
+  },
+  "fastmap_only-node2vec_pure": {
+   "diff_vs_node2vec_pure": [
+    0.004333333333333332,
+    0.003241728182296778
+   ],
+   "wins_vs_node2vec_pure": 9,
+   "cells": 16
+  },
+  "fastmap_only-deepwalk_pure": {
+   "diff_vs_deepwalk_pure": [
+    0.020863636363636355,
+    0.003241466479049653
+   ],
+   "wins_vs_deepwalk_pure": 16,
+   "cells": 16
+  },
+  "fastmap_only-graph2vec_pure": {
+   "diff_vs_graph2vec_pure": [
+    -0.012719696969696964,
+    0.002905718499825746
+   ],
+   "wins_vs_graph2vec_pure": 2,
+   "cells": 16
+  },
+  "node2vec_nn_b-node2vec_pure": {
+   "diff_vs_node2vec_pure": [
+    0.019765151515151513,
+    0.0017072363568618747
+   ],
+   "wins_vs_node2vec_pure": 16,
+   "cells": 16
+  },
+  "deepwalk_nn_b-deepwalk_pure": {
+   "diff_vs_deepwalk_pure": [
+    0.029454545454545445,
+    0.002761596467051614
+   ],
+   "wins_vs_deepwalk_pure": 16,
+   "cells": 16
+  },
+  "fastmap_nn_b-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.04454545454545455,
+    0.0093599690369093
+   ],
+   "wins_vs_graph2vec_inductive": 15,
+   "cells": 16
+  },
+  "fastmap_only-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.026946969696969702,
+    0.008919328661227148
+   ],
+   "wins_vs_graph2vec_inductive": 12,
+   "cells": 16
+  },
+  "graph2vec_pure-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.03966666666666667,
+    0.009639657696419114
+   ],
+   "wins_vs_graph2vec_inductive": 16,
+   "cells": 16
+  },
+  "node2vec_nn_b-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.042378787878787884,
+    0.009944873570320553
+   ],
+   "wins_vs_graph2vec_inductive": 14,
+   "cells": 16
+  },
+  "graph_stats-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.05735606060606061,
+    0.009810206906364619
+   ],
+   "wins_vs_graph2vec_inductive": 16,
+   "cells": 16
+  },
+  "graph2vec_inductive_infer-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.006189393939393945,
+    0.011303854915376787
+   ],
+   "wins_vs_graph2vec_inductive": 8,
+   "cells": 16
+  },
+  "fastmap_nn_b-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    0.0383560606060606,
+    0.010249304471340238
+   ],
+   "wins_vs_graph2vec_inductive_infer": 16,
+   "cells": 16
+  },
+  "fastmap_only-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    0.02075757575757576,
+    0.009982101382571584
+   ],
+   "wins_vs_graph2vec_inductive_infer": 11,
+   "cells": 16
+  },
+  "graph2vec_pure-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    0.033477272727272724,
+    0.01095368165525351
+   ],
+   "wins_vs_graph2vec_inductive_infer": 16,
+   "cells": 16
+  },
+  "node2vec_nn_b-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    0.03618939393939394,
+    0.010278741109422704
+   ],
+   "wins_vs_graph2vec_inductive_infer": 15,
+   "cells": 16
+  },
+  "graph_stats-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    0.05116666666666667,
+    0.00892189449120606
+   ],
+   "wins_vs_graph2vec_inductive_infer": 16,
+   "cells": 16
+  }
+ },
+ "dim_2": {
+  "fastmap_only": {
+   "overall": [
+    0.8952500000000001,
+    0.002346291596045339
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8796060606060605,
+    "independent_set": 0.8799696969696971,
+    "dominating_set": 0.9335151515151516,
+    "clique": 0.8879090909090909
+   },
+   "per_clf": {
+    "logistic_regression": 0.8954242424242423,
+    "random_forest": 0.8957878787878787,
+    "svm_rbf": 0.8975151515151515,
+    "mlp": 0.8922727272727273
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.880242424242424,
+     0.004867102702833243
+    ],
+    "vertex_cover|random_forest": [
+     0.874909090909091,
+     0.004710114152703377
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8860606060606061,
+     0.00528190554700951
+    ],
+    "vertex_cover|mlp": [
+     0.8772121212121211,
+     0.0076361810425500274
+    ],
+    "independent_set|logistic_regression": [
+     0.8803636363636365,
+     0.005154650590914678
+    ],
+    "independent_set|random_forest": [
+     0.8792727272727273,
+     0.0036830737033759675
+    ],
+    "independent_set|svm_rbf": [
+     0.8838787878787878,
+     0.0050357977671383084
+    ],
+    "independent_set|mlp": [
+     0.8763636363636363,
+     0.006875837637259752
+    ],
+    "dominating_set|logistic_regression": [
+     0.9370909090909091,
+     0.0046323295644584445
+    ],
+    "dominating_set|random_forest": [
+     0.9361212121212121,
+     0.0037023006889209467
+    ],
+    "dominating_set|svm_rbf": [
+     0.9295757575757577,
+     0.004504339895217023
+    ],
+    "dominating_set|mlp": [
+     0.9312727272727273,
+     0.003610928165797427
+    ],
+    "clique|logistic_regression": [
+     0.884,
+     0.0073916172766929425
+    ],
+    "clique|random_forest": [
+     0.8928484848484848,
+     0.0063609131304456674
+    ],
+    "clique|svm_rbf": [
+     0.8905454545454546,
+     0.006463173650914336
+    ],
+    "clique|mlp": [
+     0.8842424242424244,
+     0.005206246752942596
+    ]
+   }
+  },
+  "fastmap_nn_b": {
+   "overall": [
+    0.9185000000000001,
+    0.003246957817679303
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9065757575757576,
+    "independent_set": 0.9068484848484848,
+    "dominating_set": 0.9424545454545455,
+    "clique": 0.9181212121212121
+   },
+   "per_clf": {
+    "logistic_regression": 0.9272424242424242,
+    "random_forest": 0.9139090909090909,
+    "svm_rbf": 0.9169393939393939,
+    "mlp": 0.915909090909091
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9169696969696968,
+     0.006951348770828619
+    ],
+    "vertex_cover|random_forest": [
+     0.8961212121212121,
+     0.006411270191564052
+    ],
+    "vertex_cover|svm_rbf": [
+     0.9075151515151514,
+     0.00861287872982619
+    ],
+    "vertex_cover|mlp": [
+     0.9056969696969699,
+     0.007422628431613198
+    ],
+    "independent_set|logistic_regression": [
+     0.9162424242424242,
+     0.006977734247493965
+    ],
+    "independent_set|random_forest": [
+     0.9016969696969698,
+     0.006771174602308646
+    ],
+    "independent_set|svm_rbf": [
+     0.9076363636363636,
+     0.008274054404371609
+    ],
+    "independent_set|mlp": [
+     0.9018181818181817,
+     0.002002340889012804
+    ],
+    "dominating_set|logistic_regression": [
+     0.9484848484848485,
+     0.0020940982266646818
+    ],
+    "dominating_set|random_forest": [
+     0.9385454545454547,
+     0.003921428416122511
+    ],
+    "dominating_set|svm_rbf": [
+     0.9385454545454547,
+     0.0033963640603032067
+    ],
+    "dominating_set|mlp": [
+     0.9442424242424241,
+     0.00442104897615788
+    ],
+    "clique|logistic_regression": [
+     0.9272727272727274,
+     0.004853353797674281
+    ],
+    "clique|random_forest": [
+     0.9192727272727274,
+     0.005981941043225698
+    ],
+    "clique|svm_rbf": [
+     0.9140606060606059,
+     0.00582990183713845
+    ],
+    "clique|mlp": [
+     0.9118787878787877,
+     0.005589992837460976
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.02325,
+    0.003897446063448871
+   ],
+   "wins_vs_fastmap_only": 16,
+   "cells": 16
+  }
+ },
+ "dim_4": {
+  "fastmap_only": {
+   "overall": [
+    0.8996287878787881,
+    0.002305101018892696
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8778484848484849,
+    "independent_set": 0.8819696969696971,
+    "dominating_set": 0.9379393939393939,
+    "clique": 0.9007575757575758
+   },
+   "per_clf": {
+    "logistic_regression": 0.9016969696969698,
+    "random_forest": 0.9012727272727272,
+    "svm_rbf": 0.9011515151515151,
+    "mlp": 0.8943939393939393
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8842424242424242,
+     0.004463356628894231
+    ],
+    "vertex_cover|random_forest": [
+     0.8756363636363635,
+     0.004822275438806199
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8796363636363637,
+     0.006252975367881391
+    ],
+    "vertex_cover|mlp": [
+     0.8718787878787879,
+     0.007138679921078573
+    ],
+    "independent_set|logistic_regression": [
+     0.884969696969697,
+     0.004276025417807678
+    ],
+    "independent_set|random_forest": [
+     0.8847272727272728,
+     0.004559632553300793
+    ],
+    "independent_set|svm_rbf": [
+     0.8846060606060606,
+     0.007445100867020554
+    ],
+    "independent_set|mlp": [
+     0.8735757575757577,
+     0.006345793902534468
+    ],
+    "dominating_set|logistic_regression": [
+     0.9400000000000001,
+     0.002809527591830358
+    ],
+    "dominating_set|random_forest": [
+     0.9407272727272729,
+     0.0034789772601814253
+    ],
+    "dominating_set|svm_rbf": [
+     0.9364848484848485,
+     0.003881822419035839
+    ],
+    "dominating_set|mlp": [
+     0.9345454545454546,
+     0.004587939345503236
+    ],
+    "clique|logistic_regression": [
+     0.8975757575757577,
+     0.006282294679994006
+    ],
+    "clique|random_forest": [
+     0.9040000000000001,
+     0.006059631844123683
+    ],
+    "clique|svm_rbf": [
+     0.903878787878788,
+     0.005235046124936362
+    ],
+    "clique|mlp": [
+     0.8975757575757575,
+     0.0049597529782381446
+    ]
+   }
+  },
+  "fastmap_nn_b": {
+   "overall": [
+    0.9192575757575758,
+    0.0028819675312604853
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9055454545454544,
+    "independent_set": 0.908909090909091,
+    "dominating_set": 0.9452727272727273,
+    "clique": 0.9173030303030302
+   },
+   "per_clf": {
+    "logistic_regression": 0.9266060606060605,
+    "random_forest": 0.9181818181818182,
+    "svm_rbf": 0.9150606060606062,
+    "mlp": 0.9171818181818182
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.917090909090909,
+     0.005897565293040411
+    ],
+    "vertex_cover|random_forest": [
+     0.8962424242424241,
+     0.00625497877756634
+    ],
+    "vertex_cover|svm_rbf": [
+     0.9027878787878787,
+     0.006775490791083343
+    ],
+    "vertex_cover|mlp": [
+     0.906060606060606,
+     0.005333053684128463
+    ],
+    "independent_set|logistic_regression": [
+     0.9168484848484848,
+     0.005811964738943427
+    ],
+    "independent_set|random_forest": [
+     0.9046060606060605,
+     0.00523504612493636
+    ],
+    "independent_set|svm_rbf": [
+     0.9067878787878787,
+     0.00613701966594253
+    ],
+    "independent_set|mlp": [
+     0.9073939393939394,
+     0.0052850674183175395
+    ],
+    "dominating_set|logistic_regression": [
+     0.9495757575757574,
+     0.003750493705364162
+    ],
+    "dominating_set|random_forest": [
+     0.9448484848484847,
+     0.003545566597555932
+    ],
+    "dominating_set|svm_rbf": [
+     0.9415757575757576,
+     0.002376242424242403
+    ],
+    "dominating_set|mlp": [
+     0.9450909090909091,
+     0.0035408517462713
+    ],
+    "clique|logistic_regression": [
+     0.922909090909091,
+     0.006452179101295026
+    ],
+    "clique|random_forest": [
+     0.9270303030303031,
+     0.00456603974864717
+    ],
+    "clique|svm_rbf": [
+     0.9090909090909092,
+     0.00604859425418754
+    ],
+    "clique|mlp": [
+     0.9101818181818182,
+     0.00900543400405939
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.019628787878787874,
+    0.002483879637480335
+   ],
+   "wins_vs_fastmap_only": 16,
+   "cells": 16
+  }
+ },
+ "dim_16": {
+  "fastmap_only": {
+   "overall": [
+    0.8979318181818181,
+    0.001974948871779544
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8765454545454545,
+    "independent_set": 0.8803030303030305,
+    "dominating_set": 0.938,
+    "clique": 0.8968787878787878
+   },
+   "per_clf": {
+    "logistic_regression": 0.9064545454545454,
+    "random_forest": 0.900969696969697,
+    "svm_rbf": 0.8953333333333333,
+    "mlp": 0.8889696969696969
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8926060606060606,
+     0.005379059385721153
+    ],
+    "vertex_cover|random_forest": [
+     0.8706666666666665,
+     0.005345568934390731
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8746666666666668,
+     0.006693631224918709
+    ],
+    "vertex_cover|mlp": [
+     0.8682424242424244,
+     0.006827683933332035
+    ],
+    "independent_set|logistic_regression": [
+     0.8922424242424242,
+     0.005382940101459844
+    ],
+    "independent_set|random_forest": [
+     0.8859393939393939,
+     0.0034789772601814253
+    ],
+    "independent_set|svm_rbf": [
+     0.8752727272727272,
+     0.0060409942127147695
+    ],
+    "independent_set|mlp": [
+     0.8677575757575757,
+     0.00674645769338487
+    ],
+    "dominating_set|logistic_regression": [
+     0.9418181818181818,
+     0.004938656527963205
+    ],
+    "dominating_set|random_forest": [
+     0.9421818181818182,
+     0.003420869169272356
+    ],
+    "dominating_set|svm_rbf": [
+     0.9346666666666668,
+     0.0033815757575757607
+    ],
+    "dominating_set|mlp": [
+     0.9333333333333333,
+     0.004784016608746688
+    ],
+    "clique|logistic_regression": [
+     0.8991515151515153,
+     0.007065171229055081
+    ],
+    "clique|random_forest": [
+     0.9050909090909091,
+     0.004836976213958311
+    ],
+    "clique|svm_rbf": [
+     0.8967272727272728,
+     0.004042051313496243
+    ],
+    "clique|mlp": [
+     0.8865454545454545,
+     0.007853499878032175
+    ]
+   }
+  },
+  "fastmap_nn_b": {
+   "overall": [
+    0.9184772727272726,
+    0.00280481438149596
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9051818181818181,
+    "independent_set": 0.9083939393939392,
+    "dominating_set": 0.942939393939394,
+    "clique": 0.9173939393939394
+   },
+   "per_clf": {
+    "logistic_regression": 0.9261818181818182,
+    "random_forest": 0.9190606060606061,
+    "svm_rbf": 0.916969696969697,
+    "mlp": 0.9116969696969697
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9145454545454547,
+     0.008929052236803552
+    ],
+    "vertex_cover|random_forest": [
+     0.8998787878787878,
+     0.00719868701833041
+    ],
+    "vertex_cover|svm_rbf": [
+     0.9082424242424242,
+     0.005881255034942988
+    ],
+    "vertex_cover|mlp": [
+     0.8980606060606062,
+     0.009369104723922326
+    ],
+    "independent_set|logistic_regression": [
+     0.9141818181818182,
+     0.008697323102100574
+    ],
+    "independent_set|random_forest": [
+     0.9067878787878788,
+     0.004774403998304558
+    ],
+    "independent_set|svm_rbf": [
+     0.9103030303030304,
+     0.005266067713614308
+    ],
+    "independent_set|mlp": [
+     0.9023030303030304,
+     0.006174335368997397
+    ],
+    "dominating_set|logistic_regression": [
+     0.9530909090909091,
+     0.002385014113073377
+    ],
+    "dominating_set|random_forest": [
+     0.9465454545454545,
+     0.004774403998304578
+    ],
+    "dominating_set|svm_rbf": [
+     0.9338181818181818,
+     0.004251537612416114
+    ],
+    "dominating_set|mlp": [
+     0.9383030303030304,
+     0.0038221902653115536
+    ],
+    "clique|logistic_regression": [
+     0.922909090909091,
+     0.004958910843419582
+    ],
+    "clique|random_forest": [
+     0.9230303030303031,
+     0.004823141430631223
+    ],
+    "clique|svm_rbf": [
+     0.9155151515151514,
+     0.004643135946712205
+    ],
+    "clique|mlp": [
+     0.9081212121212122,
+     0.003053159512417336
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.020545454545454544,
+    0.002827909627505926
+   ],
+   "wins_vs_fastmap_only": 15,
+   "cells": 16
+  }
+ },
+ "dim_8": {
+  "fastmap_only": {
+   "overall": [
+    0.9052424242424243,
+    0.0021573071868509893
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8875454545454545,
+    "independent_set": 0.8917272727272728,
+    "dominating_set": 0.9378787878787879,
+    "clique": 0.9038181818181819
+   },
+   "per_clf": {
+    "logistic_regression": 0.9127575757575759,
+    "random_forest": 0.9028181818181817,
+    "svm_rbf": 0.9058181818181819,
+    "mlp": 0.8995757575757576
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9012121212121211,
+     0.005940606060606063
+    ],
+    "vertex_cover|random_forest": [
+     0.8747878787878788,
+     0.005105805674420084
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8913939393939394,
+     0.004992485437064592
+    ],
+    "vertex_cover|mlp": [
+     0.8827878787878788,
+     0.005979846159238076
+    ],
+    "independent_set|logistic_regression": [
+     0.901818181818182,
+     0.0061445009361137445
+    ],
+    "independent_set|random_forest": [
+     0.8882424242424243,
+     0.005118060606060603
+    ],
+    "independent_set|svm_rbf": [
+     0.8941818181818182,
+     0.008396810410221103
+    ],
+    "independent_set|mlp": [
+     0.8826666666666666,
+     0.005863475034661065
+    ],
+    "dominating_set|logistic_regression": [
+     0.9432727272727274,
+     0.005068863110977932
+    ],
+    "dominating_set|random_forest": [
+     0.9421818181818182,
+     0.003493353260515567
+    ],
+    "dominating_set|svm_rbf": [
+     0.9332121212121214,
+     0.002218068962189528
+    ],
+    "dominating_set|mlp": [
+     0.932848484848485,
+     0.002686422205176041
+    ],
+    "clique|logistic_regression": [
+     0.9047272727272728,
+     0.00431007461643825
+    ],
+    "clique|random_forest": [
+     0.906060606060606,
+     0.005141670650663046
+    ],
+    "clique|svm_rbf": [
+     0.9044848484848484,
+     0.0055412168819311425
+    ],
+    "clique|mlp": [
+     0.9,
+     0.006387776044254511
+    ]
+   }
+  },
+  "fastmap_nn_b": {
+   "overall": [
+    0.9228409090909091,
+    0.002521531138079211
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9110606060606059,
+    "independent_set": 0.9138181818181819,
+    "dominating_set": 0.9466060606060605,
+    "clique": 0.919878787878788
+   },
+   "per_clf": {
+    "logistic_regression": 0.9295151515151516,
+    "random_forest": 0.9211818181818181,
+    "svm_rbf": 0.918060606060606,
+    "mlp": 0.9226060606060607
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9224242424242425,
+     0.0064366254126986214
+    ],
+    "vertex_cover|random_forest": [
+     0.9036363636363637,
+     0.006817889868496943
+    ],
+    "vertex_cover|svm_rbf": [
+     0.9049696969696971,
+     0.005953948652643084
+    ],
+    "vertex_cover|mlp": [
+     0.9132121212121213,
+     0.005797575103744907
+    ],
+    "independent_set|logistic_regression": [
+     0.9214545454545455,
+     0.005920183076115903
+    ],
+    "independent_set|random_forest": [
+     0.9106666666666667,
+     0.005392242424242423
+    ],
+    "independent_set|svm_rbf": [
+     0.9056969696969697,
+     0.006276308690373631
+    ],
+    "independent_set|mlp": [
+     0.9174545454545454,
+     0.00710819264675611
+    ],
+    "dominating_set|logistic_regression": [
+     0.9520000000000002,
+     0.003794774976239553
+    ],
+    "dominating_set|random_forest": [
+     0.9461818181818182,
+     0.0025590303030303195
+    ],
+    "dominating_set|svm_rbf": [
+     0.9442424242424241,
+     0.004383099355851861
+    ],
+    "dominating_set|mlp": [
+     0.944,
+     0.0046566086588868865
+    ],
+    "clique|logistic_regression": [
+     0.9221818181818181,
+     0.004263309312691731
+    ],
+    "clique|random_forest": [
+     0.9242424242424242,
+     0.0039680128928372485
+    ],
+    "clique|svm_rbf": [
+     0.9173333333333333,
+     0.004454927241524007
+    ],
+    "clique|mlp": [
+     0.9157575757575758,
+     0.004291624285543251
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.017598484848484846,
+    0.0025186568448960275
+   ],
+   "wins_vs_fastmap_only": 16,
+   "cells": 16
+  }
+ },
+ "family_barabasi_albert": {
+  "fastmap_only": {
+   "overall": [
+    0.8912272727272729,
+    0.0025284509527348556
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8373333333333335,
+    "independent_set": 0.8405757575757576,
+    "dominating_set": 0.9283030303030302,
+    "clique": 0.9586969696969696
+   },
+   "per_clf": {
+    "logistic_regression": 0.8971818181818183,
+    "random_forest": 0.8924848484848484,
+    "svm_rbf": 0.8903636363636362,
+    "mlp": 0.8848787878787878
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8495757575757577,
+     0.008330897225410286
+    ],
+    "vertex_cover|random_forest": [
+     0.8383030303030303,
+     0.011335796293061917
+    ],
+    "vertex_cover|svm_rbf": [
+     0.836,
+     0.006049284693577298
+    ],
+    "vertex_cover|mlp": [
+     0.8254545454545454,
+     0.0049217142600962655
+    ],
+    "independent_set|logistic_regression": [
+     0.8503030303030303,
+     0.008288679569091907
+    ],
+    "independent_set|random_forest": [
+     0.8401212121212123,
+     0.00971057917999845
+    ],
+    "independent_set|svm_rbf": [
+     0.8384242424242425,
+     0.006729101838151157
+    ],
+    "independent_set|mlp": [
+     0.8334545454545454,
+     0.006426235372974633
+    ],
+    "dominating_set|logistic_regression": [
+     0.9310303030303031,
+     0.004256446443992747
+    ],
+    "dominating_set|random_forest": [
+     0.932,
+     0.002755493170300073
+    ],
+    "dominating_set|svm_rbf": [
+     0.9258181818181818,
+     0.004867102702833234
+    ],
+    "dominating_set|mlp": [
+     0.9243636363636363,
+     0.00480492282607688
+    ],
+    "clique|logistic_regression": [
+     0.9578181818181818,
+     0.003829831378709501
+    ],
+    "clique|random_forest": [
+     0.9595151515151515,
+     0.0031181276291783904
+    ],
+    "clique|svm_rbf": [
+     0.9612121212121212,
+     0.00227569073863842
+    ],
+    "clique|mlp": [
+     0.9562424242424242,
+     0.005095980510073105
+    ]
+   }
+  },
+  "fastmap_nn_b": {
+   "overall": [
+    0.8914469696969697,
+    0.0022415181718305455
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8430606060606062,
+    "independent_set": 0.8428181818181819,
+    "dominating_set": 0.9178484848484849,
+    "clique": 0.9620606060606061
+   },
+   "per_clf": {
+    "logistic_regression": 0.9008181818181817,
+    "random_forest": 0.8958787878787879,
+    "svm_rbf": 0.8873939393939395,
+    "mlp": 0.8816969696969696
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8583030303030302,
+     0.007339451176114931
+    ],
+    "vertex_cover|random_forest": [
+     0.847030303030303,
+     0.0073774782047226015
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8375757575757575,
+     0.006331957861366954
+    ],
+    "vertex_cover|mlp": [
+     0.8293333333333333,
+     0.006168921658733277
+    ],
+    "independent_set|logistic_regression": [
+     0.8583030303030302,
+     0.007084651622844971
+    ],
+    "independent_set|random_forest": [
+     0.8486060606060606,
+     0.00679580161432537
+    ],
+    "independent_set|svm_rbf": [
+     0.8381818181818181,
+     0.006052045663457972
+    ],
+    "independent_set|mlp": [
+     0.8261818181818181,
+     0.010737912794777489
+    ],
+    "dominating_set|logistic_regression": [
+     0.9216969696969697,
+     0.0037947749762395383
+    ],
+    "dominating_set|random_forest": [
+     0.9230303030303029,
+     0.004444602946668608
+    ],
+    "dominating_set|svm_rbf": [
+     0.9143030303030304,
+     0.005407710736065568
+    ],
+    "dominating_set|mlp": [
+     0.9123636363636363,
+     0.004607016098662286
+    ],
+    "clique|logistic_regression": [
+     0.964969696969697,
+     0.003177829173972902
+    ],
+    "clique|random_forest": [
+     0.9648484848484848,
+     0.0023121041025619135
+    ],
+    "clique|svm_rbf": [
+     0.9595151515151515,
+     0.002747904356192279
+    ],
+    "clique|mlp": [
+     0.9589090909090908,
+     0.005872727352784817
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.00021969696969696833,
+    0.0036587418335593596
+   ],
+   "wins_vs_fastmap_only": 9,
+   "cells": 16
+  },
+  "graph_stats": {
+   "overall": [
+    0.9170454545454547,
+    0.0017828773895145482
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8807878787878787,
+    "independent_set": 0.8809696969696968,
+    "dominating_set": 0.9323030303030304,
+    "clique": 0.974121212121212
+   },
+   "per_clf": {
+    "logistic_regression": 0.9257575757575758,
+    "random_forest": 0.9149999999999998,
+    "svm_rbf": 0.917969696969697,
+    "mlp": 0.9094545454545454
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8939393939393939,
+     0.002527831462108684
+    ],
+    "vertex_cover|random_forest": [
+     0.8756363636363635,
+     0.006133616072055356
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8815757575757577,
+     0.0036568998215519817
+    ],
+    "vertex_cover|mlp": [
+     0.8720000000000001,
+     0.0049081183383765095
+    ],
+    "independent_set|logistic_regression": [
+     0.8944242424242423,
+     0.0023283043294434515
+    ],
+    "independent_set|random_forest": [
+     0.879030303030303,
+     0.006408012266565032
+    ],
+    "independent_set|svm_rbf": [
+     0.8823030303030304,
+     0.0054292923355978165
+    ],
+    "independent_set|mlp": [
+     0.8681212121212122,
+     0.003979573807766361
+    ],
+    "dominating_set|logistic_regression": [
+     0.9385454545454545,
+     0.003984817681180621
+    ],
+    "dominating_set|random_forest": [
+     0.9303030303030303,
+     0.004311043499133754
+    ],
+    "dominating_set|svm_rbf": [
+     0.934060606060606,
+     0.0046097349045045085
+    ],
+    "dominating_set|mlp": [
+     0.9263030303030302,
+     0.0059342754147316
+    ],
+    "clique|logistic_regression": [
+     0.9761212121212122,
+     0.0032710859992248764
+    ],
+    "clique|random_forest": [
+     0.975030303030303,
+     0.0028376309626618225
+    ],
+    "clique|svm_rbf": [
+     0.9739393939393939,
+     0.0024945690725388797
+    ],
+    "clique|mlp": [
+     0.9713939393939393,
+     0.0045182264965374095
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.025818181818181817,
+    0.0030780649094482816
+   ],
+   "wins_vs_fastmap_only": 15,
+   "cells": 16
+  },
+  "node2vec_pure": {
+   "overall": [
+    0.8783939393939393,
+    0.0031449675771817484
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8176666666666665,
+    "independent_set": 0.8162727272727274,
+    "dominating_set": 0.9215454545454544,
+    "clique": 0.9580909090909092
+   },
+   "per_clf": {
+    "logistic_regression": 0.884,
+    "random_forest": 0.8863030303030304,
+    "svm_rbf": 0.8747575757575758,
+    "mlp": 0.8685151515151516
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8246060606060606,
+     0.006514663599489134
+    ],
+    "vertex_cover|random_forest": [
+     0.8284848484848485,
+     0.009526475670259786
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8115151515151515,
+     0.007494860289703005
+    ],
+    "vertex_cover|mlp": [
+     0.806060606060606,
+     0.006514022487092799
+    ],
+    "independent_set|logistic_regression": [
+     0.8246060606060606,
+     0.006790883356677814
+    ],
+    "independent_set|random_forest": [
+     0.8283636363636363,
+     0.007703159204510021
+    ],
+    "independent_set|svm_rbf": [
+     0.809090909090909,
+     0.00589827341158689
+    ],
+    "independent_set|mlp": [
+     0.8030303030303031,
+     0.010220196487107187
+    ],
+    "dominating_set|logistic_regression": [
+     0.9247272727272728,
+     0.003229970951149694
+    ],
+    "dominating_set|random_forest": [
+     0.9253333333333333,
+     0.005042428181816651
+    ],
+    "dominating_set|svm_rbf": [
+     0.9209696969696971,
+     0.003829831378709506
+    ],
+    "dominating_set|mlp": [
+     0.915151515151515,
+     0.0038989987083168642
+    ],
+    "clique|logistic_regression": [
+     0.9620606060606061,
+     0.0027736216103617264
+    ],
+    "clique|random_forest": [
+     0.9630303030303031,
+     0.003968012892837239
+    ],
+    "clique|svm_rbf": [
+     0.9574545454545454,
+     0.004596124792413491
+    ],
+    "clique|mlp": [
+     0.9498181818181818,
+     0.004734876470608204
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.012833333333333332,
+    0.003321803535321244
+   ],
+   "wins_vs_fastmap_only": 2,
+   "cells": 16
+  },
+  "deepwalk_pure": {
+   "overall": [
+    0.8724318181818183,
+    0.003274440788832269
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8148181818181819,
+    "independent_set": 0.815060606060606,
+    "dominating_set": 0.9096060606060605,
+    "clique": 0.9502424242424243
+   },
+   "per_clf": {
+    "logistic_regression": 0.8782424242424243,
+    "random_forest": 0.8816969696969696,
+    "svm_rbf": 0.8701818181818182,
+    "mlp": 0.8596060606060606
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8223030303030303,
+     0.007483149127663455
+    ],
+    "vertex_cover|random_forest": [
+     0.827030303030303,
+     0.009436617871665207
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8141818181818181,
+     0.007150371183286189
+    ],
+    "vertex_cover|mlp": [
+     0.7957575757575758,
+     0.007291495318884026
+    ],
+    "independent_set|logistic_regression": [
+     0.8213333333333332,
+     0.007483149127663457
+    ],
+    "independent_set|random_forest": [
+     0.8269090909090909,
+     0.008581302035497068
+    ],
+    "independent_set|svm_rbf": [
+     0.8124848484848485,
+     0.00857399859120916
+    ],
+    "independent_set|mlp": [
+     0.7995151515151514,
+     0.009811129816088242
+    ],
+    "dominating_set|logistic_regression": [
+     0.9166060606060606,
+     0.002913159417620359
+    ],
+    "dominating_set|random_forest": [
+     0.9168484848484848,
+     0.004975726459135703
+    ],
+    "dominating_set|svm_rbf": [
+     0.9043636363636363,
+     0.004632329564458434
+    ],
+    "dominating_set|mlp": [
+     0.9006060606060606,
+     0.008936065500539679
+    ],
+    "clique|logistic_regression": [
+     0.9527272727272728,
+     0.0036557575757575696
+    ],
+    "clique|random_forest": [
+     0.9560000000000001,
+     0.004067800403766772
+    ],
+    "clique|svm_rbf": [
+     0.9496969696969698,
+     0.004993321909456666
+    ],
+    "clique|mlp": [
+     0.9425454545454546,
+     0.004192183314254299
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.018795454545454542,
+    0.003312877647998197
+   ],
+   "wins_vs_fastmap_only": 0,
+   "cells": 16
+  },
+  "graph2vec_pure": {
+   "overall": [
+    0.8859545454545454,
+    0.0030179466858026396
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8345454545454546,
+    "independent_set": 0.834090909090909,
+    "dominating_set": 0.9113939393939393,
+    "clique": 0.9637878787878786
+   },
+   "per_clf": {
+    "logistic_regression": 0.8923939393939394,
+    "random_forest": 0.8943636363636364,
+    "svm_rbf": 0.8838484848484848,
+    "mlp": 0.8732121212121212
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8455757575757575,
+     0.006294913076229232
+    ],
+    "vertex_cover|random_forest": [
+     0.8442424242424243,
+     0.008308809968063983
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8318787878787879,
+     0.006279634944616535
+    ],
+    "vertex_cover|mlp": [
+     0.8164848484848486,
+     0.006780420213918806
+    ],
+    "independent_set|logistic_regression": [
+     0.8454545454545453,
+     0.006065831662331147
+    ],
+    "independent_set|random_forest": [
+     0.8461818181818181,
+     0.006284953289795629
+    ],
+    "independent_set|svm_rbf": [
+     0.8316363636363636,
+     0.007607687730341423
+    ],
+    "independent_set|mlp": [
+     0.8130909090909091,
+     0.006897669598613985
+    ],
+    "dominating_set|logistic_regression": [
+     0.9153939393939392,
+     0.005834914343482358
+    ],
+    "dominating_set|random_forest": [
+     0.9210909090909091,
+     0.0047918671290203205
+    ],
+    "dominating_set|svm_rbf": [
+     0.9078787878787878,
+     0.007978015633196405
+    ],
+    "dominating_set|mlp": [
+     0.9012121212121211,
+     0.005681881166519596
+    ],
+    "clique|logistic_regression": [
+     0.9631515151515153,
+     0.0033505571626634765
+    ],
+    "clique|random_forest": [
+     0.965939393939394,
+     0.0032299709511497193
+    ],
+    "clique|svm_rbf": [
+     0.9639999999999999,
+     0.003445199982067391
+    ],
+    "clique|mlp": [
+     0.9620606060606061,
+     0.0018752468526820878
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.0052727272727272735,
+    0.003599198464998837
+   ],
+   "wins_vs_fastmap_only": 6,
+   "cells": 16
+  },
+  "graph2vec_inductive": {
+   "overall": [
+    0.8519848484848485,
+    0.010793666321473926
+   ],
+   "per_problem": {
+    "vertex_cover": 0.7863333333333333,
+    "independent_set": 0.7841212121212122,
+    "dominating_set": 0.8882424242424243,
+    "clique": 0.9492424242424242
+   },
+   "per_clf": {
+    "logistic_regression": 0.8334848484848486,
+    "random_forest": 0.8963939393939395,
+    "svm_rbf": 0.8542121212121213,
+    "mlp": 0.8238484848484848
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.7467878787878789,
+     0.03449428122235383
+    ],
+    "vertex_cover|random_forest": [
+     0.8505454545454544,
+     0.0076580268346956235
+    ],
+    "vertex_cover|svm_rbf": [
+     0.797939393939394,
+     0.023088685055067216
+    ],
+    "vertex_cover|mlp": [
+     0.7500606060606061,
+     0.03235345454545455
+    ],
+    "independent_set|logistic_regression": [
+     0.7427878787878788,
+     0.035285163047013984
+    ],
+    "independent_set|random_forest": [
+     0.8516363636363635,
+     0.007670559992630968
+    ],
+    "independent_set|svm_rbf": [
+     0.7893333333333333,
+     0.02300804986003378
+    ],
+    "independent_set|mlp": [
+     0.7527272727272727,
+     0.034500455540570595
+    ],
+    "dominating_set|logistic_regression": [
+     0.899878787878788,
+     0.01615993718632383
+    ],
+    "dominating_set|random_forest": [
+     0.9174545454545454,
+     0.007362177507564766
+    ],
+    "dominating_set|svm_rbf": [
+     0.8798787878787879,
+     0.025110723935222647
+    ],
+    "dominating_set|mlp": [
+     0.8557575757575758,
+     0.021964988974338025
+    ],
+    "clique|logistic_regression": [
+     0.9444848484848484,
+     0.006421034048469681
+    ],
+    "clique|random_forest": [
+     0.9659393939393939,
+     0.0035029044834277915
+    ],
+    "clique|svm_rbf": [
+     0.9496969696969696,
+     0.010518247327000633
+    ],
+    "clique|mlp": [
+     0.9368484848484847,
+     0.017119965811007463
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.039242424242424245,
+    0.010679344910531267
+   ],
+   "wins_vs_fastmap_only": 3,
+   "cells": 16
+  },
+  "graph2vec_inductive_infer": {
+   "overall": [
+    0.8676969696969697,
+    0.004555122097914118
+   ],
+   "per_problem": {
+    "vertex_cover": 0.800060606060606,
+    "independent_set": 0.7973636363636364,
+    "dominating_set": 0.915,
+    "clique": 0.9583636363636362
+   },
+   "per_clf": {
+    "logistic_regression": 0.8529393939393941,
+    "random_forest": 0.8928787878787879,
+    "svm_rbf": 0.8740606060606062,
+    "mlp": 0.850909090909091
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.7713939393939394,
+     0.019219691304307507
+    ],
+    "vertex_cover|random_forest": [
+     0.8443636363636363,
+     0.010953555057454824
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8071515151515152,
+     0.013503125925345541
+    ],
+    "vertex_cover|mlp": [
+     0.7773333333333333,
+     0.02288519572027271
+    ],
+    "independent_set|logistic_regression": [
+     0.7707878787878788,
+     0.01916855794199859
+    ],
+    "independent_set|random_forest": [
+     0.8400000000000001,
+     0.007925493563667304
+    ],
+    "independent_set|svm_rbf": [
+     0.8050909090909091,
+     0.013362281531542083
+    ],
+    "independent_set|mlp": [
+     0.7735757575757576,
+     0.021448582364596326
+    ],
+    "dominating_set|logistic_regression": [
+     0.9244848484848486,
+     0.00672910183815117
+    ],
+    "dominating_set|random_forest": [
+     0.9210909090909091,
+     0.006284953289795606
+    ],
+    "dominating_set|svm_rbf": [
+     0.9180606060606061,
+     0.004290651017748538
+    ],
+    "dominating_set|mlp": [
+     0.8963636363636363,
+     0.012229383381347183
+    ],
+    "clique|logistic_regression": [
+     0.9450909090909091,
+     0.0062663193339065
+    ],
+    "clique|random_forest": [
+     0.9660606060606061,
+     0.0033205067156211253
+    ],
+    "clique|svm_rbf": [
+     0.9659393939393939,
+     0.002844980446513989
+    ],
+    "clique|mlp": [
+     0.9563636363636363,
+     0.004025485459719044
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.02353030303030303,
+    0.00615305497178164
+   ],
+   "wins_vs_fastmap_only": 4,
+   "cells": 16
+  }
+ },
+ "family_barabasi_albert_pairs": {
+  "fastmap_nn_b-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.03946212121212121,
+    0.009885714884101345
+   ],
+   "wins_vs_graph2vec_inductive": 13,
+   "cells": 16
+  },
+  "fastmap_only-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.039242424242424245,
+    0.010679344910531267
+   ],
+   "wins_vs_graph2vec_inductive": 13,
+   "cells": 16
+  },
+  "graph2vec_pure-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.03396969696969697,
+    0.008290143815137693
+   ],
+   "wins_vs_graph2vec_inductive": 14,
+   "cells": 16
+  },
+  "node2vec_pure-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.026409090909090903,
+    0.00976462686927847
+   ],
+   "wins_vs_graph2vec_inductive": 13,
+   "cells": 16
+  },
+  "fastmap_nn_b-graph2vec_pure": {
+   "diff_vs_graph2vec_pure": [
+    0.005492424242424241,
+    0.002551375065658859
+   ],
+   "wins_vs_graph2vec_pure": 13,
+   "cells": 16
+  },
+  "fastmap_nn_b-node2vec_pure": {
+   "diff_vs_node2vec_pure": [
+    0.013053030303030299,
+    0.0027314513135815693
+   ],
+   "wins_vs_node2vec_pure": 12,
+   "cells": 16
+  },
+  "fastmap_only-node2vec_pure": {
+   "diff_vs_node2vec_pure": [
+    0.012833333333333332,
+    0.003321803535321244
+   ],
+   "wins_vs_node2vec_pure": 14,
+   "cells": 16
+  },
+  "graph2vec_inductive_infer-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.015712121212121212,
+    0.01007852597620685
+   ],
+   "wins_vs_graph2vec_inductive": 14,
+   "cells": 16
+  },
+  "fastmap_nn_b-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    0.023749999999999997,
+    0.003520191732174139
+   ],
+   "wins_vs_graph2vec_inductive_infer": 12,
+   "cells": 16
+  },
+  "fastmap_only-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    0.02353030303030303,
+    0.00615305497178164
+   ],
+   "wins_vs_graph2vec_inductive_infer": 12,
+   "cells": 16
+  },
+  "graph2vec_pure-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    0.018257575757575757,
+    0.004138273145106271
+   ],
+   "wins_vs_graph2vec_inductive_infer": 10,
+   "cells": 16
+  },
+  "node2vec_pure-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    0.010696969696969696,
+    0.0045973740634361205
+   ],
+   "wins_vs_graph2vec_inductive_infer": 11,
+   "cells": 16
+  }
+ },
+ "family_watts_strogatz": {
+  "fastmap_only": {
+   "overall": [
+    0.9187878787878787,
+    0.0018018098428595473
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8918181818181818,
+    "independent_set": 0.8915757575757575,
+    "dominating_set": 0.9374848484848485,
+    "clique": 0.9542727272727273
+   },
+   "per_clf": {
+    "logistic_regression": 0.9257878787878788,
+    "random_forest": 0.9213636363636365,
+    "svm_rbf": 0.9157878787878786,
+    "mlp": 0.9122121212121211
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.901818181818182,
+     0.002711182380252184
+    ],
+    "vertex_cover|random_forest": [
+     0.8879999999999999,
+     0.004891070289859771
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8892121212121211,
+     0.0031712511723550646
+    ],
+    "vertex_cover|mlp": [
+     0.8882424242424243,
+     0.005586255961023921
+    ],
+    "independent_set|logistic_regression": [
+     0.9012121212121211,
+     0.002926033742439013
+    ],
+    "independent_set|random_forest": [
+     0.8927272727272726,
+     0.005254158008853741
+    ],
+    "independent_set|svm_rbf": [
+     0.8889696969696969,
+     0.003300321077404088
+    ],
+    "independent_set|mlp": [
+     0.8833939393939394,
+     0.005834914343482337
+    ],
+    "dominating_set|logistic_regression": [
+     0.9404848484848485,
+     0.0037782303182739693
+    ],
+    "dominating_set|random_forest": [
+     0.9453333333333334,
+     0.006109737825295577
+    ],
+    "dominating_set|svm_rbf": [
+     0.9329696969696968,
+     0.004067800403766775
+    ],
+    "dominating_set|mlp": [
+     0.9311515151515153,
+     0.0038515796022550214
+    ],
+    "clique|logistic_regression": [
+     0.9596363636363636,
+     0.0027433409912562172
+    ],
+    "clique|random_forest": [
+     0.9593939393939394,
+     0.0042130524368477786
+    ],
+    "clique|svm_rbf": [
+     0.952,
+     0.003705683330731107
+    ],
+    "clique|mlp": [
+     0.946060606060606,
+     0.004664673608243308
+    ]
+   }
+  },
+  "fastmap_nn_b": {
+   "overall": [
+    0.9357651515151515,
+    0.0020374664751871222
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9122424242424241,
+    "independent_set": 0.9121515151515152,
+    "dominating_set": 0.9577575757575758,
+    "clique": 0.9609090909090909
+   },
+   "per_clf": {
+    "logistic_regression": 0.9432121212121214,
+    "random_forest": 0.9417878787878788,
+    "svm_rbf": 0.928939393939394,
+    "mlp": 0.9291212121212121
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9214545454545455,
+     0.003365481767321098
+    ],
+    "vertex_cover|random_forest": [
+     0.9193939393939395,
+     0.003146129337322685
+    ],
+    "vertex_cover|svm_rbf": [
+     0.9031515151515151,
+     0.006746457693384866
+    ],
+    "vertex_cover|mlp": [
+     0.9049696969696971,
+     0.005826318835240694
+    ],
+    "independent_set|logistic_regression": [
+     0.9212121212121213,
+     0.003244163022877891
+    ],
+    "independent_set|random_forest": [
+     0.9197575757575758,
+     0.0051829308831919515
+    ],
+    "independent_set|svm_rbf": [
+     0.903878787878788,
+     0.005923709303765576
+    ],
+    "independent_set|mlp": [
+     0.9037575757575759,
+     0.0036603244202311623
+    ],
+    "dominating_set|logistic_regression": [
+     0.9637575757575757,
+     0.0033318073950794887
+    ],
+    "dominating_set|random_forest": [
+     0.9624242424242425,
+     0.00424760646260421
+    ],
+    "dominating_set|svm_rbf": [
+     0.9501818181818182,
+     0.005581020130493147
+    ],
+    "dominating_set|mlp": [
+     0.9546666666666667,
+     0.004699461788928748
+    ],
+    "clique|logistic_regression": [
+     0.9664242424242426,
+     0.0037247936096304
+    ],
+    "clique|random_forest": [
+     0.9655757575757574,
+     0.003009068251005683
+    ],
+    "clique|svm_rbf": [
+     0.9585454545454544,
+     0.004656608658886869
+    ],
+    "clique|mlp": [
+     0.953090909090909,
+     0.0033217642451930118
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.016977272727272723,
+    0.0017616037347597663
+   ],
+   "wins_vs_fastmap_only": 16,
+   "cells": 16
+  },
+  "graph_stats": {
+   "overall": [
+    0.9518181818181818,
+    0.0014917278639892857
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9363030303030303,
+    "independent_set": 0.9364545454545453,
+    "dominating_set": 0.968060606060606,
+    "clique": 0.9664545454545455
+   },
+   "per_clf": {
+    "logistic_regression": 0.9566666666666667,
+    "random_forest": 0.9506060606060608,
+    "svm_rbf": 0.9512727272727274,
+    "mlp": 0.9487272727272726
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.943878787878788,
+     0.00471454553401349
+    ],
+    "vertex_cover|random_forest": [
+     0.933939393939394,
+     0.002954442503256853
+    ],
+    "vertex_cover|svm_rbf": [
+     0.9349090909090909,
+     0.0037693768079964047
+    ],
+    "vertex_cover|mlp": [
+     0.9324848484848485,
+     0.005453852448905753
+    ],
+    "independent_set|logistic_regression": [
+     0.9443636363636363,
+     0.004686112282397015
+    ],
+    "independent_set|random_forest": [
+     0.932969696969697,
+     0.002202954176501405
+    ],
+    "independent_set|svm_rbf": [
+     0.9353939393939396,
+     0.0037914718202592544
+    ],
+    "independent_set|mlp": [
+     0.9330909090909092,
+     0.005052357488804012
+    ],
+    "dominating_set|logistic_regression": [
+     0.9703030303030301,
+     0.0032247947123249803
+    ],
+    "dominating_set|random_forest": [
+     0.9683636363636363,
+     0.003204006133282544
+    ],
+    "dominating_set|svm_rbf": [
+     0.9677575757575759,
+     0.0035207431889286624
+    ],
+    "dominating_set|mlp": [
+     0.9658181818181818,
+     0.0039585288489919004
+    ],
+    "clique|logistic_regression": [
+     0.9681212121212122,
+     0.0035643636363636455
+    ],
+    "clique|random_forest": [
+     0.967151515151515,
+     0.003331807395079505
+    ],
+    "clique|svm_rbf": [
+     0.967030303030303,
+     0.002969951494349359
+    ],
+    "clique|mlp": [
+     0.9635151515151514,
+     0.004979921491041085
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.033030303030303035,
+    0.0019061717364144432
+   ],
+   "wins_vs_fastmap_only": 16,
+   "cells": 16
+  },
+  "node2vec_pure": {
+   "overall": [
+    0.9225606060606062,
+    0.00212423335622497
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8915757575757576,
+    "independent_set": 0.893969696969697,
+    "dominating_set": 0.9513939393939393,
+    "clique": 0.9533030303030303
+   },
+   "per_clf": {
+    "logistic_regression": 0.9297878787878787,
+    "random_forest": 0.9248181818181818,
+    "svm_rbf": 0.921,
+    "mlp": 0.9146363636363637
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9020606060606061,
+     0.0052628944275692245
+    ],
+    "vertex_cover|random_forest": [
+     0.8924848484848485,
+     0.004678976972156273
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8886060606060605,
+     0.0038221902653115454
+    ],
+    "vertex_cover|mlp": [
+     0.8831515151515152,
+     0.006133616072055347
+    ],
+    "independent_set|logistic_regression": [
+     0.9024242424242424,
+     0.005996584739661815
+    ],
+    "independent_set|random_forest": [
+     0.8963636363636365,
+     0.005968661026865836
+    ],
+    "independent_set|svm_rbf": [
+     0.8932121212121211,
+     0.0042170157984362305
+    ],
+    "independent_set|mlp": [
+     0.8838787878787878,
+     0.006004240993971023
+    ],
+    "dominating_set|logistic_regression": [
+     0.9563636363636364,
+     0.004107646693551545
+    ],
+    "dominating_set|random_forest": [
+     0.9476363636363636,
+     0.00422394273272808
+    ],
+    "dominating_set|svm_rbf": [
+     0.9526060606060606,
+     0.004632329564458434
+    ],
+    "dominating_set|mlp": [
+     0.948969696969697,
+     0.005757818181818181
+    ],
+    "clique|logistic_regression": [
+     0.9583030303030302,
+     0.002319318173454272
+    ],
+    "clique|random_forest": [
+     0.9627878787878789,
+     0.003702300688920961
+    ],
+    "clique|svm_rbf": [
+     0.9495757575757576,
+     0.004192183314254297
+    ],
+    "clique|mlp": [
+     0.9425454545454546,
+     0.003838545454545448
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.00377272727272726,
+    0.0024440670843419933
+   ],
+   "wins_vs_fastmap_only": 11,
+   "cells": 16
+  },
+  "deepwalk_pure": {
+   "overall": [
+    0.8943484848484848,
+    0.0030821327264169925
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8626969696969699,
+    "independent_set": 0.8595454545454547,
+    "dominating_set": 0.9194545454545455,
+    "clique": 0.9356969696969696
+   },
+   "per_clf": {
+    "logistic_regression": 0.9010303030303032,
+    "random_forest": 0.8938787878787879,
+    "svm_rbf": 0.8935151515151516,
+    "mlp": 0.8889696969696971
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8661818181818182,
+     0.006730963534642211
+    ],
+    "vertex_cover|random_forest": [
+     0.8636363636363636,
+     0.006202006464631261
+    ],
+    "vertex_cover|svm_rbf": [
+     0.8641212121212121,
+     0.005241424496019632
+    ],
+    "vertex_cover|mlp": [
+     0.8568484848484849,
+     0.007013554473883185
+    ],
+    "independent_set|logistic_regression": [
+     0.8658181818181816,
+     0.006827683933332021
+    ],
+    "independent_set|random_forest": [
+     0.8579393939393938,
+     0.006713567624166808
+    ],
+    "independent_set|svm_rbf": [
+     0.8587878787878788,
+     0.007314370654514669
+    ],
+    "independent_set|mlp": [
+     0.8556363636363636,
+     0.005786759395481532
+    ],
+    "dominating_set|logistic_regression": [
+     0.9259393939393942,
+     0.004372605469229033
+    ],
+    "dominating_set|random_forest": [
+     0.915878787878788,
+     0.005840637654660623
+    ],
+    "dominating_set|svm_rbf": [
+     0.9195151515151515,
+     0.005883385024160488
+    ],
+    "dominating_set|mlp": [
+     0.9164848484848485,
+     0.004177212965356582
+    ],
+    "clique|logistic_regression": [
+     0.9461818181818182,
+     0.004856794672830132
+    ],
+    "clique|random_forest": [
+     0.938060606060606,
+     0.004632329564458434
+    ],
+    "clique|svm_rbf": [
+     0.9316363636363636,
+     0.005058966199920453
+    ],
+    "clique|mlp": [
+     0.9269090909090909,
+     0.0030871676844987
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    -0.024439393939393945,
+    0.0025130996447832532
+   ],
+   "wins_vs_fastmap_only": 0,
+   "cells": 16
+  },
+  "graph2vec_pure": {
+   "overall": [
+    0.9388257575757576,
+    0.0014906885419065524
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9183333333333333,
+    "independent_set": 0.918969696969697,
+    "dominating_set": 0.9545151515151515,
+    "clique": 0.9634848484848486
+   },
+   "per_clf": {
+    "logistic_regression": 0.9425151515151515,
+    "random_forest": 0.9423030303030304,
+    "svm_rbf": 0.9384848484848487,
+    "mlp": 0.932
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.9248484848484848,
+     0.004921714260096263
+    ],
+    "vertex_cover|random_forest": [
+     0.9193939393939395,
+     0.004232832134491968
+    ],
+    "vertex_cover|svm_rbf": [
+     0.916969696969697,
+     0.0035923747833462505
+    ],
+    "vertex_cover|mlp": [
+     0.9121212121212121,
+     0.005592980540954609
+    ],
+    "independent_set|logistic_regression": [
+     0.9244848484848486,
+     0.0050564889454505595
+    ],
+    "independent_set|random_forest": [
+     0.9215757575757575,
+     0.0046070160986622635
+    ],
+    "independent_set|svm_rbf": [
+     0.919030303030303,
+     0.003605140490710361
+    ],
+    "independent_set|mlp": [
+     0.9107878787878787,
+     0.0041319765017284
+    ],
+    "dominating_set|logistic_regression": [
+     0.9539393939393939,
+     0.003768268656625106
+    ],
+    "dominating_set|random_forest": [
+     0.9616969696969697,
+     0.003472969696969709
+    ],
+    "dominating_set|svm_rbf": [
+     0.9521212121212121,
+     0.004537596342704986
+    ],
+    "dominating_set|mlp": [
+     0.9503030303030304,
+     0.0031394849173666923
+    ],
+    "clique|logistic_regression": [
+     0.9667878787878788,
+     0.0031181276291784234
+    ],
+    "clique|random_forest": [
+     0.9665454545454546,
+     0.0029811800844718414
+    ],
+    "clique|svm_rbf": [
+     0.9658181818181818,
+     0.0033654817673211285
+    ],
+    "clique|mlp": [
+     0.9547878787878787,
+     0.003921428416122511
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.020037878787878778,
+    0.002862251547676466
+   ],
+   "wins_vs_fastmap_only": 16,
+   "cells": 16
+  },
+  "graph2vec_inductive": {
+   "overall": [
+    0.9278181818181818,
+    0.0034715225752999512
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8983636363636365,
+    "independent_set": 0.900212121212121,
+    "dominating_set": 0.9543939393939394,
+    "clique": 0.9583030303030302
+   },
+   "per_clf": {
+    "logistic_regression": 0.9243939393939394,
+    "random_forest": 0.9441818181818181,
+    "svm_rbf": 0.9219696969696969,
+    "mlp": 0.9207272727272727
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.8916363636363638,
+     0.010252428568663876
+    ],
+    "vertex_cover|random_forest": [
+     0.9230303030303031,
+     0.003968012892837248
+    ],
+    "vertex_cover|svm_rbf": [
+     0.884,
+     0.011539186117303537
+    ],
+    "vertex_cover|mlp": [
+     0.8947878787878787,
+     0.010996176055265029
+    ],
+    "independent_set|logistic_regression": [
+     0.8907878787878787,
+     0.009762053588767694
+    ],
+    "independent_set|random_forest": [
+     0.9242424242424242,
+     0.003351803417927937
+    ],
+    "independent_set|svm_rbf": [
+     0.8871515151515151,
+     0.010614689009033371
+    ],
+    "independent_set|mlp": [
+     0.8986666666666666,
+     0.010999214092636225
+    ],
+    "dominating_set|logistic_regression": [
+     0.9501818181818182,
+     0.004236776992882636
+    ],
+    "dominating_set|random_forest": [
+     0.9626666666666666,
+     0.0030803960867757645
+    ],
+    "dominating_set|svm_rbf": [
+     0.9539393939393939,
+     0.001827878787878787
+    ],
+    "dominating_set|mlp": [
+     0.9507878787878787,
+     0.00462781945768913
+    ],
+    "clique|logistic_regression": [
+     0.9649696969696968,
+     0.003822190265311581
+    ],
+    "clique|random_forest": [
+     0.9667878787878788,
+     0.0031181276291784234
+    ],
+    "clique|svm_rbf": [
+     0.9627878787878789,
+     0.003087167684498697
+    ],
+    "clique|mlp": [
+     0.9386666666666666,
+     0.007959147615532725
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.009030303030303022,
+    0.003320487062942706
+   ],
+   "wins_vs_fastmap_only": 11,
+   "cells": 16
+  },
+  "graph2vec_inductive_infer": {
+   "overall": [
+    0.9425151515151515,
+    0.002201917150517024
+   ],
+   "per_problem": {
+    "vertex_cover": 0.923121212121212,
+    "independent_set": 0.9240909090909092,
+    "dominating_set": 0.957878787878788,
+    "clique": 0.9649696969696968
+   },
+   "per_clf": {
+    "logistic_regression": 0.9424545454545455,
+    "random_forest": 0.9441818181818183,
+    "svm_rbf": 0.9440606060606062,
+    "mlp": 0.9393636363636364
+   },
+   "per_problem_clf": {
+    "vertex_cover|logistic_regression": [
+     0.924,
+     0.0044969161738218
+    ],
+    "vertex_cover|random_forest": [
+     0.9232727272727275,
+     0.0041289431159028745
+    ],
+    "vertex_cover|svm_rbf": [
+     0.9261818181818182,
+     0.005625740558046223
+    ],
+    "vertex_cover|mlp": [
+     0.919030303030303,
+     0.00516678967026779
+    ],
+    "independent_set|logistic_regression": [
+     0.924969696969697,
+     0.004410645380876745
+    ],
+    "independent_set|random_forest": [
+     0.9227878787878788,
+     0.0045154525927684165
+    ],
+    "independent_set|svm_rbf": [
+     0.9271515151515152,
+     0.0063378912918689405
+    ],
+    "independent_set|mlp": [
+     0.9214545454545455,
+     0.005101714155472706
+    ],
+    "dominating_set|logistic_regression": [
+     0.9539393939393939,
+     0.0029188883502288846
+    ],
+    "dominating_set|random_forest": [
+     0.9638787878787879,
+     0.0030256777695428375
+    ],
+    "dominating_set|svm_rbf": [
+     0.9557575757575757,
+     0.001884134328312535
+    ],
+    "dominating_set|mlp": [
+     0.957939393939394,
+     0.004854214245123237
+    ],
+    "clique|logistic_regression": [
+     0.9669090909090909,
+     0.0027127223874086224
+    ],
+    "clique|random_forest": [
+     0.9667878787878788,
+     0.0031181276291784234
+    ],
+    "clique|svm_rbf": [
+     0.967151515151515,
+     0.002931737517330555
+    ],
+    "clique|mlp": [
+     0.959030303030303,
+     0.005630934806189102
+    ]
+   },
+   "diff_vs_fastmap_only": [
+    0.02372727272727272,
+    0.003138112755715596
+   ],
+   "wins_vs_fastmap_only": 16,
+   "cells": 16
+  }
+ },
+ "family_watts_strogatz_pairs": {
+  "fastmap_nn_b-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.007946969696969702,
+    0.003270452540027883
+   ],
+   "wins_vs_graph2vec_inductive": 10,
+   "cells": 16
+  },
+  "fastmap_only-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    -0.009030303030303022,
+    0.003320487062942706
+   ],
+   "wins_vs_graph2vec_inductive": 5,
+   "cells": 16
+  },
+  "graph2vec_pure-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.011007575757575761,
+    0.0034196528551081145
+   ],
+   "wins_vs_graph2vec_inductive": 10,
+   "cells": 16
+  },
+  "node2vec_pure-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    -0.005257575757575761,
+    0.0035671453791661623
+   ],
+   "wins_vs_graph2vec_inductive": 6,
+   "cells": 16
+  },
+  "fastmap_nn_b-graph2vec_pure": {
+   "diff_vs_graph2vec_pure": [
+    -0.003060606060606059,
+    0.002591843134665127
+   ],
+   "wins_vs_graph2vec_pure": 3,
+   "cells": 16
+  },
+  "fastmap_nn_b-node2vec_pure": {
+   "diff_vs_node2vec_pure": [
+    0.013204545454545464,
+    0.002460333346629695
+   ],
+   "wins_vs_node2vec_pure": 15,
+   "cells": 16
+  },
+  "fastmap_only-node2vec_pure": {
+   "diff_vs_node2vec_pure": [
+    -0.00377272727272726,
+    0.0024440670843419933
+   ],
+   "wins_vs_node2vec_pure": 5,
+   "cells": 16
+  },
+  "graph2vec_inductive_infer-graph2vec_inductive": {
+   "diff_vs_graph2vec_inductive": [
+    0.0146969696969697,
+    0.0034652384540775853
+   ],
+   "wins_vs_graph2vec_inductive": 14,
+   "cells": 16
+  },
+  "fastmap_nn_b-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    -0.006749999999999997,
+    0.002527373199487121
+   ],
+   "wins_vs_graph2vec_inductive_infer": 1,
+   "cells": 16
+  },
+  "fastmap_only-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    -0.02372727272727272,
+    0.003138112755715596
+   ],
+   "wins_vs_graph2vec_inductive_infer": 0,
+   "cells": 16
+  },
+  "graph2vec_pure-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    -0.0036893939393939394,
+    0.0018839698057239952
+   ],
+   "wins_vs_graph2vec_inductive_infer": 1,
+   "cells": 16
+  },
+  "node2vec_pure-graph2vec_inductive_infer": {
+   "diff_vs_graph2vec_inductive_infer": [
+    -0.019954545454545464,
+    0.0032144781317222314
+   ],
+   "wins_vs_graph2vec_inductive_infer": 1,
+   "cells": 16
+  }
+ },
+ "g2v_split_check_max_abs_dev": {
+  "main": 0.0,
+  "barabasi_albert": 0.0,
+  "watts_strogatz": 0.0
+ },
+ "gru": {
+  "shuffled_coords": {
+   "overall": [
+    0.8749394014477729,
+    0.005760401177105912
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8503030359745025,
+    "independent_set": 0.8495757699012756,
+    "dominating_set": 0.9215757727622986,
+    "clique": 0.8783030271530151
+   }
+  },
+  "walk_coords": {
+   "overall": [
+    0.8785454601049423,
+    0.0054471472543825596
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8584242463111877,
+    "independent_set": 0.856484854221344,
+    "dominating_set": 0.9236363768577576,
+    "clique": 0.87563636302948
+   }
+  },
+  "walk_full": {
+   "overall": [
+    0.8849697008728981,
+    0.004423642378745606
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8620606184005737,
+    "independent_set": 0.8616969764232636,
+    "dominating_set": 0.9290909171104431,
+    "clique": 0.8870302915573121
+   }
+  },
+  "fastmap_only_random_forest": {
+   "overall": [
+    0.902818181818182,
+    0.00199725034952499
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8747878787878788,
+    "independent_set": 0.8882424242424243,
+    "dominating_set": 0.9421818181818182,
+    "clique": 0.906060606060606
+   }
+  },
+  "fastmap_only_svm_rbf": {
+   "overall": [
+    0.9058181818181819,
+    0.002971708758271137
+   ],
+   "per_problem": {
+    "vertex_cover": 0.8913939393939394,
+    "independent_set": 0.8941818181818182,
+    "dominating_set": 0.9332121212121214,
+    "clique": 0.9044848484848484
+   }
+  },
+  "fastmap_only_logistic_regression": {
+   "overall": [
+    0.9127575757575757,
+    0.0036720721192835316
+   ],
+   "per_problem": {
+    "vertex_cover": 0.9012121212121211,
+    "independent_set": 0.901818181818182,
+    "dominating_set": 0.9432727272727274,
+    "clique": 0.9047272727272728
+   }
+  },
+  "order_effect": [
+   0.003606058657169342,
+   0.005648200907834288
+  ]
+ },
+ "timing": {
+  "fastmap_coords": {
+   "total_seconds_500_graphs": 0.12363345897756517,
+   "ms_per_graph": 0.24726691795513034,
+   "runs": [
+    0.1250714579364285,
+    0.12363345897756517,
+    0.12306841695681214
+   ]
+  },
+  "fastmap_only": {
+   "total_seconds_500_graphs": 0.18597275007050484,
+   "ms_per_graph": 0.3719455001410097,
+   "runs": [
+    0.1865084160817787,
+    0.18596858298406005,
+    0.18597275007050484
+   ]
+  },
+  "fastmap_nn_b": {
+   "total_seconds_500_graphs": 0.31949045800138265,
+   "ms_per_graph": 0.6389809160027653,
+   "runs": [
+    0.31949045800138265,
+    0.31857516698073596,
+    0.32061829196754843
+   ]
+  },
+  "fastmap_nn_walk": {
+   "total_seconds_500_graphs": 0.16349041706416756,
+   "ms_per_graph": 0.3269808341283351,
+   "runs": [
+    0.16444016702007502,
+    0.16349041706416756,
+    0.16273829096462578
+   ]
+  },
+  "graph_stats": {
+   "total_seconds_500_graphs": 0.17917679203674197,
+   "ms_per_graph": 0.35835358407348394,
+   "runs": [
+    0.17917679203674197,
+    0.18108274997211993,
+    0.1789894999237731
+   ]
+  },
+  "node2vec_pure": {
+   "total_seconds_500_graphs": 16.608549792086706,
+   "ms_per_graph": 33.21709958417341,
+   "runs": [
+    16.608549792086706
+   ]
+  },
+  "node2vec_nn_b": {
+   "total_seconds_500_graphs": 16.73550908290781,
+   "ms_per_graph": 33.47101816581562,
+   "runs": [
+    16.73550908290781
+   ]
+  },
+  "deepwalk_pure": {
+   "total_seconds_500_graphs": 10.469433624995872,
+   "ms_per_graph": 20.938867249991745,
+   "runs": [
+    10.469433624995872
+   ]
+  },
+  "deepwalk_nn_b": {
+   "total_seconds_500_graphs": 10.626472999923863,
+   "ms_per_graph": 21.252945999847725,
+   "runs": [
+    10.626472999923863
+   ]
+  },
+  "graph2vec_pure": {
+   "total_seconds_500_graphs": 0.40140479197725654,
+   "ms_per_graph": 0.8028095839545131,
+   "runs": [
+    0.4012332910206169,
+    0.40140479197725654,
+    0.4032100000185892
+   ]
+  },
+  "graph2vec_new_graph": {
+   "total_seconds_500_graphs": 0.25153162505012006,
+   "ms_per_graph": 0.5030632501002401,
+   "runs": [
+    0.2516224581049755,
+    0.25153162505012006,
+    0.25081737502478063
+   ]
+  },
+  "graph2vec_inductive_infer": {
+   "total_seconds_500_graphs": 0.48777279211208224,
+   "ms_per_graph": 0.9755455842241645,
+   "runs": [
+    0.48777279211208224,
+    0.48814391694031656,
+    0.4876125829759985
+   ]
+  }
+ }
+}

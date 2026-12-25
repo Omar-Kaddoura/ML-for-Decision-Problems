@@ -1,0 +1,164 @@
+[1/3] Generating dataset...
+Generated 500 watts_strogatz graphs for problems vertex_cover, independent_set, dominating_set, clique in temporary workspace papers/results/g2v_family_watts_strogatz/watts_strogatz_graphs_kwtstu_o
+[2/3] Computing embeddings (10000 graph instances x 3 embedding method(s))...
+Exception ignored in: 'gensim.models.word2vec_inner.our_dot_float'
+  [-------------------------]     1/30000  graph2vec_pure            graph 1/10000    0.0s elapsed  ETA   0.0s   
+  [-------------------------]   500/30000  graph2vec_inductive       graph 167/10000    0.0s elapsed  ETA   0.1s   
+  [-------------------------]  1000/30000  graph2vec_pure            graph 334/10000    0.0s elapsed  ETA   0.1s   
+  [#------------------------]  1500/30000  graph2vec_inductive_infer  graph 500/10000    0.0s elapsed  ETA   0.1s   
+  [#------------------------]  2000/30000  graph2vec_inductive       graph 667/10000    0.0s elapsed  ETA   0.1s   
+  [##-----------------------]  2500/30000  graph2vec_pure            graph 834/10000    0.0s elapsed  ETA   0.1s   
+  [##-----------------------]  3000/30000  graph2vec_inductive_infer  graph 1000/10000    0.0s elapsed  ETA   0.0s   
+  [##-----------------------]  3500/30000  graph2vec_inductive       graph 1167/10000    0.0s elapsed  ETA   0.0s   
+  [###----------------------]  4000/30000  graph2vec_pure            graph 1334/10000    0.0s elapsed  ETA   0.0s   
+  [###----------------------]  4500/30000  graph2vec_inductive_infer  graph 1500/10000    0.0s elapsed  ETA   0.0s   
+  [####---------------------]  5000/30000  graph2vec_inductive       graph 1667/10000    0.0s elapsed  ETA   0.0s   
+  [####---------------------]  5500/30000  graph2vec_pure            graph 1834/10000    0.0s elapsed  ETA   0.0s   
+  [#####--------------------]  6000/30000  graph2vec_inductive_infer  graph 2000/10000    0.0s elapsed  ETA   0.0s   
+  [#####--------------------]  6500/30000  graph2vec_inductive       graph 2167/10000    0.0s elapsed  ETA   0.0s   
+  [#####--------------------]  7000/30000  graph2vec_pure            graph 2334/10000    0.0s elapsed  ETA   0.0s   
+  [######-------------------]  7500/30000  graph2vec_inductive_infer  graph 2500/10000    0.0s elapsed  ETA   0.0s   
+  [######-------------------]  8000/30000  graph2vec_inductive       graph 2667/10000    0.0s elapsed  ETA   0.0s   
+  [#######------------------]  8500/30000  graph2vec_pure            graph 2834/10000    0.0s elapsed  ETA   0.0s   
+  [#######------------------]  9000/30000  graph2vec_inductive_infer  graph 3000/10000    0.0s elapsed  ETA   0.0s   
+  [#######------------------]  9500/30000  graph2vec_inductive       graph 3167/10000    0.0s elapsed  ETA   0.0s   
+  [########-----------------] 10000/30000  graph2vec_pure            graph 3334/10000    0.0s elapsed  ETA   0.0s   
+  [########-----------------] 10500/30000  graph2vec_inductive_infer  graph 3500/10000    0.0s elapsed  ETA   0.0s   
+  [#########----------------] 11000/30000  graph2vec_inductive       graph 3667/10000    0.0s elapsed  ETA   0.0s   
+  [#########----------------] 11500/30000  graph2vec_pure            graph 3834/10000    0.0s elapsed  ETA   0.0s   
+  [##########---------------] 12000/30000  graph2vec_inductive_infer  graph 4000/10000    0.0s elapsed  ETA   0.0s   
+  [##########---------------] 12500/30000  graph2vec_inductive       graph 4167/10000    0.0s elapsed  ETA   0.0s   
+  [##########---------------] 13000/30000  graph2vec_pure            graph 4334/10000    0.0s elapsed  ETA   0.0s   
+  [###########--------------] 13500/30000  graph2vec_inductive_infer  graph 4500/10000    0.0s elapsed  ETA   0.0s   
+  [###########--------------] 14000/30000  graph2vec_inductive       graph 4667/10000    0.0s elapsed  ETA   0.0s   
+  [############-------------] 14500/30000  graph2vec_pure            graph 4834/10000    0.0s elapsed  ETA   0.0s   
+  [############-------------] 15000/30000  graph2vec_inductive_infer  graph 5000/10000    0.0s elapsed  ETA   0.0s   
+  [############-------------] 15500/30000  graph2vec_inductive       graph 5167/10000    0.0s elapsed  ETA   0.0s   
+  [#############------------] 16000/30000  graph2vec_pure            graph 5334/10000    0.0s elapsed  ETA   0.0s   
+  [#############------------] 16500/30000  graph2vec_inductive_infer  graph 5500/10000    0.0s elapsed  ETA   0.0s   
+  [##############-----------] 17000/30000  graph2vec_inductive       graph 5667/10000    0.0s elapsed  ETA   0.0s   
+  [##############-----------] 17500/30000  graph2vec_pure            graph 5834/10000    0.0s elapsed  ETA   0.0s   
+  [###############----------] 18000/30000  graph2vec_inductive_infer  graph 6000/10000    0.0s elapsed  ETA   0.0s   
+  [###############----------] 18500/30000  graph2vec_inductive       graph 6167/10000    0.0s elapsed  ETA   0.0s   
+  [###############----------] 19000/30000  graph2vec_pure            graph 6334/10000    0.0s elapsed  ETA   0.0s   
+  [################---------] 19500/30000  graph2vec_inductive_infer  graph 6500/10000    0.0s elapsed  ETA   0.0s   
+  [################---------] 20000/30000  graph2vec_inductive       graph 6667/10000    0.0s elapsed  ETA   0.0s   
+  [#################--------] 20500/30000  graph2vec_pure            graph 6834/10000    0.0s elapsed  ETA   0.0s   
+  [#################--------] 21000/30000  graph2vec_inductive_infer  graph 7000/10000    0.0s elapsed  ETA   0.0s   
+  [#################--------] 21500/30000  graph2vec_inductive       graph 7167/10000    0.0s elapsed  ETA   0.0s   
+  [##################-------] 22000/30000  graph2vec_pure            graph 7334/10000    0.0s elapsed  ETA   0.0s   
+  [##################-------] 22500/30000  graph2vec_inductive_infer  graph 7500/10000    0.0s elapsed  ETA   0.0s   
+  [###################------] 23000/30000  graph2vec_inductive       graph 7667/10000    0.0s elapsed  ETA   0.0s   
+  [###################------] 23500/30000  graph2vec_pure            graph 7834/10000    0.0s elapsed  ETA   0.0s   
+  [####################-----] 24000/30000  graph2vec_inductive_infer  graph 8000/10000    0.0s elapsed  ETA   0.0s   
+  [####################-----] 24500/30000  graph2vec_inductive       graph 8167/10000    0.0s elapsed  ETA   0.0s   
+  [####################-----] 25000/30000  graph2vec_pure            graph 8334/10000    0.0s elapsed  ETA   0.0s   
+  [#####################----] 25500/30000  graph2vec_inductive_infer  graph 8500/10000    0.0s elapsed  ETA   0.0s   
+  [#####################----] 26000/30000  graph2vec_inductive       graph 8667/10000    0.0s elapsed  ETA   0.0s   
+  [######################---] 26500/30000  graph2vec_pure            graph 8834/10000    0.0s elapsed  ETA   0.0s   
+  [######################---] 27000/30000  graph2vec_inductive_infer  graph 9000/10000    0.0s elapsed  ETA   0.0s   
+  [######################---] 27500/30000  graph2vec_inductive       graph 9167/10000    0.0s elapsed  ETA   0.0s   
+  [#######################--] 28000/30000  graph2vec_pure            graph 9334/10000    0.0s elapsed  ETA   0.0s   
+  [#######################--] 28500/30000  graph2vec_inductive_infer  graph 9500/10000    0.1s elapsed  ETA   0.0s   
+  [########################-] 29000/30000  graph2vec_inductive       graph 9667/10000    0.1s elapsed  ETA   0.0s   
+  [########################-] 29500/30000  graph2vec_pure            graph 9834/10000    0.1s elapsed  ETA   0.0s   
+  [#########################] 30000/30000  graph2vec_inductive_infer  graph 10000/10000    0.1s elapsed  ETA   0.0s   
+  [#########################] 30000/30000  done  0.1s total                              
+[3/3] Training & evaluating 4 classifier(s) x 10 seed(s) = 40 run(s)...
+Exception ignored in: 'gensim.models.word2vec_inner.our_dot_float'
+Exception ignored in: 'gensim.models.word2vec_inner.our_dot_float'
+  [-------------------------]  1/40  random_forest         seed 42    7.9s elapsed  ETA   0.0s   
+  [#------------------------]  2/40  random_forest         seed 43   15.9s elapsed  ETA 301.2s   
+  [#------------------------]  3/40  random_forest         seed 44   23.8s elapsed  ETA 293.2s   
+  [##-----------------------]  4/40  random_forest         seed 45   31.6s elapsed  ETA 284.8s   
+  [###----------------------]  5/40  random_forest         seed 46   39.6s elapsed  ETA 277.1s   
+  [###----------------------]  6/40  random_forest         seed 47   47.3s elapsed  ETA 268.1s   
+Exception ignored in: 'gensim.models.word2vec_inner.our_dot_float'
+  [####---------------------]  7/40  random_forest         seed 48   54.1s elapsed  ETA 255.2s   
+Exception ignored in: 'gensim.models.word2vec_inner.our_dot_float'
+Exception ignored in: 'gensim.models.word2vec_inner.our_dot_float'
+  [#####--------------------]  8/40  random_forest         seed 49   60.9s elapsed  ETA 243.6s   
+  [#####--------------------]  9/40  random_forest         seed 50   67.7s elapsed  ETA 233.1s   
+  [######-------------------] 10/40  random_forest         seed 51   74.4s elapsed  ETA 223.3s   
+  [######-------------------] 11/40  svm_rbf               seed 42   75.1s elapsed  ETA 198.1s   
+  [#######------------------] 12/40  svm_rbf               seed 43   75.8s elapsed  ETA 177.0s   
+  [########-----------------] 13/40  svm_rbf               seed 44   76.5s elapsed  ETA 159.0s   
+  [########-----------------] 14/40  svm_rbf               seed 45   77.2s elapsed  ETA 143.4s   
+  [#########----------------] 15/40  svm_rbf               seed 46   77.9s elapsed  ETA 129.8s   
+  [##########---------------] 16/40  svm_rbf               seed 47   78.6s elapsed  ETA 117.9s   
+  [##########---------------] 17/40  svm_rbf               seed 48   79.3s elapsed  ETA 107.3s   
+  [###########--------------] 18/40  svm_rbf               seed 49   80.0s elapsed  ETA  97.8s   
+  [###########--------------] 19/40  svm_rbf               seed 50   80.7s elapsed  ETA  89.2s   
+  [############-------------] 20/40  svm_rbf               seed 51   81.4s elapsed  ETA  81.4s   
+  [#############------------] 21/40  logistic_regression   seed 42   81.5s elapsed  ETA  73.7s   
+  [#############------------] 22/40  logistic_regression   seed 43   81.5s elapsed  ETA  66.7s   
+  [##############-----------] 23/40  logistic_regression   seed 44   81.6s elapsed  ETA  60.3s   
+  [###############----------] 24/40  logistic_regression   seed 45   81.7s elapsed  ETA  54.5s   
+  [###############----------] 25/40  logistic_regression   seed 46   81.8s elapsed  ETA  49.1s   
+  [################---------] 26/40  logistic_regression   seed 47   81.9s elapsed  ETA  44.1s   
+  [################---------] 27/40  logistic_regression   seed 48   82.0s elapsed  ETA  39.5s   
+  [#################--------] 28/40  logistic_regression   seed 49   82.0s elapsed  ETA  35.2s   
+  [##################-------] 29/40  logistic_regression   seed 50   82.1s elapsed  ETA  31.2s   
+  [##################-------] 30/40  logistic_regression   seed 51   82.2s elapsed  ETA  27.4s   
+  [###################------] 31/40  mlp                   seed 42   88.0s elapsed  ETA  25.6s   
+  [####################-----] 32/40  mlp                   seed 43   94.0s elapsed  ETA  23.5s   
+  [####################-----] 33/40  mlp                   seed 44  100.7s elapsed  ETA  21.4s   
+  [#####################----] 34/40  mlp                   seed 45  106.8s elapsed  ETA  18.9s   
+  [#####################----] 35/40  mlp                   seed 46  113.1s elapsed  ETA  16.2s   
+  [######################---] 36/40  mlp                   seed 47  119.3s elapsed  ETA  13.3s   
+  [#######################--] 37/40  mlp                   seed 48  125.6s elapsed  ETA  10.2s   
+  [#######################--] 38/40  mlp                   seed 49  132.0s elapsed  ETA   6.9s   
+  [########################-] 39/40  mlp                   seed 50  137.9s elapsed  ETA   3.5s   
+  [#########################] 40/40  mlp                   seed 51  143.8s elapsed  ETA   0.0s   
+Wrote graph-level features to papers/results/g2v_family_watts_strogatz/fastmap_features.csv
+Wrote embedding comparison to papers/results/g2v_family_watts_strogatz/classifier_results.csv
+Wrote per-sample predictions to papers/results/g2v_family_watts_strogatz/classifier_predictions.csv
+Wrote aggregated statistics (10 seeds) to papers/results/g2v_family_watts_strogatz/classifier_results_stats.csv
+vertex_cover | graph2vec_pure + random_forest: accuracy=0.919 +/- 0.006 (95% CI +/-0.004), f1=0.932 +/- 0.006
+independent_set | graph2vec_pure + random_forest: accuracy=0.922 +/- 0.006 (95% CI +/-0.005), f1=0.933 +/- 0.006
+dominating_set | graph2vec_pure + random_forest: accuracy=0.962 +/- 0.005 (95% CI +/-0.003), f1=0.968 +/- 0.004
+clique | graph2vec_pure + random_forest: accuracy=0.967 +/- 0.004 (95% CI +/-0.003), f1=0.972 +/- 0.004
+vertex_cover | graph2vec_inductive + random_forest: accuracy=0.923 +/- 0.006 (95% CI +/-0.004), f1=0.934 +/- 0.005
+independent_set | graph2vec_inductive + random_forest: accuracy=0.924 +/- 0.005 (95% CI +/-0.003), f1=0.935 +/- 0.004
+dominating_set | graph2vec_inductive + random_forest: accuracy=0.963 +/- 0.004 (95% CI +/-0.003), f1=0.969 +/- 0.004
+clique | graph2vec_inductive + random_forest: accuracy=0.967 +/- 0.004 (95% CI +/-0.003), f1=0.972 +/- 0.004
+vertex_cover | graph2vec_inductive_infer + random_forest: accuracy=0.923 +/- 0.006 (95% CI +/-0.004), f1=0.935 +/- 0.005
+independent_set | graph2vec_inductive_infer + random_forest: accuracy=0.923 +/- 0.006 (95% CI +/-0.005), f1=0.934 +/- 0.006
+dominating_set | graph2vec_inductive_infer + random_forest: accuracy=0.964 +/- 0.004 (95% CI +/-0.003), f1=0.970 +/- 0.004
+clique | graph2vec_inductive_infer + random_forest: accuracy=0.967 +/- 0.004 (95% CI +/-0.003), f1=0.972 +/- 0.004
+vertex_cover | graph2vec_pure + svm_rbf: accuracy=0.917 +/- 0.005 (95% CI +/-0.004), f1=0.930 +/- 0.004
+independent_set | graph2vec_pure + svm_rbf: accuracy=0.919 +/- 0.005 (95% CI +/-0.004), f1=0.931 +/- 0.004
+dominating_set | graph2vec_pure + svm_rbf: accuracy=0.952 +/- 0.006 (95% CI +/-0.005), f1=0.960 +/- 0.005
+clique | graph2vec_pure + svm_rbf: accuracy=0.966 +/- 0.005 (95% CI +/-0.003), f1=0.971 +/- 0.004
+vertex_cover | graph2vec_inductive + svm_rbf: accuracy=0.884 +/- 0.016 (95% CI +/-0.012), f1=0.895 +/- 0.016
+independent_set | graph2vec_inductive + svm_rbf: accuracy=0.887 +/- 0.015 (95% CI +/-0.011), f1=0.899 +/- 0.015
+dominating_set | graph2vec_inductive + svm_rbf: accuracy=0.954 +/- 0.003 (95% CI +/-0.002), f1=0.962 +/- 0.002
+clique | graph2vec_inductive + svm_rbf: accuracy=0.963 +/- 0.004 (95% CI +/-0.003), f1=0.969 +/- 0.004
+vertex_cover | graph2vec_inductive_infer + svm_rbf: accuracy=0.926 +/- 0.008 (95% CI +/-0.006), f1=0.937 +/- 0.007
+independent_set | graph2vec_inductive_infer + svm_rbf: accuracy=0.927 +/- 0.009 (95% CI +/-0.006), f1=0.938 +/- 0.008
+dominating_set | graph2vec_inductive_infer + svm_rbf: accuracy=0.956 +/- 0.003 (95% CI +/-0.002), f1=0.962 +/- 0.002
+clique | graph2vec_inductive_infer + svm_rbf: accuracy=0.967 +/- 0.004 (95% CI +/-0.003), f1=0.972 +/- 0.004
+vertex_cover | graph2vec_pure + logistic_regression: accuracy=0.925 +/- 0.007 (95% CI +/-0.005), f1=0.936 +/- 0.006
+independent_set | graph2vec_pure + logistic_regression: accuracy=0.924 +/- 0.007 (95% CI +/-0.005), f1=0.936 +/- 0.006
+dominating_set | graph2vec_pure + logistic_regression: accuracy=0.954 +/- 0.005 (95% CI +/-0.004), f1=0.961 +/- 0.004
+clique | graph2vec_pure + logistic_regression: accuracy=0.967 +/- 0.004 (95% CI +/-0.003), f1=0.972 +/- 0.004
+vertex_cover | graph2vec_inductive + logistic_regression: accuracy=0.892 +/- 0.014 (95% CI +/-0.010), f1=0.903 +/- 0.015
+independent_set | graph2vec_inductive + logistic_regression: accuracy=0.891 +/- 0.014 (95% CI +/-0.010), f1=0.903 +/- 0.014
+dominating_set | graph2vec_inductive + logistic_regression: accuracy=0.950 +/- 0.006 (95% CI +/-0.004), f1=0.958 +/- 0.005
+clique | graph2vec_inductive + logistic_regression: accuracy=0.965 +/- 0.005 (95% CI +/-0.004), f1=0.970 +/- 0.005
+vertex_cover | graph2vec_inductive_infer + logistic_regression: accuracy=0.924 +/- 0.006 (95% CI +/-0.004), f1=0.936 +/- 0.005
+independent_set | graph2vec_inductive_infer + logistic_regression: accuracy=0.925 +/- 0.006 (95% CI +/-0.004), f1=0.937 +/- 0.005
+dominating_set | graph2vec_inductive_infer + logistic_regression: accuracy=0.954 +/- 0.004 (95% CI +/-0.003), f1=0.961 +/- 0.004
+clique | graph2vec_inductive_infer + logistic_regression: accuracy=0.967 +/- 0.004 (95% CI +/-0.003), f1=0.972 +/- 0.003
+vertex_cover | graph2vec_pure + mlp: accuracy=0.912 +/- 0.008 (95% CI +/-0.006), f1=0.927 +/- 0.006
+independent_set | graph2vec_pure + mlp: accuracy=0.911 +/- 0.006 (95% CI +/-0.004), f1=0.926 +/- 0.004
+dominating_set | graph2vec_pure + mlp: accuracy=0.950 +/- 0.004 (95% CI +/-0.003), f1=0.959 +/- 0.004
+clique | graph2vec_pure + mlp: accuracy=0.955 +/- 0.005 (95% CI +/-0.004), f1=0.962 +/- 0.005
+vertex_cover | graph2vec_inductive + mlp: accuracy=0.895 +/- 0.015 (95% CI +/-0.011), f1=0.908 +/- 0.015
+independent_set | graph2vec_inductive + mlp: accuracy=0.899 +/- 0.015 (95% CI +/-0.011), f1=0.912 +/- 0.014
+dominating_set | graph2vec_inductive + mlp: accuracy=0.951 +/- 0.006 (95% CI +/-0.005), f1=0.960 +/- 0.005
+clique | graph2vec_inductive + mlp: accuracy=0.939 +/- 0.011 (95% CI +/-0.008), f1=0.950 +/- 0.009
+vertex_cover | graph2vec_inductive_infer + mlp: accuracy=0.919 +/- 0.007 (95% CI +/-0.005), f1=0.933 +/- 0.006
+independent_set | graph2vec_inductive_infer + mlp: accuracy=0.921 +/- 0.007 (95% CI +/-0.005), f1=0.935 +/- 0.006
+dominating_set | graph2vec_inductive_infer + mlp: accuracy=0.958 +/- 0.007 (95% CI +/-0.005), f1=0.965 +/- 0.006
+clique | graph2vec_inductive_infer + mlp: accuracy=0.959 +/- 0.008 (95% CI +/-0.006), f1=0.966 +/- 0.007

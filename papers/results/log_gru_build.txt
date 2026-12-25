@@ -1,0 +1,5 @@
+graphs 500 instances 10000 max_n 25 pos rate 0.6
+fastmap_only random_forest: 0.9028
+fastmap_only svm_rbf: 0.9058
+fastmap_only logistic_regression: 0.9128
+fastmap_only mean RF/SVM/LR: 0.9071

@@ -1,0 +1,14 @@
+{
+ "walk_coords|42|vertex_cover": 0.8593939542770386,
+ "walk_coords|42|independent_set": 0.8581818342208862,
+ "walk_coords|42|dominating_set": 0.9115151762962341,
+ "walk_coords|42|clique": 0.8775757551193237,
+ "walk_coords|43|vertex_cover": 0.8412120938301086,
+ "walk_coords|43|independent_set": 0.8496969938278198,
+ "walk_coords|43|dominating_set": 0.9163636565208435,
+ "walk_coords|43|clique": 0.8812121152877808,
+ "walk_coords|44|vertex_cover": 0.8545454740524292,
+ "walk_coords|44|independent_set": 0.8436363339424133,
+ "walk_coords|44|dominating_set": 0.9200000166893005,
+ "walk_coords|44|clique": 0.8654545545578003
+}

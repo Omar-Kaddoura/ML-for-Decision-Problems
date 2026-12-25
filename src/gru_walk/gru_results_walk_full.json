@@ -1,0 +1,14 @@
+{
+ "walk_full|42|vertex_cover": 0.8484848737716675,
+ "walk_full|42|independent_set": 0.8618181943893433,
+ "walk_full|42|dominating_set": 0.9236363768577576,
+ "walk_full|42|clique": 0.8727272748947144,
+ "walk_full|43|vertex_cover": 0.8557575941085815,
+ "walk_full|43|independent_set": 0.867878794670105,
+ "walk_full|43|dominating_set": 0.9260606169700623,
+ "walk_full|43|clique": 0.8860605955123901,
+ "walk_full|44|vertex_cover": 0.8666666746139526,
+ "walk_full|44|independent_set": 0.8581818342208862,
+ "walk_full|44|dominating_set": 0.9200000166893005,
+ "walk_full|44|clique": 0.8690909147262573
+}
