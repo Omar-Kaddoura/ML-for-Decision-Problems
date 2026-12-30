@@ -1,0 +1,18 @@
+{
+ "machine": "Intel64 Family 6 Model 143 Stepping 8, GenuineIntel",
+ "fastmap_total_ms": 0.6925639975816011,
+ "deepwalk": {
+  "total_ms": 158.40027400292456,
+  "fit_ms": 56.80537200067192,
+  "no_threads_ms": 18.131087999790907,
+  "fit_ratio": 82.02183798036491,
+  "no_threads_ratio": 26.179657133642177
+ },
+ "node2vec": {
+  "total_ms": 195.01797599717975,
+  "fit_ms": 56.50468199979514,
+  "no_threads_ms": 18.096892000176013,
+  "fit_ratio": 81.5876687166914,
+  "no_threads_ratio": 26.13028119187462
+ }
+}

@@ -2,7 +2,7 @@
 
 How this file works: one machine writes a task under **Current task**, commits and pushes. On the other machine, tell Claude: "Pull main, read HANDOFF.md and do the current task." When it is done, that Claude fills in **Result**, sets the status and commits. Keep only the current task here; git history has the old ones.
 
-- **Status:** WAITING FOR PC
+- **Status:** DONE ON PC (2026-12-30), waiting for the user's decision on the paper edits
 - **Written:** 2026-12-30, on the laptop
 - **Run on:** the PC. Do not run these experiments on the laptop, it overheats.
 
@@ -44,7 +44,19 @@ End with a list of every claim in `papers/merged/main.tex` that the results supp
 - Ask the user before pushing.
 
 ## Result
-_(The PC fills this in: a short summary, any problems, and a pointer to `FAIRNESS.md`.)_
+Everything ran. Full report with the claim list: `papers/results/ext/FAIRNESS.md`. The paper was not edited.
+
+- **Holds:** FastMap is level with Node2Vec on Erdős-Rényi graphs at every d and over three seeds. At equal d it is never more than 1.2 points behind the best learned embedding on any family.
+- **Does not hold:** "level with Node2Vec" on Watts-Strogatz graphs and "never significantly behind DeepWalk". Over three seeds FastMap is 0.64 ±0.36 and 0.50 ±0.33 behind there.
+- **Barabási-Albert with Shape:** FastMap's 1.3-point lead over Node2Vec comes from its 13 radius features. With equal features they tie.
+- **Graph2Vec leakage:** 3.0 of 3.4 points on Erdős-Rényi graphs are real leakage; about half on Barabási-Albert graphs.
+- **DeepWalk on Erdős-Rényi graphs:** the lead is 0.49 ±0.26 over three seeds, and not significant for seeds 43 and 44 or at d >= 16.
+- **Vertex numbering:** no sign that FastMap profits from it.
+
+**Problems:**
+- `check_data.py` passed and no script needed a fix. Library versions differ from the laptop (numpy 2.5.5, scikit-learn 1.10.0, networkx 3.7, scipy 1.18.1), but the paper's accuracies reproduce to within 0.07 points, except transductive Graph2Vec (up to 0.5), which is fitted per split here.
+- The timing on this PC is inflated by gensim's overhead. Do not put it in the paper. `timing_check.py` (new) measures the bare training kernel: 26 times FastMap's cost. **Still to do on the laptop:** run `timing_walks.py` and `timing_check.py` there with nothing else running, one to two minutes in total. This is light and uses one core.
+- Also new: `analyze_fair.py` (makes the tables) and `out/tables.md` (its output).
 
 ## After this, on the laptop
 1. Check the PC's numbers and give a final verdict on whether the paper is ready to submit.
