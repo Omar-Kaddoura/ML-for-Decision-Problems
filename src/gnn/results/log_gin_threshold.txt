@@ -1,0 +1,8 @@
+[gin cv] 560/1920 models, 122s, peak 2.2 GB
+[gin cv] 640/1920 models, 150s, peak 2.2 GB
+[gin cv] 960/1920 models, 200s, peak 2.2 GB
+[gin cv] 1520/1920 models, 358s, peak 3.7 GB
+[gin cv] 1600/1920 models, 386s, peak 3.7 GB
+[gin cv] 1920/1920 models, 480s, peak 3.7 GB
+[gin final] 540/800 models, 230s, peak 3.7 GB
+[gin final] 800/800 models, 293s, peak 3.7 GB

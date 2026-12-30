@@ -1,0 +1,212 @@
+[1/3] Generating dataset...
+Generated 500 barabasi_albert graphs for problems vertex_cover, independent_set, dominating_set, clique in temporary workspace C:\Users\HPZ4-01-Adm01\Desktop\ok\ML-for-Decision-Problems\papers\results\walknn_barabasi_albert\mlp\barabasi_albert_graphs_hv2j590p
+[2/3] Computing embeddings (10000 graph instances x 8 embedding method(s))...
+  [-------------------------]     1/80000  fastmap_only              graph 1/10000    0.0s elapsed  ETA   0.0s   
+  [-------------------------]   500/80000  node2vec_nn_b             graph 63/10000    1.0s elapsed  ETA 164.8s   
+  [-------------------------]  1000/80000  graph_stats               graph 125/10000    1.8s elapsed  ETA 145.4s   
+  [-------------------------]  1500/80000  node2vec_nn_b             graph 188/10000    2.6s elapsed  ETA 134.9s   
+  [-------------------------]  2000/80000  graph_stats               graph 250/10000    3.3s elapsed  ETA 130.3s   
+  [-------------------------]  2500/80000  node2vec_nn_b             graph 313/10000    4.2s elapsed  ETA 129.0s   
+  [-------------------------]  3000/80000  graph_stats               graph 375/10000    4.9s elapsed  ETA 126.2s   
+  [#------------------------]  3500/80000  node2vec_nn_b             graph 438/10000    5.8s elapsed  ETA 125.8s   
+  [#------------------------]  4000/80000  graph_stats               graph 500/10000    6.6s elapsed  ETA 125.3s   
+  [#------------------------]  4500/80000  node2vec_nn_b             graph 563/10000    7.6s elapsed  ETA 126.7s   
+  [#------------------------]  5000/80000  graph_stats               graph 625/10000    8.3s elapsed  ETA 124.4s   
+  [#------------------------]  5500/80000  node2vec_nn_b             graph 688/10000    9.1s elapsed  ETA 123.8s   
+  [#------------------------]  6000/80000  graph_stats               graph 750/10000   10.0s elapsed  ETA 123.2s   
+  [##-----------------------]  6500/80000  node2vec_nn_b             graph 813/10000   10.8s elapsed  ETA 121.8s   
+  [##-----------------------]  7000/80000  graph_stats               graph 875/10000   11.6s elapsed  ETA 120.8s   
+  [##-----------------------]  7500/80000  node2vec_nn_b             graph 938/10000   12.4s elapsed  ETA 119.7s   
+  [##-----------------------]  8000/80000  graph_stats               graph 1000/10000   13.2s elapsed  ETA 118.8s   
+  [##-----------------------]  8500/80000  node2vec_nn_b             graph 1063/10000   14.1s elapsed  ETA 118.7s   
+  [##-----------------------]  9000/80000  graph_stats               graph 1125/10000   14.8s elapsed  ETA 117.1s   
+  [##-----------------------]  9500/80000  node2vec_nn_b             graph 1188/10000   15.7s elapsed  ETA 116.5s   
+  [###----------------------] 10000/80000  graph_stats               graph 1250/10000   16.5s elapsed  ETA 115.5s   
+  [###----------------------] 10500/80000  node2vec_nn_b             graph 1313/10000   17.3s elapsed  ETA 114.2s   
+  [###----------------------] 11000/80000  graph_stats               graph 1375/10000   18.1s elapsed  ETA 113.3s   
+  [###----------------------] 11500/80000  node2vec_nn_b             graph 1438/10000   18.8s elapsed  ETA 112.0s   
+  [###----------------------] 12000/80000  graph_stats               graph 1500/10000   19.6s elapsed  ETA 110.9s   
+  [###----------------------] 12500/80000  node2vec_nn_b             graph 1563/10000   20.6s elapsed  ETA 111.2s   
+  [####---------------------] 13000/80000  graph_stats               graph 1625/10000   21.3s elapsed  ETA 109.9s   
+  [####---------------------] 13500/80000  node2vec_nn_b             graph 1688/10000   22.1s elapsed  ETA 109.1s   
+  [####---------------------] 14000/80000  graph_stats               graph 1750/10000   22.9s elapsed  ETA 108.0s   
+  [####---------------------] 14500/80000  node2vec_nn_b             graph 1813/10000   23.6s elapsed  ETA 106.8s   
+  [####---------------------] 15000/80000  graph_stats               graph 1875/10000   24.3s elapsed  ETA 105.5s   
+  [####---------------------] 15500/80000  node2vec_nn_b             graph 1938/10000   25.1s elapsed  ETA 104.3s   
+  [#####--------------------] 16000/80000  graph_stats               graph 2000/10000   25.9s elapsed  ETA 103.4s   
+  [#####--------------------] 16500/80000  node2vec_nn_b             graph 2063/10000   26.8s elapsed  ETA 103.0s   
+  [#####--------------------] 17000/80000  graph_stats               graph 2125/10000   27.6s elapsed  ETA 102.1s   
+  [#####--------------------] 17500/80000  node2vec_nn_b             graph 2188/10000   28.4s elapsed  ETA 101.3s   
+  [#####--------------------] 18000/80000  graph_stats               graph 2250/10000   29.1s elapsed  ETA 100.2s   
+  [#####--------------------] 18500/80000  node2vec_nn_b             graph 2313/10000   29.9s elapsed  ETA  99.3s   
+  [#####--------------------] 19000/80000  graph_stats               graph 2375/10000   30.6s elapsed  ETA  98.4s   
+  [######-------------------] 19500/80000  node2vec_nn_b             graph 2438/10000   31.5s elapsed  ETA  97.6s   
+  [######-------------------] 20000/80000  graph_stats               graph 2500/10000   32.2s elapsed  ETA  96.5s   
+  [######-------------------] 20500/80000  node2vec_nn_b             graph 2563/10000   33.0s elapsed  ETA  95.9s   
+  [######-------------------] 21000/80000  graph_stats               graph 2625/10000   33.8s elapsed  ETA  95.0s   
+  [######-------------------] 21500/80000  node2vec_nn_b             graph 2688/10000   34.7s elapsed  ETA  94.5s   
+  [######-------------------] 22000/80000  graph_stats               graph 2750/10000   35.6s elapsed  ETA  93.8s   
+  [#######------------------] 22500/80000  node2vec_nn_b             graph 2813/10000   36.4s elapsed  ETA  92.9s   
+  [#######------------------] 23000/80000  graph_stats               graph 2875/10000   37.1s elapsed  ETA  91.9s   
+  [#######------------------] 23500/80000  node2vec_nn_b             graph 2938/10000   37.9s elapsed  ETA  91.2s   
+  [#######------------------] 24000/80000  graph_stats               graph 3000/10000   38.7s elapsed  ETA  90.3s   
+  [#######------------------] 24500/80000  node2vec_nn_b             graph 3063/10000   39.7s elapsed  ETA  89.8s   
+  [#######------------------] 25000/80000  graph_stats               graph 3125/10000   40.4s elapsed  ETA  88.9s   
+  [#######------------------] 25500/80000  node2vec_nn_b             graph 3188/10000   41.1s elapsed  ETA  87.9s   
+  [########-----------------] 26000/80000  graph_stats               graph 3250/10000   41.9s elapsed  ETA  87.1s   
+  [########-----------------] 26500/80000  node2vec_nn_b             graph 3313/10000   42.7s elapsed  ETA  86.2s   
+  [########-----------------] 27000/80000  graph_stats               graph 3375/10000   43.5s elapsed  ETA  85.4s   
+  [########-----------------] 27500/80000  node2vec_nn_b             graph 3438/10000   44.4s elapsed  ETA  84.8s   
+  [########-----------------] 28000/80000  graph_stats               graph 3500/10000   45.2s elapsed  ETA  83.9s   
+  [########-----------------] 28500/80000  node2vec_nn_b             graph 3563/10000   46.2s elapsed  ETA  83.4s   
+  [#########----------------] 29000/80000  graph_stats               graph 3625/10000   47.0s elapsed  ETA  82.6s   
+  [#########----------------] 29500/80000  node2vec_nn_b             graph 3688/10000   47.7s elapsed  ETA  81.7s   
+  [#########----------------] 30000/80000  graph_stats               graph 3750/10000   48.5s elapsed  ETA  80.8s   
+  [#########----------------] 30500/80000  node2vec_nn_b             graph 3813/10000   49.4s elapsed  ETA  80.1s   
+  [#########----------------] 31000/80000  graph_stats               graph 3875/10000   50.2s elapsed  ETA  79.3s   
+  [#########----------------] 31500/80000  node2vec_nn_b             graph 3938/10000   50.9s elapsed  ETA  78.4s   
+  [##########---------------] 32000/80000  graph_stats               graph 4000/10000   51.6s elapsed  ETA  77.4s   
+  [##########---------------] 32500/80000  node2vec_nn_b             graph 4063/10000   52.5s elapsed  ETA  76.8s   
+  [##########---------------] 33000/80000  graph_stats               graph 4125/10000   53.3s elapsed  ETA  75.9s   
+  [##########---------------] 33500/80000  node2vec_nn_b             graph 4188/10000   54.1s elapsed  ETA  75.0s   
+  [##########---------------] 34000/80000  graph_stats               graph 4250/10000   54.8s elapsed  ETA  74.2s   
+  [##########---------------] 34500/80000  node2vec_nn_b             graph 4313/10000   55.7s elapsed  ETA  73.5s   
+  [##########---------------] 35000/80000  graph_stats               graph 4375/10000   56.4s elapsed  ETA  72.5s   
+  [###########--------------] 35500/80000  node2vec_nn_b             graph 4438/10000   57.2s elapsed  ETA  71.7s   
+  [###########--------------] 36000/80000  graph_stats               graph 4500/10000   57.9s elapsed  ETA  70.8s   
+  [###########--------------] 36500/80000  node2vec_nn_b             graph 4563/10000   58.9s elapsed  ETA  70.2s   
+  [###########--------------] 37000/80000  graph_stats               graph 4625/10000   59.6s elapsed  ETA  69.2s   
+  [###########--------------] 37500/80000  node2vec_nn_b             graph 4688/10000   60.4s elapsed  ETA  68.4s   
+  [###########--------------] 38000/80000  graph_stats               graph 4750/10000   61.3s elapsed  ETA  67.7s   
+  [############-------------] 38500/80000  node2vec_nn_b             graph 4813/10000   62.0s elapsed  ETA  66.9s   
+  [############-------------] 39000/80000  graph_stats               graph 4875/10000   62.7s elapsed  ETA  65.9s   
+  [############-------------] 39500/80000  node2vec_nn_b             graph 4938/10000   63.5s elapsed  ETA  65.1s   
+  [############-------------] 40000/80000  graph_stats               graph 5000/10000   64.3s elapsed  ETA  64.3s   
+  [############-------------] 40500/80000  node2vec_nn_b             graph 5063/10000   65.3s elapsed  ETA  63.7s   
+  [############-------------] 41000/80000  graph_stats               graph 5125/10000   66.0s elapsed  ETA  62.8s   
+  [############-------------] 41500/80000  node2vec_nn_b             graph 5188/10000   66.7s elapsed  ETA  61.9s   
+  [#############------------] 42000/80000  graph_stats               graph 5250/10000   67.4s elapsed  ETA  61.0s   
+  [#############------------] 42500/80000  node2vec_nn_b             graph 5313/10000   68.2s elapsed  ETA  60.1s   
+  [#############------------] 43000/80000  graph_stats               graph 5375/10000   69.0s elapsed  ETA  59.3s   
+  [#############------------] 43500/80000  node2vec_nn_b             graph 5438/10000   69.7s elapsed  ETA  58.5s   
+  [#############------------] 44000/80000  graph_stats               graph 5500/10000   70.6s elapsed  ETA  57.8s   
+  [#############------------] 44500/80000  node2vec_nn_b             graph 5563/10000   71.5s elapsed  ETA  57.1s   
+  [##############-----------] 45000/80000  graph_stats               graph 5625/10000   72.2s elapsed  ETA  56.2s   
+  [##############-----------] 45500/80000  node2vec_nn_b             graph 5688/10000   72.9s elapsed  ETA  55.3s   
+  [##############-----------] 46000/80000  graph_stats               graph 5750/10000   73.7s elapsed  ETA  54.5s   
+  [##############-----------] 46500/80000  node2vec_nn_b             graph 5813/10000   74.5s elapsed  ETA  53.7s   
+  [##############-----------] 47000/80000  graph_stats               graph 5875/10000   75.3s elapsed  ETA  52.8s   
+  [##############-----------] 47500/80000  node2vec_nn_b             graph 5938/10000   76.1s elapsed  ETA  52.1s   
+  [###############----------] 48000/80000  graph_stats               graph 6000/10000   76.9s elapsed  ETA  51.2s   
+  [###############----------] 48500/80000  node2vec_nn_b             graph 6063/10000   77.9s elapsed  ETA  50.6s   
+  [###############----------] 49000/80000  graph_stats               graph 6125/10000   78.6s elapsed  ETA  49.7s   
+  [###############----------] 49500/80000  node2vec_nn_b             graph 6188/10000   79.4s elapsed  ETA  48.9s   
+  [###############----------] 50000/80000  graph_stats               graph 6250/10000   80.1s elapsed  ETA  48.0s   
+  [###############----------] 50500/80000  node2vec_nn_b             graph 6313/10000   80.8s elapsed  ETA  47.2s   
+  [###############----------] 51000/80000  graph_stats               graph 6375/10000   81.6s elapsed  ETA  46.4s   
+  [################---------] 51500/80000  node2vec_nn_b             graph 6438/10000   82.3s elapsed  ETA  45.5s   
+  [################---------] 52000/80000  graph_stats               graph 6500/10000   83.0s elapsed  ETA  44.7s   
+  [################---------] 52500/80000  node2vec_nn_b             graph 6563/10000   83.8s elapsed  ETA  43.9s   
+  [################---------] 53000/80000  graph_stats               graph 6625/10000   84.5s elapsed  ETA  43.1s   
+  [################---------] 53500/80000  node2vec_nn_b             graph 6688/10000   85.2s elapsed  ETA  42.2s   
+  [################---------] 54000/80000  graph_stats               graph 6750/10000   86.0s elapsed  ETA  41.4s   
+  [#################--------] 54500/80000  node2vec_nn_b             graph 6813/10000   86.9s elapsed  ETA  40.7s   
+  [#################--------] 55000/80000  graph_stats               graph 6875/10000   87.6s elapsed  ETA  39.8s   
+  [#################--------] 55500/80000  node2vec_nn_b             graph 6938/10000   88.4s elapsed  ETA  39.0s   
+  [#################--------] 56000/80000  graph_stats               graph 7000/10000   89.2s elapsed  ETA  38.2s   
+  [#################--------] 56500/80000  node2vec_nn_b             graph 7063/10000   90.1s elapsed  ETA  37.5s   
+  [#################--------] 57000/80000  graph_stats               graph 7125/10000   90.9s elapsed  ETA  36.7s   
+  [#################--------] 57500/80000  node2vec_nn_b             graph 7188/10000   91.6s elapsed  ETA  35.8s   
+  [##################-------] 58000/80000  graph_stats               graph 7250/10000   92.4s elapsed  ETA  35.1s   
+  [##################-------] 58500/80000  node2vec_nn_b             graph 7313/10000   93.3s elapsed  ETA  34.3s   
+  [##################-------] 59000/80000  graph_stats               graph 7375/10000   94.1s elapsed  ETA  33.5s   
+  [##################-------] 59500/80000  node2vec_nn_b             graph 7438/10000   94.9s elapsed  ETA  32.7s   
+  [##################-------] 60000/80000  graph_stats               graph 7500/10000   95.6s elapsed  ETA  31.9s   
+  [##################-------] 60500/80000  node2vec_nn_b             graph 7563/10000   96.5s elapsed  ETA  31.1s   
+  [###################------] 61000/80000  graph_stats               graph 7625/10000   97.3s elapsed  ETA  30.3s   
+  [###################------] 61500/80000  node2vec_nn_b             graph 7688/10000   98.1s elapsed  ETA  29.5s   
+  [###################------] 62000/80000  graph_stats               graph 7750/10000   98.9s elapsed  ETA  28.7s   
+  [###################------] 62500/80000  node2vec_nn_b             graph 7813/10000   99.7s elapsed  ETA  27.9s   
+  [###################------] 63000/80000  graph_stats               graph 7875/10000  100.5s elapsed  ETA  27.1s   
+  [###################------] 63500/80000  node2vec_nn_b             graph 7938/10000  101.3s elapsed  ETA  26.3s   
+  [####################-----] 64000/80000  graph_stats               graph 8000/10000  102.2s elapsed  ETA  25.5s   
+  [####################-----] 64500/80000  node2vec_nn_b             graph 8063/10000  103.1s elapsed  ETA  24.8s   
+  [####################-----] 65000/80000  graph_stats               graph 8125/10000  103.8s elapsed  ETA  24.0s   
+  [####################-----] 65500/80000  node2vec_nn_b             graph 8188/10000  104.5s elapsed  ETA  23.1s   
+  [####################-----] 66000/80000  graph_stats               graph 8250/10000  105.4s elapsed  ETA  22.3s   
+  [####################-----] 66500/80000  node2vec_nn_b             graph 8313/10000  106.1s elapsed  ETA  21.5s   
+  [####################-----] 67000/80000  graph_stats               graph 8375/10000  106.9s elapsed  ETA  20.7s   
+  [#####################----] 67500/80000  node2vec_nn_b             graph 8438/10000  107.7s elapsed  ETA  19.9s   
+  [#####################----] 68000/80000  graph_stats               graph 8500/10000  108.4s elapsed  ETA  19.1s   
+  [#####################----] 68500/80000  node2vec_nn_b             graph 8563/10000  109.4s elapsed  ETA  18.4s   
+  [#####################----] 69000/80000  graph_stats               graph 8625/10000  110.1s elapsed  ETA  17.6s   
+  [#####################----] 69500/80000  node2vec_nn_b             graph 8688/10000  110.9s elapsed  ETA  16.8s   
+  [#####################----] 70000/80000  graph_stats               graph 8750/10000  111.7s elapsed  ETA  16.0s   
+  [######################---] 70500/80000  node2vec_nn_b             graph 8813/10000  112.4s elapsed  ETA  15.1s   
+  [######################---] 71000/80000  graph_stats               graph 8875/10000  113.2s elapsed  ETA  14.3s   
+  [######################---] 71500/80000  node2vec_nn_b             graph 8938/10000  113.9s elapsed  ETA  13.5s   
+  [######################---] 72000/80000  graph_stats               graph 9000/10000  114.7s elapsed  ETA  12.7s   
+  [######################---] 72500/80000  node2vec_nn_b             graph 9063/10000  115.6s elapsed  ETA  12.0s   
+  [######################---] 73000/80000  graph_stats               graph 9125/10000  116.4s elapsed  ETA  11.2s   
+  [######################---] 73500/80000  node2vec_nn_b             graph 9188/10000  117.2s elapsed  ETA  10.4s   
+  [#######################--] 74000/80000  graph_stats               graph 9250/10000  118.0s elapsed  ETA   9.6s   
+  [#######################--] 74500/80000  node2vec_nn_b             graph 9313/10000  118.8s elapsed  ETA   8.8s   
+  [#######################--] 75000/80000  graph_stats               graph 9375/10000  119.7s elapsed  ETA   8.0s   
+  [#######################--] 75500/80000  node2vec_nn_b             graph 9438/10000  120.5s elapsed  ETA   7.2s   
+  [#######################--] 76000/80000  graph_stats               graph 9500/10000  121.4s elapsed  ETA   6.4s   
+  [#######################--] 76500/80000  node2vec_nn_b             graph 9563/10000  122.3s elapsed  ETA   5.6s   
+  [########################-] 77000/80000  graph_stats               graph 9625/10000  123.1s elapsed  ETA   4.8s   
+  [########################-] 77500/80000  node2vec_nn_b             graph 9688/10000  123.8s elapsed  ETA   4.0s   
+  [########################-] 78000/80000  graph_stats               graph 9750/10000  124.7s elapsed  ETA   3.2s   
+  [########################-] 78500/80000  node2vec_nn_b             graph 9813/10000  125.5s elapsed  ETA   2.4s   
+  [########################-] 79000/80000  graph_stats               graph 9875/10000  126.2s elapsed  ETA   1.6s   
+  [########################-] 79500/80000  node2vec_nn_b             graph 9938/10000  127.1s elapsed  ETA   0.8s   
+  [#########################] 80000/80000  graph_stats               graph 10000/10000  127.9s elapsed  ETA   0.0s   
+  [#########################] 80000/80000  done  127.9s total                              
+[3/3] Training & evaluating 1 classifier(s) x 10 seed(s) = 10 run(s)...
+  [##-----------------------]  1/10  mlp                   seed 42   39.3s elapsed  ETA   0.0s   
+  [#####--------------------]  2/10  mlp                   seed 43   76.8s elapsed  ETA 307.1s   
+  [#######------------------]  3/10  mlp                   seed 44  115.9s elapsed  ETA 270.4s   
+  [##########---------------]  4/10  mlp                   seed 45  150.5s elapsed  ETA 225.7s   
+  [############-------------]  5/10  mlp                   seed 46  185.0s elapsed  ETA 185.0s   
+  [###############----------]  6/10  mlp                   seed 47  221.8s elapsed  ETA 147.9s   
+  [#################--------]  7/10  mlp                   seed 48  263.1s elapsed  ETA 112.8s   
+  [####################-----]  8/10  mlp                   seed 49  300.9s elapsed  ETA  75.2s   
+  [######################---]  9/10  mlp                   seed 50  337.7s elapsed  ETA  37.5s   
+  [#########################] 10/10  mlp                   seed 51  373.3s elapsed  ETA   0.0s   
+Wrote graph-level features to papers\results\walknn_barabasi_albert\mlp\fastmap_features.csv
+Wrote embedding comparison to papers\results\walknn_barabasi_albert\mlp\classifier_results.csv
+Wrote per-sample predictions to papers\results\walknn_barabasi_albert\mlp\classifier_predictions.csv
+Wrote aggregated statistics (10 seeds) to papers\results\walknn_barabasi_albert\mlp\classifier_results_stats.csv
+vertex_cover | fastmap_only + mlp: accuracy=0.825 +/- 0.009 (95% CI +/-0.006), f1=0.853 +/- 0.008
+independent_set | fastmap_only + mlp: accuracy=0.833 +/- 0.011 (95% CI +/-0.008), f1=0.860 +/- 0.009
+dominating_set | fastmap_only + mlp: accuracy=0.922 +/- 0.006 (95% CI +/-0.004), f1=0.935 +/- 0.005
+clique | fastmap_only + mlp: accuracy=0.957 +/- 0.007 (95% CI +/-0.005), f1=0.964 +/- 0.005
+vertex_cover | fastmap_nn_b + mlp: accuracy=0.829 +/- 0.007 (95% CI +/-0.005), f1=0.855 +/- 0.007
+independent_set | fastmap_nn_b + mlp: accuracy=0.828 +/- 0.009 (95% CI +/-0.006), f1=0.854 +/- 0.009
+dominating_set | fastmap_nn_b + mlp: accuracy=0.914 +/- 0.006 (95% CI +/-0.005), f1=0.928 +/- 0.005
+clique | fastmap_nn_b + mlp: accuracy=0.959 +/- 0.006 (95% CI +/-0.004), f1=0.966 +/- 0.005
+vertex_cover | node2vec_pure + mlp: accuracy=0.804 +/- 0.011 (95% CI +/-0.008), f1=0.835 +/- 0.010
+independent_set | node2vec_pure + mlp: accuracy=0.804 +/- 0.013 (95% CI +/-0.009), f1=0.835 +/- 0.011
+dominating_set | node2vec_pure + mlp: accuracy=0.916 +/- 0.005 (95% CI +/-0.003), f1=0.930 +/- 0.004
+clique | node2vec_pure + mlp: accuracy=0.950 +/- 0.006 (95% CI +/-0.005), f1=0.958 +/- 0.006
+vertex_cover | node2vec_nn_b + mlp: accuracy=0.857 +/- 0.009 (95% CI +/-0.007), f1=0.881 +/- 0.009
+independent_set | node2vec_nn_b + mlp: accuracy=0.863 +/- 0.007 (95% CI +/-0.005), f1=0.885 +/- 0.007
+dominating_set | node2vec_nn_b + mlp: accuracy=0.905 +/- 0.007 (95% CI +/-0.005), f1=0.921 +/- 0.006
+clique | node2vec_nn_b + mlp: accuracy=0.962 +/- 0.003 (95% CI +/-0.002), f1=0.968 +/- 0.003
+vertex_cover | deepwalk_pure + mlp: accuracy=0.797 +/- 0.010 (95% CI +/-0.007), f1=0.830 +/- 0.010
+independent_set | deepwalk_pure + mlp: accuracy=0.800 +/- 0.013 (95% CI +/-0.009), f1=0.832 +/- 0.012
+dominating_set | deepwalk_pure + mlp: accuracy=0.902 +/- 0.007 (95% CI +/-0.005), f1=0.918 +/- 0.007
+clique | deepwalk_pure + mlp: accuracy=0.943 +/- 0.005 (95% CI +/-0.004), f1=0.952 +/- 0.004
+vertex_cover | deepwalk_nn_b + mlp: accuracy=0.832 +/- 0.012 (95% CI +/-0.009), f1=0.860 +/- 0.010
+independent_set | deepwalk_nn_b + mlp: accuracy=0.830 +/- 0.012 (95% CI +/-0.009), f1=0.857 +/- 0.011
+dominating_set | deepwalk_nn_b + mlp: accuracy=0.909 +/- 0.006 (95% CI +/-0.004), f1=0.924 +/- 0.005
+clique | deepwalk_nn_b + mlp: accuracy=0.959 +/- 0.006 (95% CI +/-0.004), f1=0.966 +/- 0.005
+vertex_cover | graph2vec_inductive_infer + mlp: accuracy=0.783 +/- 0.027 (95% CI +/-0.019), f1=0.789 +/- 0.033
+independent_set | graph2vec_inductive_infer + mlp: accuracy=0.775 +/- 0.028 (95% CI +/-0.020), f1=0.781 +/- 0.036
+dominating_set | graph2vec_inductive_infer + mlp: accuracy=0.895 +/- 0.013 (95% CI +/-0.009), f1=0.913 +/- 0.009
+clique | graph2vec_inductive_infer + mlp: accuracy=0.955 +/- 0.007 (95% CI +/-0.005), f1=0.963 +/- 0.005
+vertex_cover | graph_stats + mlp: accuracy=0.872 +/- 0.007 (95% CI +/-0.005), f1=0.893 +/- 0.007
+independent_set | graph_stats + mlp: accuracy=0.868 +/- 0.006 (95% CI +/-0.004), f1=0.890 +/- 0.005
+dominating_set | graph_stats + mlp: accuracy=0.926 +/- 0.008 (95% CI +/-0.006), f1=0.938 +/- 0.006
+clique | graph_stats + mlp: accuracy=0.971 +/- 0.006 (95% CI +/-0.005), f1=0.976 +/- 0.005

@@ -1,0 +1,328 @@
+{
+ "barabasi_albert": {
+  "overall": {
+   "fastmap_only": {
+    "mean": 89.09545454545454,
+    "ci95": 0.2746360316001473,
+    "per_problem": {
+     "vertex_cover": 83.73030303030302,
+     "independent_set": 84.03636363636363,
+     "dominating_set": 92.74242424242425,
+     "clique": 95.87272727272727
+    },
+    "published": 89.12272727272729,
+    "max_cell_deviation": 0.19393939393937387
+   },
+   "fastmap_nn_b": {
+    "mean": 89.18712121212121,
+    "ci95": 0.2570968584964847,
+    "per_problem": {
+     "vertex_cover": 84.29393939393938,
+     "independent_set": 84.35757575757575,
+     "dominating_set": 91.9030303030303,
+     "clique": 96.1939393939394
+    },
+    "published": 89.14469696969697,
+    "max_cell_deviation": 0.16969696969697168
+   },
+   "node2vec_pure": {
+    "mean": 87.82727272727273,
+    "ci95": 0.3126967707552642,
+    "per_problem": {
+     "vertex_cover": 81.72424242424242,
+     "independent_set": 81.63333333333333,
+     "dominating_set": 92.16666666666667,
+     "clique": 95.78484848484848
+    },
+    "published": 87.83939393939393,
+    "max_cell_deviation": 0.2060606060606034
+   },
+   "node2vec_nn_b": {
+    "mean": 90.22424242424242,
+    "ci95": 0.21169093468394562,
+    "per_problem": {
+     "vertex_cover": 86.36666666666666,
+     "independent_set": 86.5878787878788,
+     "dominating_set": 91.5969696969697,
+     "clique": 96.34545454545454
+    }
+   },
+   "deepwalk_pure": {
+    "mean": 87.24848484848485,
+    "ci95": 0.3280846710631208,
+    "per_problem": {
+     "vertex_cover": 81.5,
+     "independent_set": 81.48787878787878,
+     "dominating_set": 90.97575757575757,
+     "clique": 95.03030303030303
+    },
+    "published": 87.24318181818182,
+    "max_cell_deviation": 0.15757575757575637
+   },
+   "deepwalk_nn_b": {
+    "mean": 88.96969696969697,
+    "ci95": 0.24639047964014466,
+    "per_problem": {
+     "vertex_cover": 84.02727272727273,
+     "independent_set": 84.01212121212122,
+     "dominating_set": 91.7090909090909,
+     "clique": 96.13030303030304
+    }
+   },
+   "graph2vec_inductive_infer": {
+    "mean": 86.76742424242424,
+    "ci95": 0.45358738518462044,
+    "per_problem": {
+     "vertex_cover": 80.1060606060606,
+     "independent_set": 79.72727272727272,
+     "dominating_set": 91.45151515151515,
+     "clique": 95.78484848484848
+    },
+    "published": 86.76969696969698,
+    "max_cell_deviation": 0.5818181818181927
+   },
+   "graph_stats": {
+    "mean": 91.70757575757577,
+    "ci95": 0.17880308060692623,
+    "per_problem": {
+     "vertex_cover": 88.0969696969697,
+     "independent_set": 88.0969696969697,
+     "dominating_set": 93.22727272727273,
+     "clique": 97.4090909090909
+    },
+    "published": 91.70454545454547,
+    "max_cell_deviation": 0.07272727272729185
+   }
+  },
+  "pairs": {
+   "fastmap_nn_b-node2vec_nn_b": {
+    "diff": -1.0371212121212128,
+    "ci95_corrected": 0.6744024816001726,
+    "wins": 3
+   },
+   "fastmap_nn_b-deepwalk_nn_b": {
+    "diff": 0.21742424242424194,
+    "ci95_corrected": 0.4732045609064056,
+    "wins": 11
+   },
+   "node2vec_nn_b-node2vec_pure": {
+    "diff": 2.3969696969696974,
+    "ci95_corrected": 0.9094050944668585,
+    "wins": 13
+   },
+   "deepwalk_nn_b-deepwalk_pure": {
+    "diff": 1.7212121212121212,
+    "ci95_corrected": 0.6105261583807537,
+    "wins": 16
+   },
+   "fastmap_nn_b-fastmap_only": {
+    "diff": 0.09166666666666626,
+    "ci95_corrected": 0.9768133923219116,
+    "wins": 9
+   },
+   "fastmap_nn_b-graph2vec_inductive_infer": {
+    "diff": 2.419696969696969,
+    "ci95_corrected": 0.7523656108635771,
+    "wins": 12
+   },
+   "node2vec_nn_b-graph2vec_inductive_infer": {
+    "diff": 3.456818181818182,
+    "ci95_corrected": 1.0733884044039756,
+    "wins": 13
+   },
+   "deepwalk_nn_b-graph2vec_inductive_infer": {
+    "diff": 2.202272727272727,
+    "ci95_corrected": 0.9054389890836917,
+    "wins": 11
+   },
+   "fastmap_only-node2vec_pure": {
+    "diff": 1.268181818181818,
+    "ci95_corrected": 0.8464675581232683,
+    "wins": 14
+   },
+   "fastmap_only-deepwalk_pure": {
+    "diff": 1.846969696969697,
+    "ci95_corrected": 0.8441025759283797,
+    "wins": 16
+   },
+   "graph_stats-fastmap_nn_b": {
+    "diff": 2.520454545454546,
+    "ci95_corrected": 0.36840618775651496,
+    "wins": 16
+   },
+   "graph_stats-node2vec_nn_b": {
+    "diff": 1.4833333333333332,
+    "ci95_corrected": 0.5017886008695128,
+    "wins": 16
+   },
+   "graph_stats-deepwalk_nn_b": {
+    "diff": 2.737878787878788,
+    "ci95_corrected": 0.5367639928296833,
+    "wins": 16
+   }
+  }
+ },
+ "watts_strogatz": {
+  "overall": {
+   "fastmap_only": {
+    "mean": 91.88560606060607,
+    "ci95": 0.18386376784527816,
+    "per_problem": {
+     "vertex_cover": 89.19090909090909,
+     "independent_set": 89.24848484848485,
+     "dominating_set": 93.73636363636365,
+     "clique": 95.36666666666665
+    },
+    "published": 91.87878787878788,
+    "max_cell_deviation": 0.30303030303031164
+   },
+   "fastmap_nn_b": {
+    "mean": 93.58257575757575,
+    "ci95": 0.18973272995907317,
+    "per_problem": {
+     "vertex_cover": 91.27878787878788,
+     "independent_set": 91.15757575757576,
+     "dominating_set": 95.82727272727273,
+     "clique": 96.06666666666668
+    },
+    "published": 93.57651515151515,
+    "max_cell_deviation": 0.2303030303030198
+   },
+   "node2vec_pure": {
+    "mean": 92.24924242424242,
+    "ci95": 0.22024579464179483,
+    "per_problem": {
+     "vertex_cover": 89.18484848484847,
+     "independent_set": 89.36363636363636,
+     "dominating_set": 95.14545454545456,
+     "clique": 95.3030303030303
+    },
+    "published": 92.25606060606061,
+    "max_cell_deviation": 0.10909090909089514
+   },
+   "node2vec_nn_b": {
+    "mean": 94.00833333333333,
+    "ci95": 0.16177409001642776,
+    "per_problem": {
+     "vertex_cover": 92.12121212121211,
+     "independent_set": 92.15454545454546,
+     "dominating_set": 95.70909090909092,
+     "clique": 96.04848484848485
+    }
+   },
+   "deepwalk_pure": {
+    "mean": 89.42878787878787,
+    "ci95": 0.31199060151898733,
+    "per_problem": {
+     "vertex_cover": 86.23333333333333,
+     "independent_set": 85.96060606060607,
+     "dominating_set": 91.95454545454545,
+     "clique": 93.56666666666668
+    },
+    "published": 89.43484848484849,
+    "max_cell_deviation": 0.08484848484849294
+   },
+   "deepwalk_nn_b": {
+    "mean": 93.91666666666666,
+    "ci95": 0.17274799410529354,
+    "per_problem": {
+     "vertex_cover": 91.9909090909091,
+     "independent_set": 92.0030303030303,
+     "dominating_set": 95.7060606060606,
+     "clique": 95.96666666666667
+    }
+   },
+   "graph2vec_inductive_infer": {
+    "mean": 94.2651515151515,
+    "ci95": 0.22996520437879198,
+    "per_problem": {
+     "vertex_cover": 92.39090909090909,
+     "independent_set": 92.43939393939395,
+     "dominating_set": 95.76969696969697,
+     "clique": 96.46060606060607
+    },
+    "published": 94.25151515151515,
+    "max_cell_deviation": 0.15757575757577058
+   },
+   "graph_stats": {
+    "mean": 95.18333333333332,
+    "ci95": 0.14432123868551108,
+    "per_problem": {
+     "vertex_cover": 93.63333333333333,
+     "independent_set": 93.66060606060606,
+     "dominating_set": 96.8,
+     "clique": 96.63939393939394
+    },
+    "published": 95.18181818181817,
+    "max_cell_deviation": 0.04848484848486123
+   }
+  },
+  "pairs": {
+   "fastmap_nn_b-node2vec_nn_b": {
+    "diff": -0.42575757575757517,
+    "ci95_corrected": 0.5989853098694143,
+    "wins": 5
+   },
+   "fastmap_nn_b-deepwalk_nn_b": {
+    "diff": -0.3340909090909091,
+    "ci95_corrected": 0.5338475656817687,
+    "wins": 3
+   },
+   "node2vec_nn_b-node2vec_pure": {
+    "diff": 1.7590909090909086,
+    "ci95_corrected": 0.5843462872469256,
+    "wins": 15
+   },
+   "deepwalk_nn_b-deepwalk_pure": {
+    "diff": 4.487878787878788,
+    "ci95_corrected": 0.7328658990789385,
+    "wins": 16
+   },
+   "fastmap_nn_b-fastmap_only": {
+    "diff": 1.6969696969696968,
+    "ci95_corrected": 0.4352351721658657,
+    "wins": 16
+   },
+   "fastmap_nn_b-graph2vec_inductive_infer": {
+    "diff": -0.6825757575757576,
+    "ci95_corrected": 0.5515530116184596,
+    "wins": 2
+   },
+   "node2vec_nn_b-graph2vec_inductive_infer": {
+    "diff": -0.25681818181818244,
+    "ci95_corrected": 0.5705064216162831,
+    "wins": 5
+   },
+   "deepwalk_nn_b-graph2vec_inductive_infer": {
+    "diff": -0.3484848484848485,
+    "ci95_corrected": 0.44844965208148935,
+    "wins": 4
+   },
+   "fastmap_only-node2vec_pure": {
+    "diff": -0.36363636363636287,
+    "ci95_corrected": 0.6404224518459605,
+    "wins": 8
+   },
+   "fastmap_only-deepwalk_pure": {
+    "diff": 2.456818181818182,
+    "ci95_corrected": 0.6124942539304742,
+    "wins": 16
+   },
+   "graph_stats-fastmap_nn_b": {
+    "diff": 1.6007575757575765,
+    "ci95_corrected": 0.558678793000023,
+    "wins": 16
+   },
+   "graph_stats-node2vec_nn_b": {
+    "diff": 1.1750000000000012,
+    "ci95_corrected": 0.602257339056746,
+    "wins": 16
+   },
+   "graph_stats-deepwalk_nn_b": {
+    "diff": 1.2666666666666675,
+    "ci95_corrected": 0.3420506135701852,
+    "wins": 16
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+[gps cv] 560/2880 models, 245s, peak 5.9 GB
+[gps cv] 960/2880 models, 424s, peak 5.9 GB
+[gps cv] 1440/2880 models, 637s, peak 5.9 GB
+[gps cv] 2000/2880 models, 1111s, peak 10.4 GB
+[gps cv] 2400/2880 models, 1460s, peak 10.4 GB
+[gps cv] 2880/2880 models, 1873s, peak 10.4 GB
+[gps final] 360/1200 models, 245s, peak 10.4 GB
+[gps final] 920/1200 models, 959s, peak 10.5 GB
+[gps final] 1200/1200 models, 1333s, peak 10.5 GB

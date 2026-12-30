@@ -1,0 +1,18 @@
+gps depth 2: 48 models x 200 epochs in 135s
+  epoch 25: inner-val acc per config [0.917 0.925 0.901 0.92 ]
+  epoch 50: inner-val acc per config [0.921 0.927 0.907 0.926]
+  epoch 75: inner-val acc per config [0.926 0.927 0.925 0.93 ]
+  epoch 100: inner-val acc per config [0.925 0.933 0.926 0.925]
+  epoch 125: inner-val acc per config [0.931 0.929 0.929 0.928]
+  epoch 150: inner-val acc per config [0.928 0.933 0.927 0.928]
+  epoch 175: inner-val acc per config [0.927 0.933 0.929 0.931]
+  epoch 200: inner-val acc per config [0.928 0.931 0.93  0.93 ]
+gps depth 4: 48 models x 200 epochs in 140s
+  epoch 25: inner-val acc per config [0.906 0.917 0.89  0.917]
+  epoch 50: inner-val acc per config [0.927 0.924 0.919 0.918]
+  epoch 75: inner-val acc per config [0.929 0.925 0.913 0.917]
+  epoch 100: inner-val acc per config [0.927 0.933 0.924 0.92 ]
+  epoch 125: inner-val acc per config [0.93  0.932 0.927 0.925]
+  epoch 150: inner-val acc per config [0.93  0.931 0.931 0.929]
+  epoch 175: inner-val acc per config [0.928 0.93  0.934 0.932]
+  epoch 200: inner-val acc per config [0.93  0.933 0.934 0.933]

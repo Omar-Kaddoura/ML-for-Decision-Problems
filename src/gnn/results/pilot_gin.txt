@@ -1,0 +1,18 @@
+gin depth 2: 48 models x 200 epochs in 67s
+  epoch 25: inner-val acc per config [0.907 0.916 0.909 0.92 ]
+  epoch 50: inner-val acc per config [0.927 0.928 0.933 0.927]
+  epoch 75: inner-val acc per config [0.934 0.932 0.93  0.929]
+  epoch 100: inner-val acc per config [0.938 0.933 0.932 0.931]
+  epoch 125: inner-val acc per config [0.937 0.938 0.934 0.933]
+  epoch 150: inner-val acc per config [0.937 0.935 0.938 0.932]
+  epoch 175: inner-val acc per config [0.938 0.937 0.937 0.935]
+  epoch 200: inner-val acc per config [0.94  0.937 0.939 0.937]
+gin depth 4: 48 models x 200 epochs in 114s
+  epoch 25: inner-val acc per config [0.904 0.908 0.913 0.902]
+  epoch 50: inner-val acc per config [0.925 0.923 0.924 0.918]
+  epoch 75: inner-val acc per config [0.932 0.929 0.934 0.924]
+  epoch 100: inner-val acc per config [0.935 0.932 0.935 0.935]
+  epoch 125: inner-val acc per config [0.938 0.933 0.939 0.934]
+  epoch 150: inner-val acc per config [0.94  0.939 0.935 0.938]
+  epoch 175: inner-val acc per config [0.938 0.937 0.934 0.941]
+  epoch 200: inner-val acc per config [0.939 0.937 0.934 0.942]

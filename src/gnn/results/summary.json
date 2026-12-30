@@ -1,0 +1,1137 @@
+{
+ "accuracy_mean_ci95": {
+  "nk_only (mean of 4 clf)": {
+   "overall": [
+    0.7283939393939394,
+    0.004788638525357504
+   ],
+   "vertex_cover": [
+    0.681939393939394,
+    0.00828376536911455
+   ],
+   "independent_set": [
+    0.6827878787878788,
+    0.007188962686941222
+   ],
+   "dominating_set": [
+    0.8094242424242424,
+    0.006274353693699884
+   ],
+   "clique": [
+    0.7394242424242423,
+    0.005890700988031455
+   ]
+  },
+  "nk_only (CV-selected clf)": {
+   "overall": [
+    0.7298181818181819,
+    0.005586629761148861
+   ],
+   "vertex_cover": [
+    0.6838787878787879,
+    0.009309629100604226
+   ],
+   "independent_set": [
+    0.6804848484848486,
+    0.00956977904967966
+   ],
+   "dominating_set": [
+    0.8112727272727274,
+    0.008661233470498686
+   ],
+   "clique": [
+    0.7436363636363637,
+    0.009313665747719243
+   ]
+  },
+  "fastmap_nn_b (mean of 4 clf)": {
+   "overall": [
+    0.922159090909091,
+    0.0023808310336304885
+   ],
+   "vertex_cover": [
+    0.9121818181818181,
+    0.0038799391492203733
+   ],
+   "independent_set": [
+    0.9132424242424243,
+    0.0037082886778504374
+   ],
+   "dominating_set": [
+    0.9459393939393939,
+    0.003353671932474958
+   ],
+   "clique": [
+    0.9172727272727274,
+    0.0023479528155911423
+   ]
+  },
+  "fastmap_nn_b (CV-selected clf)": {
+   "overall": [
+    0.9292727272727273,
+    0.003867000591641731
+   ],
+   "vertex_cover": [
+    0.9221818181818182,
+    0.006141781528617812
+   ],
+   "independent_set": [
+    0.9216969696969697,
+    0.004891070289859771
+   ],
+   "dominating_set": [
+    0.9512727272727274,
+    0.003958528848991917
+   ],
+   "clique": [
+    0.9219393939393938,
+    0.0037281558431504947
+   ]
+  },
+  "graph_stats (mean of 4 clf)": {
+   "overall": [
+    0.9356439393939393,
+    0.0026287241396953484
+   ],
+   "vertex_cover": [
+    0.924030303030303,
+    0.004346079727226439
+   ],
+   "independent_set": [
+    0.9246060606060607,
+    0.003966433793659712
+   ],
+   "dominating_set": [
+    0.9543636363636365,
+    0.0037726993091333
+   ],
+   "clique": [
+    0.9395757575757575,
+    0.0035576198830570937
+   ]
+  },
+  "graph_stats (CV-selected clf)": {
+   "overall": [
+    0.935878787878788,
+    0.0026354120302771625
+   ],
+   "vertex_cover": [
+    0.9242424242424242,
+    0.003817817048472936
+   ],
+   "independent_set": [
+    0.9238787878787879,
+    0.0035818962735680226
+   ],
+   "dominating_set": [
+    0.9555151515151514,
+    0.005345568934390714
+   ],
+   "clique": [
+    0.9398787878787879,
+    0.003705683330731094
+   ]
+  },
+  "graph_stats+fastmap_nn_b (mean of 4 clf)": {
+   "overall": [
+    0.9315606060606061,
+    0.001479472475352607
+   ],
+   "vertex_cover": [
+    0.9203636363636363,
+    0.0030204971063573604
+   ],
+   "independent_set": [
+    0.9209999999999999,
+    0.0033767092336847854
+   ],
+   "dominating_set": [
+    0.9494545454545454,
+    0.003688172954080434
+   ],
+   "clique": [
+    0.9354242424242424,
+    0.001402718338247363
+   ]
+  },
+  "graph_stats+fastmap_nn_b (CV-selected clf)": {
+   "overall": [
+    0.9395151515151516,
+    0.002192026049995021
+   ],
+   "vertex_cover": [
+    0.9322424242424244,
+    0.0037560574136674017
+   ],
+   "independent_set": [
+    0.931878787878788,
+    0.004083171917425765
+   ],
+   "dominating_set": [
+    0.9535757575757575,
+    0.003769376807996406
+   ],
+   "clique": [
+    0.9403636363636363,
+    0.0025785403463437565
+   ]
+  },
+  "GIN + none": {
+   "overall": [
+    0.9423939353227615,
+    0.003894561389638387
+   ],
+   "vertex_cover": [
+    0.93527272939682,
+    0.006506318005917461
+   ],
+   "independent_set": [
+    0.9355151534080506,
+    0.0059460814977635385
+   ],
+   "dominating_set": [
+    0.9625696754455568,
+    0.00196222851282665
+   ],
+   "clique": [
+    0.936218183040619,
+    0.004946391994190139
+   ]
+  },
+  "GIN + random": {
+   "overall": [
+    0.9454606008529665,
+    0.0044100966627589324
+   ],
+   "vertex_cover": [
+    0.9397818160057068,
+    0.006716148604297222
+   ],
+   "independent_set": [
+    0.939903028011322,
+    0.0067311804842595324
+   ],
+   "dominating_set": [
+    0.9647757411003113,
+    0.003156530068391597
+   ],
+   "clique": [
+    0.9373818182945252,
+    0.0037842352648269195
+   ]
+  },
+  "GIN + lappe": {
+   "overall": [
+    0.9423212087154388,
+    0.004251290681638067
+   ],
+   "vertex_cover": [
+    0.936266667842865,
+    0.0058191119552180115
+   ],
+   "independent_set": [
+    0.9375757575035095,
+    0.00615820972637047
+   ],
+   "dominating_set": [
+    0.9603878617286682,
+    0.0034837288490517215
+   ],
+   "clique": [
+    0.9350545477867126,
+    0.00501481656655972
+   ]
+  },
+  "GIN + rwse": {
+   "overall": [
+    0.9476787805557251,
+    0.00339784139642139
+   ],
+   "vertex_cover": [
+    0.944072721004486,
+    0.005454337321481252
+   ],
+   "independent_set": [
+    0.9431272673606872,
+    0.005564797472628964
+   ],
+   "dominating_set": [
+    0.9635393786430357,
+    0.004447579872810378
+   ],
+   "clique": [
+    0.939975755214691,
+    0.003484683513911584
+   ]
+  },
+  "GIN + fastmap": {
+   "overall": [
+    0.9244606176018715,
+    0.0026539811176897344
+   ],
+   "vertex_cover": [
+    0.9191272878646851,
+    0.005205569914589286
+   ],
+   "independent_set": [
+    0.9185454726219178,
+    0.004082349671257169
+   ],
+   "dominating_set": [
+    0.9411636328697204,
+    0.002643858443164277
+   ],
+   "clique": [
+    0.9190060770511627,
+    0.0031484630289292065
+   ]
+  },
+  "GIN + fastmap_aug": {
+   "overall": [
+    0.9431151470541954,
+    0.00409569025736051
+   ],
+   "vertex_cover": [
+    0.9380363631248473,
+    0.0066052911086658655
+   ],
+   "independent_set": [
+    0.9373818182945252,
+    0.006110716257430705
+   ],
+   "dominating_set": [
+    0.9589333164691926,
+    0.004428751592406033
+   ],
+   "clique": [
+    0.9381090903282165,
+    0.004451959558537871
+   ]
+  },
+  "GIN + none+stats": {
+   "overall": [
+    0.9429757538437842,
+    0.003512811830049563
+   ],
+   "vertex_cover": [
+    0.9348363661766053,
+    0.0054166877925003135
+   ],
+   "independent_set": [
+    0.9340848517417909,
+    0.005142445466754161
+   ],
+   "dominating_set": [
+    0.962909072637558,
+    0.004060197358909861
+   ],
+   "clique": [
+    0.9400727248191834,
+    0.004955401300710507
+   ]
+  },
+  "GIN + none [threshold head]": {
+   "overall": [
+    0.9343757608532905,
+    0.0035914322771561456
+   ],
+   "vertex_cover": [
+    0.9181818318367003,
+    0.005049213694387983
+   ],
+   "independent_set": [
+    0.9268363726139068,
+    0.005741863848170807
+   ],
+   "dominating_set": [
+    0.9575999879837036,
+    0.004881811261023382
+   ],
+   "clique": [
+    0.9348848509788514,
+    0.0038630095894509097
+   ]
+  },
+  "GIN + lappe [threshold head]": {
+   "overall": [
+    0.9353939408063889,
+    0.0030207021768106686
+   ],
+   "vertex_cover": [
+    0.9201697099208831,
+    0.004055294832806643
+   ],
+   "independent_set": [
+    0.9304969763755796,
+    0.0051174355149501355
+   ],
+   "dominating_set": [
+    0.9571636188030244,
+    0.0030901953388393437
+   ],
+   "clique": [
+    0.9337454581260681,
+    0.0037789340991441285
+   ]
+  },
+  "GIN + rwse [threshold head]": {
+   "overall": [
+    0.9398545438051225,
+    0.0034307536573096337
+   ],
+   "vertex_cover": [
+    0.9259878897666931,
+    0.004841666417517316
+   ],
+   "independent_set": [
+    0.9360727286338806,
+    0.0046336232420368245
+   ],
+   "dominating_set": [
+    0.95917573928833,
+    0.0039145634612006985
+   ],
+   "clique": [
+    0.9381818175315857,
+    0.005372217394018223
+   ]
+  },
+  "GIN + fastmap [threshold head]": {
+   "overall": [
+    0.9183697026968003,
+    0.0030040312076604313
+   ],
+   "vertex_cover": [
+    0.9020363593101501,
+    0.005173550871371467
+   ],
+   "independent_set": [
+    0.9146666789054871,
+    0.004260174632344154
+   ],
+   "dominating_set": [
+    0.9406787848472596,
+    0.002201131328343631
+   ],
+   "clique": [
+    0.9160969877243043,
+    0.003588839485817336
+   ]
+  },
+  "GPS + none": {
+   "overall": [
+    0.9411151480674743,
+    0.003219036270176534
+   ],
+   "vertex_cover": [
+    0.932630307674408,
+    0.003985819914231877
+   ],
+   "independent_set": [
+    0.9338424277305603,
+    0.005003477453088631
+   ],
+   "dominating_set": [
+    0.9583999800682068,
+    0.003649534015839406
+   ],
+   "clique": [
+    0.9395878767967224,
+    0.003953288592118567
+   ]
+  },
+  "GPS + random": {
+   "overall": [
+    0.9423393908143044,
+    0.0038487148667409004
+   ],
+   "vertex_cover": [
+    0.9359030318260192,
+    0.005269994908773463
+   ],
+   "independent_set": [
+    0.9349333357810975,
+    0.0052209493032366406
+   ],
+   "dominating_set": [
+    0.9598787724971771,
+    0.004121661211753235
+   ],
+   "clique": [
+    0.9386424231529237,
+    0.0035739086507042698
+   ]
+  },
+  "GPS + lappe": {
+   "overall": [
+    0.943496964275837,
+    0.00371035719332398
+   ],
+   "vertex_cover": [
+    0.9386666655540467,
+    0.004296872024424394
+   ],
+   "independent_set": [
+    0.9395878767967224,
+    0.0045724701406899635
+   ],
+   "dominating_set": [
+    0.9577211940288544,
+    0.003311638394351513
+   ],
+   "clique": [
+    0.9380121207237243,
+    0.004962307458041863
+   ]
+  },
+  "GPS + rwse": {
+   "overall": [
+    0.9447818121314049,
+    0.004213418995479362
+   ],
+   "vertex_cover": [
+    0.9425696921348571,
+    0.006179981735166938
+   ],
+   "independent_set": [
+    0.9410666632652284,
+    0.006240239448359339
+   ],
+   "dominating_set": [
+    0.9583757412433623,
+    0.004083214815357943
+   ],
+   "clique": [
+    0.9371151518821718,
+    0.004630846317204576
+   ]
+  },
+  "GPS + fastmap": {
+   "overall": [
+    0.9189939484000206,
+    0.0027343611812877346
+   ],
+   "vertex_cover": [
+    0.911903040409088,
+    0.0033287558801168996
+   ],
+   "independent_set": [
+    0.9112484967708587,
+    0.0036415228653635424
+   ],
+   "dominating_set": [
+    0.9363636374473572,
+    0.00308608228423283
+   ],
+   "clique": [
+    0.9164606189727783,
+    0.004591729986494998
+   ]
+  },
+  "GPS + fastmap_aug": {
+   "overall": [
+    0.9416484814882278,
+    0.0038501018232500192
+   ],
+   "vertex_cover": [
+    0.9353696990013123,
+    0.006834500466780601
+   ],
+   "independent_set": [
+    0.9344242453575134,
+    0.005802897893475228
+   ],
+   "dominating_set": [
+    0.9571393775939943,
+    0.004008683652995805
+   ],
+   "clique": [
+    0.9396606040000917,
+    0.0030017837376002036
+   ]
+  }
+ },
+ "paired_contrasts_overall": {
+  "GIN + none vs GIN + lappe": {
+   "diff": 7.272660732268176e-05,
+   "ci": 0.002251500816716917,
+   "ci_corrected": 0.0054806234029434785,
+   "seeds_won": 4
+  },
+  "GIN + none vs GIN + rwse": {
+   "diff": -0.005284845232963608,
+   "ci": 0.003308962700797973,
+   "ci_corrected": 0.008054706568530008,
+   "seeds_won": 1
+  },
+  "GIN + none vs GIN + random": {
+   "diff": -0.0030666655302047817,
+   "ci": 0.001386087552326729,
+   "ci_corrected": 0.0033740267031693656,
+   "seeds_won": 0
+  },
+  "GIN + none vs graph_stats (CV-selected clf)": {
+   "diff": 0.006515147443973657,
+   "ci": 0.0035054196544748316,
+   "ci_corrected": 0.008532923840315145,
+   "seeds_won": 9
+  },
+  "GIN + none vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.01312120805003426,
+   "ci": 0.004148984069312004,
+   "ci_corrected": 0.010099494088511374,
+   "seeds_won": 10
+  },
+  "GIN + random vs GIN + none": {
+   "diff": 0.0030666655302047817,
+   "ci": 0.001386087552326729,
+   "ci_corrected": 0.0033740267031693656,
+   "seeds_won": 10
+  },
+  "GIN + random vs GIN + lappe": {
+   "diff": 0.0031393921375274638,
+   "ci": 0.0017088223080347629,
+   "ci_corrected": 0.004159630528823712,
+   "seeds_won": 9
+  },
+  "GIN + random vs GIN + rwse": {
+   "diff": -0.0022181797027588266,
+   "ci": 0.00355762999892749,
+   "ci_corrected": 0.008660014727228627,
+   "seeds_won": 3
+  },
+  "GIN + random vs graph_stats (CV-selected clf)": {
+   "diff": 0.009581812974178438,
+   "ci": 0.0040691047004201685,
+   "ci_corrected": 0.009905051015113193,
+   "seeds_won": 10
+  },
+  "GIN + random vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.016187873580239043,
+   "ci": 0.0037810709761870874,
+   "ci_corrected": 0.009203916750293929,
+   "seeds_won": 10
+  },
+  "GIN + lappe vs GIN + none": {
+   "diff": -7.272660732268176e-05,
+   "ci": 0.002251500816716917,
+   "ci_corrected": 0.0054806234029434785,
+   "seeds_won": 6
+  },
+  "GIN + lappe vs GIN + rwse": {
+   "diff": -0.00535757184028629,
+   "ci": 0.0032585593519155057,
+   "ci_corrected": 0.00793201428637717,
+   "seeds_won": 1
+  },
+  "GIN + lappe vs GIN + random": {
+   "diff": -0.0031393921375274638,
+   "ci": 0.0017088223080347629,
+   "ci_corrected": 0.004159630528823712,
+   "seeds_won": 1
+  },
+  "GIN + lappe vs graph_stats (CV-selected clf)": {
+   "diff": 0.006442420836650975,
+   "ci": 0.003821698317650592,
+   "ci_corrected": 0.009302812187848751,
+   "seeds_won": 9
+  },
+  "GIN + lappe vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.01304848144271158,
+   "ci": 0.0037646104318242836,
+   "ci_corrected": 0.009163848346147615,
+   "seeds_won": 10
+  },
+  "GIN + rwse vs GIN + none": {
+   "diff": 0.005284845232963608,
+   "ci": 0.003308962700797973,
+   "ci_corrected": 0.008054706568530008,
+   "seeds_won": 9
+  },
+  "GIN + rwse vs GIN + lappe": {
+   "diff": 0.00535757184028629,
+   "ci": 0.0032585593519155057,
+   "ci_corrected": 0.00793201428637717,
+   "seeds_won": 9
+  },
+  "GIN + rwse vs GIN + random": {
+   "diff": 0.0022181797027588266,
+   "ci": 0.00355762999892749,
+   "ci_corrected": 0.008660014727228627,
+   "seeds_won": 7
+  },
+  "GIN + rwse vs graph_stats (CV-selected clf)": {
+   "diff": 0.011799992676937265,
+   "ci": 0.0031878685656145504,
+   "ci_corrected": 0.007759938142812439,
+   "seeds_won": 10
+  },
+  "GIN + rwse vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.01840605328299787,
+   "ci": 0.004972999448941132,
+   "ci_corrected": 0.012105319687351726,
+   "seeds_won": 10
+  },
+  "GIN + fastmap vs GIN + none": {
+   "diff": -0.017933317720890074,
+   "ci": 0.0030837437342738708,
+   "ci_corrected": 0.007506476548112505,
+   "seeds_won": 0
+  },
+  "GIN + fastmap vs GIN + lappe": {
+   "diff": -0.017860591113567394,
+   "ci": 0.0029105061883000012,
+   "ci_corrected": 0.007084780165999995,
+   "seeds_won": 0
+  },
+  "GIN + fastmap vs GIN + rwse": {
+   "diff": -0.023218162953853684,
+   "ci": 0.0029780564018443366,
+   "ci_corrected": 0.0072492114993027105,
+   "seeds_won": 0
+  },
+  "GIN + fastmap vs GIN + random": {
+   "diff": -0.020999983251094857,
+   "ci": 0.0029641956420515467,
+   "ci_corrected": 0.007215471513983178,
+   "seeds_won": 0
+  },
+  "GIN + fastmap vs graph_stats (CV-selected clf)": {
+   "diff": -0.011418170276916417,
+   "ci": 0.0032233168878494068,
+   "ci_corrected": 0.007846226765491567,
+   "seeds_won": 0
+  },
+  "GIN + fastmap vs fastmap_nn_b (CV-selected clf)": {
+   "diff": -0.004812109670855813,
+   "ci": 0.0027667015237025834,
+   "ci_corrected": 0.006734729566687182,
+   "seeds_won": 1
+  },
+  "GIN + fastmap_aug vs GIN + none": {
+   "diff": 0.0007212117314338573,
+   "ci": 0.0015020951252912595,
+   "ci_corrected": 0.0036564133736903997,
+   "seeds_won": 6
+  },
+  "GIN + fastmap_aug vs GIN + lappe": {
+   "diff": 0.0007939383387565391,
+   "ci": 0.0021560480729383357,
+   "ci_corrected": 0.005248271481263569,
+   "seeds_won": 5
+  },
+  "GIN + fastmap_aug vs GIN + rwse": {
+   "diff": -0.004563633501529751,
+   "ci": 0.0028753536049156837,
+   "ci_corrected": 0.006999211433472977,
+   "seeds_won": 1
+  },
+  "GIN + fastmap_aug vs GIN + random": {
+   "diff": -0.0023454537987709244,
+   "ci": 0.0016869608282330897,
+   "ci_corrected": 0.004106415119380186,
+   "seeds_won": 1
+  },
+  "GIN + fastmap_aug vs graph_stats (CV-selected clf)": {
+   "diff": 0.007236359175407514,
+   "ci": 0.003754286572796744,
+   "ci_corrected": 0.009138717916269499,
+   "seeds_won": 10
+  },
+  "GIN + fastmap_aug vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.013842419781468118,
+   "ci": 0.004425636592948091,
+   "ci_corrected": 0.010772924133157877,
+   "seeds_won": 10
+  },
+  "GIN + none+stats vs GIN + none": {
+   "diff": 0.0005818185210227811,
+   "ci": 0.002273136602596371,
+   "ci_corrected": 0.005533289426225191,
+   "seeds_won": 5
+  },
+  "GIN + none+stats vs GIN + lappe": {
+   "diff": 0.0006545451283454628,
+   "ci": 0.002664158439068899,
+   "ci_corrected": 0.006485118273952729,
+   "seeds_won": 5
+  },
+  "GIN + none+stats vs GIN + rwse": {
+   "diff": -0.004703026711940827,
+   "ci": 0.0020499743365858017,
+   "ci_corrected": 0.004990065844572278,
+   "seeds_won": 1
+  },
+  "GIN + none+stats vs GIN + random": {
+   "diff": -0.0024848470091820007,
+   "ci": 0.0028133143234737893,
+   "ci_corrected": 0.00684819486032865,
+   "seeds_won": 2
+  },
+  "GIN + none+stats vs graph_stats (CV-selected clf)": {
+   "diff": 0.007096965964996438,
+   "ci": 0.0031470203070931434,
+   "ci_corrected": 0.0076605049469815984,
+   "seeds_won": 10
+  },
+  "GIN + none+stats vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.013703026571057042,
+   "ci": 0.0045043140864782704,
+   "ci_corrected": 0.010964441590813168,
+   "seeds_won": 10
+  },
+  "GIN + none [threshold head] vs GIN + lappe [threshold head]": {
+   "diff": -0.001018179953098275,
+   "ci": 0.00132738498420502,
+   "ci_corrected": 0.003231132387399205,
+   "seeds_won": 3
+  },
+  "GIN + none [threshold head] vs GIN + rwse [threshold head]": {
+   "diff": -0.005478782951831807,
+   "ci": 0.0019557224203461568,
+   "ci_corrected": 0.004760636988015831,
+   "seeds_won": 0
+  },
+  "GIN + none [threshold head] vs graph_stats (CV-selected clf)": {
+   "diff": -0.0015030270254973166,
+   "ci": 0.003610799403707975,
+   "ci_corrected": 0.008789440167360342,
+   "seeds_won": 4
+  },
+  "GIN + none [threshold head] vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.005103033580563287,
+   "ci": 0.003889603865667474,
+   "ci_corrected": 0.009468108479499094,
+   "seeds_won": 8
+  },
+  "GIN + lappe [threshold head] vs GIN + none [threshold head]": {
+   "diff": 0.001018179953098275,
+   "ci": 0.00132738498420502,
+   "ci_corrected": 0.003231132387399205,
+   "seeds_won": 6
+  },
+  "GIN + lappe [threshold head] vs GIN + rwse [threshold head]": {
+   "diff": -0.004460602998733532,
+   "ci": 0.002594137421677545,
+   "ci_corrected": 0.00631467248785146,
+   "seeds_won": 1
+  },
+  "GIN + lappe [threshold head] vs graph_stats (CV-selected clf)": {
+   "diff": -0.0004848470723990417,
+   "ci": 0.0033488725780821873,
+   "ci_corrected": 0.008151855548369783,
+   "seeds_won": 4
+  },
+  "GIN + lappe [threshold head] vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.006121213533661562,
+   "ci": 0.003133359416113362,
+   "ci_corrected": 0.007627251484112319,
+   "seeds_won": 10
+  },
+  "GIN + rwse [threshold head] vs GIN + none [threshold head]": {
+   "diff": 0.005478782951831807,
+   "ci": 0.0019557224203461568,
+   "ci_corrected": 0.004760636988015831,
+   "seeds_won": 10
+  },
+  "GIN + rwse [threshold head] vs GIN + lappe [threshold head]": {
+   "diff": 0.004460602998733532,
+   "ci": 0.002594137421677545,
+   "ci_corrected": 0.00631467248785146,
+   "seeds_won": 9
+  },
+  "GIN + rwse [threshold head] vs graph_stats (CV-selected clf)": {
+   "diff": 0.00397575592633449,
+   "ci": 0.003635374747988005,
+   "ci_corrected": 0.008849261689962728,
+   "seeds_won": 8
+  },
+  "GIN + rwse [threshold head] vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.010581816532395094,
+   "ci": 0.0038807563112209635,
+   "ci_corrected": 0.009446571683421414,
+   "seeds_won": 10
+  },
+  "GIN + fastmap [threshold head] vs GIN + none [threshold head]": {
+   "diff": -0.01600605815649032,
+   "ci": 0.0031886160000778674,
+   "ci_corrected": 0.007761757554460619,
+   "seeds_won": 0
+  },
+  "GIN + fastmap [threshold head] vs GIN + lappe [threshold head]": {
+   "diff": -0.017024238109588596,
+   "ci": 0.0030445594882474933,
+   "ci_corrected": 0.007411093906363342,
+   "seeds_won": 0
+  },
+  "GIN + fastmap [threshold head] vs GIN + rwse [threshold head]": {
+   "diff": -0.021484841108322127,
+   "ci": 0.0024676550663424437,
+   "ci_corrected": 0.006006788008502356,
+   "seeds_won": 0
+  },
+  "GIN + fastmap [threshold head] vs graph_stats (CV-selected clf)": {
+   "diff": -0.017509085181987637,
+   "ci": 0.003220548623917622,
+   "ci_corrected": 0.007839488232697167,
+   "seeds_won": 0
+  },
+  "GIN + fastmap [threshold head] vs fastmap_nn_b (CV-selected clf)": {
+   "diff": -0.010903024575927034,
+   "ci": 0.004276291860974628,
+   "ci_corrected": 0.010409387852343376,
+   "seeds_won": 0
+  },
+  "GPS + none vs GPS + lappe": {
+   "diff": -0.002381816208362608,
+   "ci": 0.0019626335206493605,
+   "ci_corrected": 0.004777460050117607,
+   "seeds_won": 2
+  },
+  "GPS + none vs GPS + rwse": {
+   "diff": -0.0036666640639304916,
+   "ci": 0.003263237379820704,
+   "ci_corrected": 0.00794340158369747,
+   "seeds_won": 4
+  },
+  "GPS + none vs GPS + random": {
+   "diff": -0.0012242427468299843,
+   "ci": 0.0010551550548979092,
+   "ci_corrected": 0.0025684678613797193,
+   "seeds_won": 3
+  },
+  "GPS + none vs graph_stats (CV-selected clf)": {
+   "diff": 0.005236360188686473,
+   "ci": 0.0027531561401396855,
+   "ci_corrected": 0.006701757273004022,
+   "seeds_won": 9
+  },
+  "GPS + none vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.011842420794747077,
+   "ci": 0.004331974758846052,
+   "ci_corrected": 0.01054493165981258,
+   "seeds_won": 9
+  },
+  "GPS + random vs GPS + none": {
+   "diff": 0.0012242427468299843,
+   "ci": 0.0010551550548979092,
+   "ci_corrected": 0.0025684678613797193,
+   "seeds_won": 7
+  },
+  "GPS + random vs GPS + lappe": {
+   "diff": -0.0011575734615326238,
+   "ci": 0.002350924931360576,
+   "ci_corrected": 0.005722642471063355,
+   "seeds_won": 3
+  },
+  "GPS + random vs GPS + rwse": {
+   "diff": -0.002442421317100507,
+   "ci": 0.0033109339854297463,
+   "ci_corrected": 0.008059505087192113,
+   "seeds_won": 4
+  },
+  "GPS + random vs graph_stats (CV-selected clf)": {
+   "diff": 0.006460602935516457,
+   "ci": 0.003601035522844473,
+   "ci_corrected": 0.008765672841331966,
+   "seeds_won": 9
+  },
+  "GPS + random vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.013066663541577062,
+   "ci": 0.004878681370825499,
+   "ci_corrected": 0.01187572977896566,
+   "seeds_won": 9
+  },
+  "GPS + lappe vs GPS + none": {
+   "diff": 0.002381816208362608,
+   "ci": 0.0019626335206493605,
+   "ci_corrected": 0.004777460050117607,
+   "seeds_won": 8
+  },
+  "GPS + lappe vs GPS + rwse": {
+   "diff": -0.0012848478555678832,
+   "ci": 0.004084794292119585,
+   "ci_corrected": 0.009943242759398606,
+   "seeds_won": 3
+  },
+  "GPS + lappe vs GPS + random": {
+   "diff": 0.0011575734615326238,
+   "ci": 0.002350924931360576,
+   "ci_corrected": 0.005722642471063355,
+   "seeds_won": 7
+  },
+  "GPS + lappe vs graph_stats (CV-selected clf)": {
+   "diff": 0.007618176397049081,
+   "ci": 0.0035750106772938365,
+   "ci_corrected": 0.008702322929786835,
+   "seeds_won": 10
+  },
+  "GPS + lappe vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.014224237003109685,
+   "ci": 0.0034548257505955813,
+   "ci_corrected": 0.008409767707486722,
+   "seeds_won": 10
+  },
+  "GPS + rwse vs GPS + none": {
+   "diff": 0.0036666640639304916,
+   "ci": 0.003263237379820704,
+   "ci_corrected": 0.00794340158369747,
+   "seeds_won": 6
+  },
+  "GPS + rwse vs GPS + lappe": {
+   "diff": 0.0012848478555678832,
+   "ci": 0.004084794292119585,
+   "ci_corrected": 0.009943242759398606,
+   "seeds_won": 7
+  },
+  "GPS + rwse vs GPS + random": {
+   "diff": 0.002442421317100507,
+   "ci": 0.0033109339854297463,
+   "ci_corrected": 0.008059505087192113,
+   "seeds_won": 6
+  },
+  "GPS + rwse vs graph_stats (CV-selected clf)": {
+   "diff": 0.008903024252616965,
+   "ci": 0.003393005862218985,
+   "ci_corrected": 0.008259285182901999,
+   "seeds_won": 10
+  },
+  "GPS + rwse vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.01550908485867757,
+   "ci": 0.0055789392782015085,
+   "ci_corrected": 0.013580303833199157,
+   "seeds_won": 9
+  },
+  "GPS + fastmap vs GPS + none": {
+   "diff": -0.02212119966745375,
+   "ci": 0.0033610095385531555,
+   "ci_corrected": 0.008181399445979726,
+   "seeds_won": 0
+  },
+  "GPS + fastmap vs GPS + lappe": {
+   "diff": -0.02450301587581636,
+   "ci": 0.0035985312868174885,
+   "ci_corrected": 0.008759577007622255,
+   "seeds_won": 0
+  },
+  "GPS + fastmap vs GPS + rwse": {
+   "diff": -0.025787863731384243,
+   "ci": 0.00452862251481589,
+   "ci_corrected": 0.011023613384243916,
+   "seeds_won": 0
+  },
+  "GPS + fastmap vs GPS + random": {
+   "diff": -0.023345442414283733,
+   "ci": 0.0038428833639775244,
+   "ci_corrected": 0.009354381016884811,
+   "seeds_won": 0
+  },
+  "GPS + fastmap vs graph_stats (CV-selected clf)": {
+   "diff": -0.016884839478767278,
+   "ci": 0.003827934614293349,
+   "ci_corrected": 0.009317992636851577,
+   "seeds_won": 0
+  },
+  "GPS + fastmap vs fastmap_nn_b (CV-selected clf)": {
+   "diff": -0.010278778872706673,
+   "ci": 0.0031777754306059414,
+   "ci_corrected": 0.00773536934340249,
+   "seeds_won": 0
+  },
+  "GPS + fastmap_aug vs GPS + none": {
+   "diff": 0.0005333334207535123,
+   "ci": 0.0019240304378092847,
+   "ci_corrected": 0.004683492080988647,
+   "seeds_won": 7
+  },
+  "GPS + fastmap_aug vs GPS + lappe": {
+   "diff": -0.0018484827876090958,
+   "ci": 0.0019089342588963316,
+   "ci_corrected": 0.004646744827409589,
+   "seeds_won": 3
+  },
+  "GPS + fastmap_aug vs GPS + rwse": {
+   "diff": -0.0031333306431769793,
+   "ci": 0.0029162409778748523,
+   "ci_corrected": 0.0070987398420176645,
+   "seeds_won": 2
+  },
+  "GPS + fastmap_aug vs GPS + random": {
+   "diff": -0.000690909326076472,
+   "ci": 0.0021773235543356877,
+   "ci_corrected": 0.005300060448155992,
+   "seeds_won": 4
+  },
+  "GPS + fastmap_aug vs graph_stats (CV-selected clf)": {
+   "diff": 0.005769693609439986,
+   "ci": 0.003471271194670387,
+   "ci_corrected": 0.008449799354377088,
+   "seeds_won": 9
+  },
+  "GPS + fastmap_aug vs fastmap_nn_b (CV-selected clf)": {
+   "diff": 0.012375754215500589,
+   "ci": 0.004059258356438991,
+   "ci_corrected": 0.00988108295662705,
+   "seeds_won": 10
+  },
+  "graph_stats+fastmap_nn_b (CV-selected clf) vs graph_stats (CV-selected clf)": {
+   "diff": 0.0036363636363636485,
+   "ci": 0.002303054736712496,
+   "ci_corrected": 0.005606116415579045,
+   "seeds_won": 8
+  }
+ },
+ "fastmap_accuracy_after_redraw": {
+  "GIN + fastmap": 0.9216484960913658,
+  "GIN + fastmap_aug": 0.9434757529199123,
+  "GIN + fastmap [threshold head]": 0.9157121273875237,
+  "GPS + fastmap": 0.9187939463555814,
+  "GPS + fastmap_aug": 0.9420333296060562
+ },
+ "max_abs_dev_from_paper_baselines": 0.005696969696969645,
+ "timing": {
+  "er_dataset_ms_per_graph": {
+   "fastmap (pipeline code)": 0.5619630003347993,
+   "fastmap (pivot BFS only)": 2.7982958001084626,
+   "lappe": 0.05169939994812012,
+   "rwse": 0.028308000415563583,
+   "random": 0.0020861998200416565,
+   "graph_stats": 0.7830544002354145
+  },
+  "scaling_ms": {
+   "100": {
+    "n": 100,
+    "m": 488,
+    "fastmap (pivot BFS only)": 3.0543000902980566,
+    "lappe (sparse Lanczos)": 3.401600057259202,
+    "fastmap (pipeline code)": 1.7484999261796474,
+    "lappe (dense)": 0.7180999964475632,
+    "rwse (sparse)": 0.6657000631093979
+   },
+   "1000": {
+    "n": 1000,
+    "m": 4978,
+    "fastmap (pivot BFS only)": 7.394999964162707,
+    "lappe (sparse Lanczos)": 11.763900052756071,
+    "fastmap (pipeline code)": 217.67250006087124,
+    "lappe (dense)": 152.6406998746097,
+    "rwse (sparse)": 63.27960011549294
+   },
+   "3000": {
+    "n": 3000,
+    "m": 14940,
+    "fastmap (pivot BFS only)": 22.897599963471293,
+    "lappe (sparse Lanczos)": 52.064500050619245,
+    "fastmap (pipeline code)": 2009.5768999308348,
+    "lappe (dense)": 3681.6358999349177,
+    "rwse (sparse)": 624.4799001142383
+   },
+   "10000": {
+    "n": 9999,
+    "m": 50193,
+    "fastmap (pivot BFS only)": 65.35460008308291,
+    "lappe (sparse Lanczos)": 254.97370003722608
+   }
+  }
+ }
+}

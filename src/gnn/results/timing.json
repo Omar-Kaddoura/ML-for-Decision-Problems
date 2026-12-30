@@ -1,0 +1,45 @@
+{
+ "er_dataset_ms_per_graph": {
+  "fastmap (pipeline code)": 0.5619630003347993,
+  "fastmap (pivot BFS only)": 2.7982958001084626,
+  "lappe": 0.05169939994812012,
+  "rwse": 0.028308000415563583,
+  "random": 0.0020861998200416565,
+  "graph_stats": 0.7830544002354145
+ },
+ "scaling_ms": {
+  "100": {
+   "n": 100,
+   "m": 488,
+   "fastmap (pivot BFS only)": 3.0543000902980566,
+   "lappe (sparse Lanczos)": 3.401600057259202,
+   "fastmap (pipeline code)": 1.7484999261796474,
+   "lappe (dense)": 0.7180999964475632,
+   "rwse (sparse)": 0.6657000631093979
+  },
+  "1000": {
+   "n": 1000,
+   "m": 4978,
+   "fastmap (pivot BFS only)": 7.394999964162707,
+   "lappe (sparse Lanczos)": 11.763900052756071,
+   "fastmap (pipeline code)": 217.67250006087124,
+   "lappe (dense)": 152.6406998746097,
+   "rwse (sparse)": 63.27960011549294
+  },
+  "3000": {
+   "n": 3000,
+   "m": 14940,
+   "fastmap (pivot BFS only)": 22.897599963471293,
+   "lappe (sparse Lanczos)": 52.064500050619245,
+   "fastmap (pipeline code)": 2009.5768999308348,
+   "lappe (dense)": 3681.6358999349177,
+   "rwse (sparse)": 624.4799001142383
+  },
+  "10000": {
+   "n": 9999,
+   "m": 50193,
+   "fastmap (pivot BFS only)": 65.35460008308291,
+   "lappe (sparse Lanczos)": 254.97370003722608
+  }
+ }
+}

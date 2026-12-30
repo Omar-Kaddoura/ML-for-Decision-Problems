@@ -1,0 +1,9 @@
+[gin cv] 560/3360 models, 86s, peak 2.2 GB
+[gin cv] 1120/3360 models, 171s, peak 2.2 GB
+[gin cv] 1680/3360 models, 256s, peak 2.2 GB
+[gin cv] 2240/3360 models, 414s, peak 3.7 GB
+[gin cv] 2800/3360 models, 573s, peak 3.7 GB
+[gin cv] 3360/3360 models, 731s, peak 3.7 GB
+[gin final] 560/1400 models, 238s, peak 3.7 GB
+[gin final] 1120/1400 models, 475s, peak 3.7 GB
+[gin final] 1400/1400 models, 542s, peak 3.7 GB
