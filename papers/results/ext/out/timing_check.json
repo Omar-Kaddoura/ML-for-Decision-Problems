@@ -1,18 +1,18 @@
 {
- "machine": "Intel64 Family 6 Model 143 Stepping 8, GenuineIntel",
- "fastmap_total_ms": 0.6925639975816011,
+ "machine": "arm",
+ "fastmap_total_ms": 0.24076668079942465,
  "deepwalk": {
-  "total_ms": 158.40027400292456,
-  "fit_ms": 56.80537200067192,
-  "no_threads_ms": 18.131087999790907,
-  "fit_ratio": 82.02183798036491,
-  "no_threads_ratio": 26.179657133642177
+  "total_ms": 19.754757499322295,
+  "fit_ms": 11.274006660096347,
+  "no_threads_ms": 9.06715917866677,
+  "fit_ratio": 46.82544371448297,
+  "no_threads_ratio": 37.659526428494246
  },
  "node2vec": {
-  "total_ms": 195.01797599717975,
-  "fit_ms": 56.50468199979514,
-  "no_threads_ms": 18.096892000176013,
-  "fit_ratio": 81.5876687166914,
-  "no_threads_ratio": 26.13028119187462
+  "total_ms": 31.332355001941323,
+  "fit_ms": 11.286444179713726,
+  "no_threads_ms": 9.032738320529461,
+  "fit_ratio": 46.877101691309676,
+  "no_threads_ratio": 37.516562883775265
  }
 }

@@ -2,67 +2,91 @@
 
 How this file works: one machine writes a task under **Current task**, commits and pushes. On the other machine, tell Claude: "Pull main, read HANDOFF.md and do the current task." When it is done, that Claude fills in **Result**, sets the status and commits. Keep only the current task here; git history has the old ones.
 
-- **Status:** DONE ON PC (2026-12-30), waiting for the user's decision on the paper edits
-- **Written:** 2026-12-30, on the laptop
+- **Status:** WAITING FOR PC
+- **Written:** 2026-12-31, on the laptop
 - **Run on:** the PC. Do not run these experiments on the laptop, it overheats.
 
-## Current task: fairness experiments for `papers/merged/main.tex`
+## Current task: follow-up study on suggestions 1 to 5
 
-Scripts are in `papers/results/ext`. The entry point is `run_dims.sh`; read its header first.
+These come from the professor. Suggestion 6 (theory) is postponed: do not work on it.
 
-### Context
-The paper compares FastMap with Node2Vec, DeepWalk and Graph2Vec for predicting NP-hard decision problems. These runs test whether that comparison is fair.
+1. A new representation that combines geometry and structure through a **learnable, permutation-invariant readout** of FastMap embeddings, instead of predefined summary statistics.
+2. Can the geometric representation distinguish graphs with **identical classical structural statistics but different optimal solutions**?
+3. **Generalization:** train on small graphs and test on much larger ones; train on one family and test on others.
+4. Can **one representation support several problems**, including problems not seen while it was trained?
+5. Compare with **modern GNNs and graph transformers**, not only traditional embeddings.
 
-- `exp_dims.py`: all embeddings at d = 8, 16, 32, 64, and four Graph2Vec training regimes that split the "leakage" effect into corpus size, seeing the test graphs, and fitted vs inferred vectors.
-- `exp_fair.py`: FastMap Shape without its 13 radius features (`fastmap_shape43`), and embedding seeds 43 and 44.
-- `exp_relabel.py`: random vertex renumbering, because FastMap breaks ties by vertex index.
-- `timing_walks.py`: skip-gram training time without the Python walk generation.
+Do the parts in the order A to E below. Each part ends with a short report and a local commit, so work is never lost and the user can stop after any part. After part A, and again after part C, show the user the results and ask whether to go on.
 
-### Run
-1. Use the project's Python environment. Laptop versions: numpy 2.4.6, scikit-learn 1.9.0, gensim 4.4.0, networkx 3.6.1, scipy 1.17.1. Report any difference.
-2. Generate the datasets with `make_data.py` (`erdos_renyi 1`, `barabasi_albert 1`, `watts_strogatz 1`), then run `check_data.py`. If it says the data is DIFFERENT, stop and tell the user. Do not edit the hashes.
-3. Quick test: `exp_dims.py erdos_renyi_s1 --smoke`. The final scripts were compiled but not test-run on the laptop, so fix any problem before going on.
-4. In the background: `PY=<python> N_JOBS=<physical cores minus 2> bash papers/results/ext/run_dims.sh`. Expect very roughly an hour. If it stops, start it again: `exp_dims.py` resumes, the other scripts restart. Lower `N_JOBS` if the machine runs hot. `timing_walks.py` must run with nothing else on the CPU.
+### What exists already
+- `papers/merged/main.tex`: the current paper, a comparison of embeddings. **Do not edit it.** This is a separate study. Its main numbers are in Tables 1 to 3.
+- `src/fastmap_graph_ml_pipeline.py`: generators, exact solvers, FastMap, Node2Vec, DeepWalk, Graph2Vec and the readouts. `fastmap_nn_b` is the paper's NN-Graph readout (27 hand-made features).
+- `papers/results/ext/lib.py`: splits, classifiers, `paired` (use its `ci_nb`, the Nadeau-Bengio interval).
+- `src/gnn/`: GIN and a GraphGPS-style transformer, for Erdős-Rényi graphs with at most 25 vertices (`NMAX = 25` in `data.py`). FastMap coordinates as node inputs lowered accuracy there by about 2 points through memorisation. Redrawing the coordinates during training removed the loss but gave no gain.
+- `src/gru_walk/`: a GRU on a nearest-neighbour walk. It depends on the order, and scored below the hand-made readouts.
+- Early generalization results (Dec 21, laptop only, FastMap + NN-Graph): 18-20 to 22-25 vertices costs 5 to 6 points; another family costs about 11 points on average (77 to 87% accuracy). GNNs were not tested in either.
 
-### Analyse
-Write `papers/results/ext/FAIRNESS.md`. Use `lib.acc_table`, `lib.overall` and `lib.paired` (report `ci_nb`, the Nadeau-Bengio corrected interval, and wins). Compare only runs from this PC. For each graph family, answer:
+Put code in `src/followup/`, and reports and small CSVs in `papers/followup/`. Do not name any folder `results` or `ml_*`: git ignores those.
 
-1. Accuracy of every embedding and readout at each d. Does any baseline overtake FastMap when it gets more dimensions? Show all dimensions; do not pick the best d by test accuracy.
-2. Graph2Vec at each d: `fresh_infer - ind_infer` (corpus size), `trans_infer - fresh_infer` (seeing the test graphs), `trans_fitted - trans_infer` (fitted vectors). How much of the paper's 3.4-point effect is really leakage?
-3. `fastmap_shape43` vs `fastmap_only`, `node2vec_pure` and `deepwalk_pure` at d = 8.
-4. FastMap vs Node2Vec and DeepWalk with NN-Graph (`nn_b`) for embedding seeds 42 (from `exp_dims`, d = 8), 43 and 44.
-5. Relabelled vs original accuracy (d = 8) for each embedding, and whether the ranking changes.
-6. Speedup of FastMap over skip-gram training alone (`fit_only_ms`), next to the full-time speedup.
+### Rules for every part
+- Write the plan of each part (models, grids, seeds, comparisons) at the top of its report **before** running it. Mark anything added later as exploratory.
+- Split by graph, never by instance. Choose hyperparameters on training graphs only, with the same grid size for every learned model. Test graphs are used once.
+- Use the ten published splits (seeds 42 to 51), several initialisations for learned models, and `ci_nb` for splits of one dataset. That interval does not apply to separate test sets such as larger graphs; there, bootstrap over test graphs and also report the spread over training runs.
+- Always show the floor that sees only `n`, `k` and `k/n`.
+- Show results per problem and family, not only averages. Vertex Cover and Independent Set are the same instances here (k becomes n-k), so count them as one piece of evidence.
+- Report results that hurt FastMap or the new readout as plainly as those that help. If the new readout does not beat GIN or NN-Graph, say so. Do not keep changing it until it wins.
+- The study compares embeddings, learned readouts and GNNs. Do not add graph statistics or raw shortest-path distances as competing methods. In part E, statistics are used only to build the matched pairs.
+- Do not overwrite existing data. `create_generated_dataset` **deletes every file in its target folder**, so always give it a new one.
+- Smoke-test every script on a tiny case first. Leave two physical cores free. Make long runs resumable.
 
-End with a list of every claim in `papers/merged/main.tex` that the results support, weaken or contradict, with line numbers.
+### Part A. Data and exact labels for larger graphs
+1. The pipeline's solvers are too slow for this. Write an exact solver with `scipy.optimize.milp` (HiGHS, `mip_rel_gap=0`), one thread per solve: maximum independent set (vertex cover is n minus it), minimum dominating set, and maximum clique (`networkx.find_cliques`, or independent set on the complement for dense graphs).
+2. **Check it** against the pipeline's solvers on all 1,500 existing graphs. They must agree on every one.
+3. A label counts only if the solver proves optimality. Never use a time-limited solution as an optimum. If a setting has more than 1% unsolved graphs, drop the whole setting: removing only the hard graphs would bias the test.
+4. A laptop pilot (one graph each, one thread) for orientation: Barabási-Albert (m=3) and Watts-Strogatz (degree 4) with 200 vertices solve in under 0.4 s. Erdős-Rényi with p = 0.2 or 0.5 takes up to 3.3 s at 100 vertices and does not finish in 8 s at 200. Other settings were not tried, so run a small pilot for each first.
+5. Generate, with the parameter choices of the paper: 500 graphs per size for n = 50 and 100 in all three families, and n = 200 for Barabási-Albert and Watts-Strogatz. Go to 500 vertices for these two if the pilot allows it. Use new dataset seeds, and save the optimum of every graph.
+6. Keep k in opt-2, ..., opt+2, so the 60% majority class stays. This range is relatively narrower on large graphs, where the optimum can be near 100. So also predict `opt/n` directly and report its error.
 
-### Rules
-- Report results that hurt FastMap as plainly as those that help it.
-- Do not edit the paper yet. The user decides after seeing the results.
-- Scope of the paper is comparing embeddings with each other. Do not add non-embedding methods to it.
-- `papers/results` is git-ignored. Commit `FAIRNESS.md`, the new CSVs (`out/dims_*`, `out/fair_*`, `out/relabel_*`) and `out/timing_walks.json` with `git add -f`. Do not commit `data/` or logs.
-- Ask the user before pushing.
+### Part B. Generalization with the existing methods (suggestions 3 and 5)
+Methods: FastMap, Node2Vec and DeepWalk with NN-Graph, inductive Graph2Vec, GIN, and the transformer. GIN and the transformer without an encoding and with RWSE. d = 8.
+1. Extend `src/gnn` to the other two families and to larger graphs. First reproduce the published Erdős-Rényi result (plain GIN 94.2%) as a check. Use smaller batches for large graphs, since attention is dense.
+2. In-family accuracy of the GNNs on Barabási-Albert and Watts-Strogatz graphs, which is missing so far.
+3. **Size:** train on the existing 18-25 vertex graphs, test on 50, 100, 200 and more, same family. Reference: the same method trained and tested at the large size, with the same number of training graphs.
+4. **Family:** all six train/test pairs at 18-25 vertices, against the in-family result. Also train on two families and test on the third.
+5. Sum pooling and raw `n` and `k` may extrapolate badly. Run every method with raw inputs and with size-normalised inputs (`k/n`, mean pooling), fixed in advance, and report both.
+
+Question to answer: does FastMap lose less than the learned embeddings and the GNNs when size or family changes?
+
+### Part C. Learnable readout of FastMap (suggestion 1)
+1. Input of a graph: FastMap coordinates X (n x 8) and the edges. For each ordered vertex pair (v, u), build a token from the embedded distance, the per-axis absolute differences, and whether (v, u) is an edge. A shared MLP maps tokens to vectors, pooling over u gives one vector per vertex, a second MLP and pooling over v give the graph vector z. Then n, k, k/n and an MLP head. This is invariant to vertex order and needs no predefined statistics.
+2. One variant with attention pooling (Set Transformer style). No further architectures unless marked exploratory.
+3. Test the invariance numerically: permuting the rows of X and the adjacency matrix together must not change the output. Separately measure how much the output changes when FastMap itself is rerun with another start vertex or numbering, since the coordinates are not unique.
+4. Redraw the coordinates during training to prevent the memorisation seen before. Report training and test accuracy with and without this.
+5. Ablations, which decide whether geometry matters: coordinates only (no edges); edges only (no coordinates); coordinates shuffled among vertices.
+6. Use the same readout on Node2Vec and DeepWalk coordinates, redrawn in the same way, so that a gain is not credited to FastMap wrongly.
+7. Compare with NN-Graph, GIN and the transformer: in-family on all three families, and on the size and family shifts of part B.
+
+Be precise in the report: with edges as input, this model is close to a one-layer GNN with geometric pair features. The claim to test is whether FastMap's geometry adds anything over "edges only" and over GIN.
+
+### Part D. One representation for several problems (suggestion 4)
+1. Train one shared encoder with one head per problem. Compare with separate models per problem.
+2. **Unseen problem:** train the encoder on the other problems, freeze it, and train only a new head on the held-out problem. Do not hold out Vertex Cover while training on Independent Set or the reverse: they are the same question. The valid groups are {Vertex Cover, Independent Set}, {Dominating Set} and {Clique}.
+3. Compare with: a random frozen encoder, an encoder trained from scratch on the held-out problem, and FastMap + NN-Graph, which never sees any problem. Vary the number of labelled graphs for the new head (for example 25, 50, 100, all).
+4. Run it for the part C readout and for GIN. If time allows, add a new held-out problem with an exact ILP, such as maximum cut or minimum feedback vertex set.
+
+### Part E. Same statistics, different optimum (suggestion 2)
+1. Build pairs of graphs that agree **exactly** on n, number of edges, degree sequence, number of triangles, average clustering, diameter and number of components, but differ in the optimum of the problem. Start from existing graphs and use degree-preserving edge swaps, keeping a swap sequence only if all statistics match. Check every pair by direct computation, and check that the two graphs are not isomorphic.
+2. Add a second, harder set of pairs that the 1-WL colour refinement test cannot tell apart, such as random regular graphs with equal n and degree. A plain GIN without encodings must be at chance there, which is a useful check of the code.
+3. Task: which graph of a pair has the larger optimum? Chance is 50%. Split by source graph, so that no graph or its relatives occur in both training and test. Randomise the order within pairs, so that "original or swapped" gives nothing away. Report how many pairs were found per problem, family and optimum gap.
+4. Methods: FastMap + NN-Graph, the part C readout, the same readouts on Node2Vec and DeepWalk coordinates, Graph2Vec, GIN, GIN with RWSE, and the transformer.
+5. Controls: shuffled FastMap coordinates, and pairs made of a graph and a renumbered copy of itself. FastMap may give different coordinates for those, so this measures how much of a "difference" is only noise.
+
+### Final report
+Write `papers/followup/REPORT.md`: one page of plain answers to suggestions 1 to 5 first (yes, no or unclear, with the main number for each), then the tables, then problems and limits. Say which suggestion is strong enough to carry a second paper. Fill in **Result** below with a short version, set the status, and commit. **Ask the user before pushing.** Then run `graphify update .` as `CLAUDE.md` asks.
 
 ## Result
-Everything ran. Full report with the claim list: `papers/results/ext/FAIRNESS.md`. The paper was not edited.
+(empty, to be filled in on the PC)
 
-- **Holds:** FastMap is level with Node2Vec on Erdős-Rényi graphs at every d and over three seeds. At equal d it is never more than 1.2 points behind the best learned embedding on any family.
-- **Does not hold:** "level with Node2Vec" on Watts-Strogatz graphs and "never significantly behind DeepWalk". Over three seeds FastMap is 0.64 ±0.36 and 0.50 ±0.33 behind there.
-- **Barabási-Albert with Shape:** FastMap's 1.3-point lead over Node2Vec comes from its 13 radius features. With equal features they tie.
-- **Graph2Vec leakage:** 3.0 of 3.4 points on Erdős-Rényi graphs are real leakage; about half on Barabási-Albert graphs.
-- **DeepWalk on Erdős-Rényi graphs:** the lead is 0.49 ±0.26 over three seeds, and not significant for seeds 43 and 44 or at d >= 16.
-- **Vertex numbering:** no sign that FastMap profits from it.
-
-**Problems:**
-- `check_data.py` passed and no script needed a fix. Library versions differ from the laptop (numpy 2.5.5, scikit-learn 1.10.0, networkx 3.7, scipy 1.18.1), but the paper's accuracies reproduce to within 0.07 points, except transductive Graph2Vec (up to 0.5), which is fitted per split here.
-- The timing on this PC is inflated by gensim's overhead. Do not put it in the paper. `timing_check.py` (new) measures the bare training kernel: 26 times FastMap's cost. **Still to do on the laptop:** run `timing_walks.py` and `timing_check.py` there with nothing else running, one to two minutes in total. This is light and uses one core.
-- Also new: `analyze_fair.py` (makes the tables) and `out/tables.md` (its output).
-
-## After this, on the laptop
-1. Check the PC's numbers and give a final verdict on whether the paper is ready to submit.
-2. Paper edits still open, waiting for the user's go-ahead:
-   - Soften "ahead of DeepWalk" on Erdős-Rényi graphs: the lead is not significant on two further ER datasets.
-   - Add those two ER datasets, and the shuffled-coordinates control for Barabási-Albert and Watts-Strogatz graphs.
-   - Replace the Graph2Vec caveats (8 dimensions, leakage) with the new results.
-   - State exact solver times (0.1 to 0.3 ms per graph at this size).
-3. Next experiment to consider: larger graphs, where exact solvers are slow. This is the paper's main gap.
+## Notes
+- The fairness task is finished and is now in the paper. `papers/results/ext/FAIRNESS.md` has the full report; its line numbers refer to the paper before these edits. `timing_walks.json` and `timing_check.json` now hold the laptop's times, which the paper uses. The PC's times, quoted in section 6 of that report, are in the files ending in `_pc.json`.
+- Waiting for the professor: the venue (the paper has 16 pages), and whether this study belongs in the current paper or in a second one.
