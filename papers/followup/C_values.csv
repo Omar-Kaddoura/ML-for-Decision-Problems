@@ -1,0 +1,1889 @@
+task,inputs,setting,train,test,method,mean,halfwidth,IS,DS,Clique
+decision,raw,in-family,er,er,"floor (n, k, k/n)",74.41,1.34,68.62,81.08,73.54
+decision,raw,in-family,er,er,FastMap + NN-Graph,93.16,0.81,92.17,95.13,92.19
+decision,raw,in-family,er,er,Node2Vec + NN-Graph,93.42,0.71,92.00,95.39,92.86
+decision,raw,in-family,er,er,DeepWalk + NN-Graph,92.91,0.86,91.16,94.91,92.65
+decision,raw,in-family,er,er,Graph2Vec,90.32,3.04,86.04,94.04,90.88
+decision,raw,in-family,er,er,GIN,94.49,0.92,93.56,96.29,93.61
+decision,raw,in-family,er,er,GIN + RWSE,94.88,0.96,94.32,96.27,94.03
+decision,raw,in-family,er,er,transformer,94.45,0.81,93.36,96.02,93.98
+decision,raw,in-family,er,er,transformer + RWSE,94.74,0.97,94.25,95.93,94.04
+decision,raw,in-family,er,er,readout FastMap,93.82,0.83,92.53,94.92,94.01
+decision,raw,in-family,er,er,readout edges only,93.58,0.78,92.32,95.14,93.29
+decision,raw,in-family,er,er,readout Node2Vec,93.93,0.70,92.77,95.26,93.77
+decision,raw,in-family,er,er,readout DeepWalk,93.66,0.87,92.36,94.82,93.80
+decision,raw,in-family,ba,ba,"floor (n, k, k/n)",84.62,0.42,76.78,86.74,90.35
+decision,raw,in-family,ba,ba,FastMap + NN-Graph,91.55,0.77,85.83,92.28,96.53
+decision,raw,in-family,ba,ba,Node2Vec + NN-Graph,92.30,0.55,87.47,92.67,96.78
+decision,raw,in-family,ba,ba,DeepWalk + NN-Graph,91.22,0.85,85.01,92.32,96.34
+decision,raw,in-family,ba,ba,Graph2Vec,91.05,0.97,84.30,92.24,96.61
+decision,raw,in-family,ba,ba,GIN,95.78,0.79,95.24,94.67,97.43
+decision,raw,in-family,ba,ba,GIN + RWSE,96.13,0.60,96.40,94.63,97.35
+decision,raw,in-family,ba,ba,transformer,96.21,0.40,95.98,94.97,97.68
+decision,raw,in-family,ba,ba,transformer + RWSE,96.29,0.62,96.55,94.73,97.58
+decision,raw,in-family,ba,ba,readout FastMap,93.61,0.49,89.81,93.75,97.26
+decision,raw,in-family,ba,ba,readout edges only,93.10,0.37,88.89,93.40,97.01
+decision,raw,in-family,ba,ba,readout Node2Vec,93.80,0.41,90.58,93.62,97.19
+decision,raw,in-family,ba,ba,readout DeepWalk,93.59,0.41,90.06,93.54,97.16
+decision,raw,in-family,ws,ws,"floor (n, k, k/n)",86.74,1.32,82.93,87.90,89.37
+decision,raw,in-family,ws,ws,FastMap + NN-Graph,94.97,0.47,92.07,96.27,96.57
+decision,raw,in-family,ws,ws,Node2Vec + NN-Graph,95.17,0.50,93.04,95.94,96.52
+decision,raw,in-family,ws,ws,DeepWalk + NN-Graph,95.28,0.43,93.32,95.88,96.64
+decision,raw,in-family,ws,ws,Graph2Vec,94.93,0.63,92.58,95.54,96.68
+decision,raw,in-family,ws,ws,GIN,95.81,0.47,94.20,96.70,96.53
+decision,raw,in-family,ws,ws,GIN + RWSE,96.38,0.46,95.68,96.57,96.88
+decision,raw,in-family,ws,ws,transformer,95.78,0.39,94.31,96.53,96.49
+decision,raw,in-family,ws,ws,transformer + RWSE,96.21,0.43,95.45,96.26,96.91
+decision,raw,in-family,ws,ws,readout FastMap,95.73,0.47,93.95,96.64,96.59
+decision,raw,in-family,ws,ws,readout edges only,95.58,0.34,93.60,96.49,96.65
+decision,raw,in-family,ws,ws,readout Node2Vec,95.94,0.51,94.25,96.88,96.69
+decision,raw,in-family,ws,ws,readout DeepWalk,95.75,0.37,94.23,96.44,96.57
+decision,raw,family,er,ba,"floor (n, k, k/n)",71.75,2.26,49.77,82.70,82.78
+decision,raw,family loss,er,ba,"floor (n, k, k/n)",12.87,2.04,27.01,4.04,7.58
+decision,raw,family,er,ba,FastMap + NN-Graph,83.60,1.63,75.37,85.37,90.07
+decision,raw,family loss,er,ba,FastMap + NN-Graph,7.94,1.15,10.46,6.91,6.46
+decision,raw,family,er,ba,Node2Vec + NN-Graph,84.07,1.71,74.45,87.48,90.28
+decision,raw,family loss,er,ba,Node2Vec + NN-Graph,8.23,1.57,13.02,5.19,6.50
+decision,raw,family,er,ba,DeepWalk + NN-Graph,83.28,1.52,72.13,87.44,90.28
+decision,raw,family loss,er,ba,DeepWalk + NN-Graph,7.94,1.53,12.87,4.87,6.06
+decision,raw,family,er,ba,Graph2Vec,82.49,2.96,63.85,92.72,90.90
+decision,raw,family loss,er,ba,Graph2Vec,8.56,3.20,20.45,-0.47,5.71
+decision,raw,family,er,ba,GIN,93.27,1.23,91.49,93.71,94.60
+decision,raw,family loss,er,ba,GIN,2.51,1.29,3.75,0.95,2.84
+decision,raw,family,er,ba,GIN + RWSE,91.89,1.35,90.89,92.52,92.26
+decision,raw,family loss,er,ba,GIN + RWSE,4.24,1.71,5.51,2.11,5.09
+decision,raw,family,er,ba,transformer,89.36,3.25,85.89,91.06,91.12
+decision,raw,family loss,er,ba,transformer,6.85,3.21,10.09,3.90,6.56
+decision,raw,family,er,ba,transformer + RWSE,91.61,1.97,89.63,90.53,94.66
+decision,raw,family loss,er,ba,transformer + RWSE,4.68,1.68,6.93,4.21,2.91
+decision,raw,family,er,ba,readout FastMap,86.89,2.37,76.08,90.66,93.92
+decision,raw,family loss,er,ba,readout FastMap,6.72,2.24,13.73,3.09,3.35
+decision,raw,family,er,ba,readout edges only,84.79,1.49,74.86,83.01,96.49
+decision,raw,family loss,er,ba,readout edges only,8.31,1.45,14.03,10.40,0.51
+decision,raw,family,er,ba,readout Node2Vec,88.11,1.92,84.76,87.28,92.28
+decision,raw,family loss,er,ba,readout Node2Vec,5.69,1.88,5.83,6.33,4.91
+decision,raw,family,er,ba,readout DeepWalk,86.27,1.76,79.30,85.54,93.97
+decision,raw,family loss,er,ba,readout DeepWalk,7.32,1.58,10.77,8.00,3.20
+decision,raw,family,er,ws,"floor (n, k, k/n)",74.53,3.72,65.94,77.26,80.38
+decision,raw,family loss,er,ws,"floor (n, k, k/n)",12.21,3.37,16.99,10.64,8.99
+decision,raw,family,er,ws,FastMap + NN-Graph,89.55,1.01,82.99,92.15,93.52
+decision,raw,family loss,er,ws,FastMap + NN-Graph,5.42,1.11,9.08,4.12,3.05
+decision,raw,family,er,ws,Node2Vec + NN-Graph,88.57,0.96,84.61,91.44,89.67
+decision,raw,family loss,er,ws,Node2Vec + NN-Graph,6.59,1.24,8.44,4.50,6.85
+decision,raw,family,er,ws,DeepWalk + NN-Graph,85.92,1.15,82.97,89.61,85.16
+decision,raw,family loss,er,ws,DeepWalk + NN-Graph,9.37,1.35,10.35,6.27,11.48
+decision,raw,family,er,ws,Graph2Vec,90.40,1.93,81.30,94.45,95.45
+decision,raw,family loss,er,ws,Graph2Vec,4.53,2.07,11.28,1.09,1.22
+decision,raw,family,er,ws,GIN,92.23,1.58,86.80,94.49,95.41
+decision,raw,family loss,er,ws,GIN,3.58,1.35,7.40,2.21,1.12
+decision,raw,family,er,ws,GIN + RWSE,90.26,2.66,88.37,87.90,94.53
+decision,raw,family loss,er,ws,GIN + RWSE,6.11,2.80,7.31,8.67,2.35
+decision,raw,family,er,ws,transformer,92.08,2.36,89.41,93.26,93.58
+decision,raw,family loss,er,ws,transformer,3.69,2.51,4.89,3.27,2.91
+decision,raw,family,er,ws,transformer + RWSE,90.61,3.17,89.21,91.84,90.78
+decision,raw,family loss,er,ws,transformer + RWSE,5.60,2.96,6.25,4.42,6.13
+decision,raw,family,er,ws,readout FastMap,88.37,1.45,78.78,90.89,95.44
+decision,raw,family loss,er,ws,readout FastMap,7.36,1.61,15.17,5.75,1.15
+decision,raw,family,er,ws,readout edges only,89.94,1.10,79.19,94.32,96.32
+decision,raw,family loss,er,ws,readout edges only,5.64,1.10,14.41,2.17,0.34
+decision,raw,family,er,ws,readout Node2Vec,87.65,1.08,80.26,88.37,94.31
+decision,raw,family loss,er,ws,readout Node2Vec,8.29,1.24,13.99,8.51,2.38
+decision,raw,family,er,ws,readout DeepWalk,87.89,2.22,78.92,90.67,94.10
+decision,raw,family loss,er,ws,readout DeepWalk,7.85,2.09,15.31,5.77,2.47
+decision,raw,family,ba,er,"floor (n, k, k/n)",72.65,0.88,67.02,77.42,73.53
+decision,raw,family loss,ba,er,"floor (n, k, k/n)",1.76,1.76,1.60,3.66,0.01
+decision,raw,family,ba,er,FastMap + NN-Graph,85.34,3.41,79.26,86.08,90.67
+decision,raw,family loss,ba,er,FastMap + NN-Graph,7.83,3.26,12.91,9.04,1.53
+decision,raw,family,ba,er,Node2Vec + NN-Graph,90.13,1.13,86.38,92.44,91.56
+decision,raw,family loss,ba,er,Node2Vec + NN-Graph,3.29,1.36,5.62,2.96,1.30
+decision,raw,family,ba,er,DeepWalk + NN-Graph,89.07,0.67,84.97,91.71,90.52
+decision,raw,family loss,ba,er,DeepWalk + NN-Graph,3.84,0.88,6.19,3.20,2.13
+decision,raw,family,ba,er,Graph2Vec,76.05,1.12,69.22,83.79,75.13
+decision,raw,family loss,ba,er,Graph2Vec,14.27,3.28,16.81,10.24,15.76
+decision,raw,family,ba,er,GIN,77.06,1.76,76.71,78.67,75.82
+decision,raw,family loss,ba,er,GIN,17.42,2.42,16.85,17.63,17.79
+decision,raw,family,ba,er,GIN + RWSE,79.27,3.51,76.00,82.06,79.75
+decision,raw,family loss,ba,er,GIN + RWSE,15.61,3.54,18.32,14.21,14.29
+decision,raw,family,ba,er,transformer,78.11,3.35,77.69,79.55,77.09
+decision,raw,family loss,ba,er,transformer,16.34,3.50,15.67,16.47,16.89
+decision,raw,family,ba,er,transformer + RWSE,81.55,4.30,78.41,83.96,82.29
+decision,raw,family loss,ba,er,transformer + RWSE,13.19,4.59,15.84,11.97,11.75
+decision,raw,family,ba,er,readout FastMap,84.68,1.61,75.50,87.34,91.20
+decision,raw,family loss,ba,er,readout FastMap,9.14,1.61,17.03,7.58,2.81
+decision,raw,family,ba,er,readout edges only,81.01,1.80,73.10,78.78,91.15
+decision,raw,family loss,ba,er,readout edges only,12.57,1.98,19.21,16.35,2.14
+decision,raw,family,ba,er,readout Node2Vec,84.56,2.05,83.66,82.20,87.83
+decision,raw,family loss,ba,er,readout Node2Vec,9.37,2.25,9.11,13.06,5.94
+decision,raw,family,ba,er,readout DeepWalk,83.86,1.76,79.23,80.71,91.65
+decision,raw,family loss,ba,er,readout DeepWalk,9.79,1.90,13.13,14.11,2.15
+decision,raw,family,ba,ws,"floor (n, k, k/n)",80.93,0.83,67.21,86.02,89.54
+decision,raw,family loss,ba,ws,"floor (n, k, k/n)",5.81,1.55,15.72,1.88,-0.17
+decision,raw,family,ba,ws,FastMap + NN-Graph,87.29,1.43,73.19,92.44,96.25
+decision,raw,family loss,ba,ws,FastMap + NN-Graph,7.68,1.35,18.88,3.83,0.32
+decision,raw,family,ba,ws,Node2Vec + NN-Graph,91.03,0.96,86.91,90.38,95.79
+decision,raw,family loss,ba,ws,Node2Vec + NN-Graph,4.14,1.20,6.13,5.56,0.73
+decision,raw,family,ba,ws,DeepWalk + NN-Graph,89.21,1.57,82.32,92.80,92.51
+decision,raw,family loss,ba,ws,DeepWalk + NN-Graph,6.07,1.65,11.01,3.08,4.13
+decision,raw,family,ba,ws,Graph2Vec,83.28,1.15,70.72,88.39,90.74
+decision,raw,family loss,ba,ws,Graph2Vec,11.65,1.57,21.87,7.15,5.94
+decision,raw,family,ba,ws,GIN,88.07,2.15,83.21,90.61,90.38
+decision,raw,family loss,ba,ws,GIN,7.74,2.06,10.99,6.09,6.15
+decision,raw,family,ba,ws,GIN + RWSE,88.58,1.95,84.12,89.50,92.11
+decision,raw,family loss,ba,ws,GIN + RWSE,7.80,2.02,11.56,7.07,4.76
+decision,raw,family,ba,ws,transformer,90.16,2.66,88.09,90.44,91.94
+decision,raw,family loss,ba,ws,transformer,5.62,2.39,6.22,6.09,4.55
+decision,raw,family,ba,ws,transformer + RWSE,90.69,1.30,87.92,92.33,91.83
+decision,raw,family loss,ba,ws,transformer + RWSE,5.52,1.42,7.54,3.93,5.08
+decision,raw,family,ba,ws,readout FastMap,90.74,1.40,84.47,93.28,94.46
+decision,raw,family loss,ba,ws,readout FastMap,4.99,1.50,9.48,3.36,2.13
+decision,raw,family,ba,ws,readout edges only,89.09,2.68,82.28,88.54,96.45
+decision,raw,family loss,ba,ws,readout edges only,6.50,2.62,11.33,7.96,0.21
+decision,raw,family,ba,ws,readout Node2Vec,87.30,1.92,77.44,90.27,94.20
+decision,raw,family loss,ba,ws,readout Node2Vec,8.64,1.88,16.81,6.60,2.49
+decision,raw,family,ba,ws,readout DeepWalk,87.64,1.76,77.33,89.85,95.75
+decision,raw,family loss,ba,ws,readout DeepWalk,8.10,1.72,16.90,6.59,0.83
+decision,raw,family,ws,er,"floor (n, k, k/n)",70.14,3.34,68.19,71.66,70.56
+decision,raw,family loss,ws,er,"floor (n, k, k/n)",4.27,3.53,0.42,9.42,2.98
+decision,raw,family,ws,er,FastMap + NN-Graph,80.64,8.94,78.25,86.90,76.78
+decision,raw,family loss,ws,er,FastMap + NN-Graph,12.52,8.87,13.92,8.23,15.42
+decision,raw,family,ws,er,Node2Vec + NN-Graph,85.83,6.15,87.20,92.19,78.11
+decision,raw,family loss,ws,er,Node2Vec + NN-Graph,7.58,5.62,4.80,3.20,14.75
+decision,raw,family,ws,er,DeepWalk + NN-Graph,86.83,1.18,87.24,93.07,80.19
+decision,raw,family loss,ws,er,DeepWalk + NN-Graph,6.08,1.04,3.93,1.84,12.46
+decision,raw,family,ws,er,Graph2Vec,75.59,1.69,72.46,78.55,75.77
+decision,raw,family loss,ws,er,Graph2Vec,14.73,3.68,13.58,15.49,15.12
+decision,raw,family,ws,er,GIN,73.06,3.92,72.17,74.17,72.82
+decision,raw,family loss,ws,er,GIN,21.43,4.17,21.39,22.12,20.78
+decision,raw,family,ws,er,GIN + RWSE,75.58,3.83,73.86,79.87,73.00
+decision,raw,family loss,ws,er,GIN + RWSE,19.30,4.00,20.46,16.40,21.03
+decision,raw,family,ws,er,transformer,76.68,3.66,73.41,79.11,77.51
+decision,raw,family loss,ws,er,transformer,17.78,3.16,19.95,16.91,16.47
+decision,raw,family,ws,er,transformer + RWSE,77.99,2.62,74.97,79.39,79.60
+decision,raw,family loss,ws,er,transformer + RWSE,16.76,3.20,19.29,16.53,14.44
+decision,raw,family,ws,er,readout FastMap,82.06,3.75,80.16,79.26,86.78
+decision,raw,family loss,ws,er,readout FastMap,11.75,3.92,12.37,15.66,7.24
+decision,raw,family,ws,er,readout edges only,80.28,2.68,72.30,92.49,76.05
+decision,raw,family loss,ws,er,readout edges only,13.30,2.33,20.01,2.65,17.24
+decision,raw,family,ws,er,readout Node2Vec,86.01,3.57,84.19,85.66,88.18
+decision,raw,family loss,ws,er,readout Node2Vec,7.92,3.97,8.58,9.60,5.59
+decision,raw,family,ws,er,readout DeepWalk,83.27,4.01,79.60,81.89,88.32
+decision,raw,family loss,ws,er,readout DeepWalk,10.39,4.22,12.76,12.93,5.47
+decision,raw,family,ws,ba,"floor (n, k, k/n)",76.86,1.76,58.97,83.32,88.29
+decision,raw,family loss,ws,ba,"floor (n, k, k/n)",7.76,2.11,17.81,3.42,2.06
+decision,raw,family,ws,ba,FastMap + NN-Graph,80.62,1.29,60.81,88.10,92.95
+decision,raw,family loss,ws,ba,FastMap + NN-Graph,10.93,1.22,25.02,4.18,3.59
+decision,raw,family,ws,ba,Node2Vec + NN-Graph,83.24,1.72,72.27,88.13,89.31
+decision,raw,family loss,ws,ba,Node2Vec + NN-Graph,9.07,1.57,15.20,4.53,7.47
+decision,raw,family,ws,ba,DeepWalk + NN-Graph,82.27,1.16,64.33,89.07,93.43
+decision,raw,family loss,ws,ba,DeepWalk + NN-Graph,8.95,1.18,20.68,3.25,2.91
+decision,raw,family,ws,ba,Graph2Vec,83.35,3.71,69.26,86.10,94.69
+decision,raw,family loss,ws,ba,Graph2Vec,7.70,3.37,15.04,6.15,1.92
+decision,raw,family,ws,ba,GIN,82.87,7.10,80.64,85.12,82.86
+decision,raw,family loss,ws,ba,GIN,12.91,7.36,14.60,9.55,14.57
+decision,raw,family,ws,ba,GIN + RWSE,87.43,5.25,89.17,90.85,82.28
+decision,raw,family loss,ws,ba,GIN + RWSE,8.69,5.54,7.23,3.78,15.07
+decision,raw,family,ws,ba,transformer,86.81,3.36,84.68,86.80,88.96
+decision,raw,family loss,ws,ba,transformer,9.39,3.37,11.30,8.16,8.72
+decision,raw,family,ws,ba,transformer + RWSE,88.00,2.34,87.60,89.21,87.20
+decision,raw,family loss,ws,ba,transformer + RWSE,8.29,2.17,8.96,5.52,10.38
+decision,raw,family,ws,ba,readout FastMap,90.90,1.13,86.03,92.25,94.40
+decision,raw,family loss,ws,ba,readout FastMap,2.71,1.11,3.78,1.49,2.86
+decision,raw,family,ws,ba,readout edges only,87.24,2.18,87.33,85.18,89.20
+decision,raw,family loss,ws,ba,readout edges only,5.86,2.19,1.56,8.22,7.81
+decision,raw,family,ws,ba,readout Node2Vec,91.51,1.76,87.83,92.25,94.45
+decision,raw,family loss,ws,ba,readout Node2Vec,2.29,1.58,2.75,1.37,2.74
+decision,raw,family,ws,ba,readout DeepWalk,90.54,1.60,85.54,90.86,95.21
+decision,raw,family loss,ws,ba,readout DeepWalk,3.05,1.36,4.53,2.67,1.96
+decision,raw,two families,er+ba,ws,"floor (n, k, k/n)",79.48,1.62,67.52,81.43,89.50
+decision,raw,two families,er+ba,ws,FastMap + NN-Graph,88.48,0.83,79.66,91.88,93.92
+decision,raw,two families,er+ba,ws,Node2Vec + NN-Graph,90.21,1.58,90.06,88.05,92.53
+decision,raw,two families,er+ba,ws,DeepWalk + NN-Graph,86.89,1.19,84.00,88.53,88.15
+decision,raw,two families,er+ba,ws,Graph2Vec,88.24,3.10,75.47,95.32,93.94
+decision,raw,two families,er+ba,ws,GIN,91.41,1.66,85.58,93.43,95.21
+decision,raw,two families,er+ba,ws,GIN + RWSE,90.80,4.28,88.52,88.44,95.43
+decision,raw,two families,er+ba,ws,transformer,92.16,2.52,87.62,95.01,93.86
+decision,raw,two families,er+ba,ws,transformer + RWSE,91.49,7.03,90.82,89.32,94.34
+decision,raw,two families,er+ws,ba,"floor (n, k, k/n)",78.63,2.32,60.12,85.79,89.96
+decision,raw,two families,er+ws,ba,FastMap + NN-Graph,81.79,2.29,68.63,86.04,90.69
+decision,raw,two families,er+ws,ba,Node2Vec + NN-Graph,83.90,3.18,73.67,86.30,91.73
+decision,raw,two families,er+ws,ba,DeepWalk + NN-Graph,81.90,1.78,67.59,86.84,91.27
+decision,raw,two families,er+ws,ba,Graph2Vec,83.81,4.24,66.50,90.74,94.21
+decision,raw,two families,er+ws,ba,GIN,93.30,2.16,91.25,93.79,94.84
+decision,raw,two families,er+ws,ba,GIN + RWSE,91.93,1.27,90.76,92.53,92.49
+decision,raw,two families,er+ws,ba,transformer,90.90,4.72,90.04,91.60,91.05
+decision,raw,two families,er+ws,ba,transformer + RWSE,89.88,1.40,87.35,90.50,91.78
+decision,raw,two families,ba+ws,er,"floor (n, k, k/n)",71.21,1.48,67.22,74.04,72.36
+decision,raw,two families,ba+ws,er,FastMap + NN-Graph,82.84,6.80,76.34,85.84,86.33
+decision,raw,two families,ba+ws,er,Node2Vec + NN-Graph,86.87,2.22,83.52,86.93,90.16
+decision,raw,two families,ba+ws,er,DeepWalk + NN-Graph,87.12,1.50,84.70,88.56,88.10
+decision,raw,two families,ba+ws,er,Graph2Vec,75.52,1.72,69.89,82.11,74.55
+decision,raw,two families,ba+ws,er,GIN,77.10,5.69,77.49,77.94,75.89
+decision,raw,two families,ba+ws,er,GIN + RWSE,79.74,5.97,77.19,84.02,78.01
+decision,raw,two families,ba+ws,er,transformer,81.64,4.90,79.74,84.31,80.86
+decision,raw,two families,ba+ws,er,transformer + RWSE,83.43,3.94,81.87,84.69,83.73
+decision,raw,size,er,erdos_renyi_50,"floor (n, k, k/n)",57.58,0.24,49.62,64.47,58.64
+decision,raw,size loss,er,erdos_renyi_50,"floor (n, k, k/n)",13.02,15.50,12.95,22.38,3.73
+decision,raw,size,er,erdos_renyi_50,FastMap + NN-Graph,67.69,0.32,46.37,77.20,79.49
+decision,raw,size loss,er,erdos_renyi_50,FastMap + NN-Graph,25.08,20.22,41.07,22.04,12.15
+decision,raw,size,er,erdos_renyi_50,Node2Vec + NN-Graph,72.61,0.33,58.65,83.26,75.90
+decision,raw,size loss,er,erdos_renyi_50,Node2Vec + NN-Graph,20.61,8.18,33.65,14.64,13.53
+decision,raw,size,er,erdos_renyi_50,DeepWalk + NN-Graph,71.95,0.43,75.39,66.65,73.82
+decision,raw,size loss,er,erdos_renyi_50,DeepWalk + NN-Graph,20.39,18.84,16.19,30.62,14.35
+decision,raw,size,er,erdos_renyi_50,Graph2Vec,58.75,0.30,53.09,64.49,58.68
+decision,raw,size loss,er,erdos_renyi_50,Graph2Vec,34.59,9.36,37.33,35.18,31.25
+decision,raw,size,er,erdos_renyi_50,GIN,60.25,0.71,60.96,56.69,63.09
+decision,raw,size loss,er,erdos_renyi_50,GIN,34.36,7.53,32.11,42.63,28.35
+decision,raw,size,er,erdos_renyi_50,GIN + RWSE,57.81,0.34,61.24,49.68,62.51
+decision,raw,size loss,er,erdos_renyi_50,GIN + RWSE,35.17,11.99,26.64,47.02,31.85
+decision,raw,size,er,erdos_renyi_50,transformer,63.30,0.48,59.27,65.37,65.27
+decision,raw,size loss,er,erdos_renyi_50,transformer,30.79,8.83,31.35,33.71,27.29
+decision,raw,size,er,erdos_renyi_50,transformer + RWSE,59.42,0.29,53.78,60.25,64.21
+decision,raw,size loss,er,erdos_renyi_50,transformer + RWSE,35.54,11.18,39.17,38.56,28.88
+decision,raw,size,er,erdos_renyi_50,readout FastMap,68.28,0.25,47.28,87.90,69.65
+decision,raw,size loss,er,erdos_renyi_50,readout FastMap,24.22,8.12,43.74,9.62,19.29
+decision,raw,size,er,erdos_renyi_50,readout edges only,64.83,0.18,52.51,74.29,67.70
+decision,raw,size loss,er,erdos_renyi_50,readout edges only,28.28,13.72,35.89,25.41,23.53
+decision,raw,size,er,erdos_renyi_50,readout Node2Vec,76.17,0.26,70.57,86.60,71.32
+decision,raw,size,er,erdos_renyi_50,readout DeepWalk,75.96,0.26,65.98,85.90,76.00
+decision,raw,size,er,erdos_renyi_100,"floor (n, k, k/n)",53.20,0.17,49.06,55.55,54.99
+decision,raw,size loss,er,erdos_renyi_100,"floor (n, k, k/n)",19.25,9.75,23.71,26.62,7.42
+decision,raw,size,er,erdos_renyi_100,FastMap + NN-Graph,56.10,0.12,40.00,61.97,66.34
+decision,raw,size loss,er,erdos_renyi_100,FastMap + NN-Graph,38.68,22.14,53.75,35.37,26.93
+decision,raw,size,er,erdos_renyi_100,Node2Vec + NN-Graph,53.98,0.14,40.00,65.96,55.99
+decision,raw,size loss,er,erdos_renyi_100,Node2Vec + NN-Graph,44.27,20.42,53.92,38.16,40.75
+decision,raw,size,er,erdos_renyi_100,DeepWalk + NN-Graph,47.80,0.19,49.58,43.10,50.71
+decision,raw,size loss,er,erdos_renyi_100,DeepWalk + NN-Graph,50.62,20.09,51.52,54.35,45.99
+decision,raw,size,er,erdos_renyi_100,Graph2Vec,55.61,0.14,55.54,53.25,58.04
+decision,raw,size loss,er,erdos_renyi_100,Graph2Vec,38.98,5.81,39.88,42.47,34.59
+decision,raw,size,er,erdos_renyi_100,GIN,52.80,0.02,56.43,46.59,55.39
+decision,raw,size loss,er,erdos_renyi_100,GIN,42.88,9.71,37.16,51.18,40.32
+decision,raw,size,er,erdos_renyi_100,GIN + RWSE,52.61,0.02,53.58,46.07,58.16
+decision,raw,size loss,er,erdos_renyi_100,GIN + RWSE,41.53,4.63,35.79,51.10,37.70
+decision,raw,size,er,erdos_renyi_100,transformer,54.44,0.04,57.06,50.41,55.85
+decision,raw,size loss,er,erdos_renyi_100,transformer,41.28,7.49,36.79,47.11,39.94
+decision,raw,size,er,erdos_renyi_100,transformer + RWSE,55.04,0.05,54.42,50.83,59.87
+decision,raw,size loss,er,erdos_renyi_100,transformer + RWSE,41.89,7.93,40.98,47.52,37.16
+decision,raw,size,er,erdos_renyi_100,readout FastMap,54.45,0.12,41.20,64.62,57.53
+decision,raw,size,er,erdos_renyi_100,readout edges only,52.32,0.07,46.03,53.57,57.36
+decision,raw,size,er,erdos_renyi_100,readout Node2Vec,62.18,0.11,57.03,67.07,62.44
+decision,raw,size,er,erdos_renyi_100,readout DeepWalk,61.53,0.09,55.18,62.74,66.67
+decision,raw,size,ba,barabasi_albert_50,"floor (n, k, k/n)",67.04,0.36,58.62,68.30,74.19
+decision,raw,size loss,ba,barabasi_albert_50,"floor (n, k, k/n)",13.37,11.17,9.24,10.38,20.48
+decision,raw,size,ba,barabasi_albert_50,FastMap + NN-Graph,73.85,0.19,58.28,69.04,94.24
+decision,raw,size loss,ba,barabasi_albert_50,FastMap + NN-Graph,15.44,11.65,24.97,20.63,0.73
+decision,raw,size,ba,barabasi_albert_50,Node2Vec + NN-Graph,78.01,0.32,60.16,79.18,94.69
+decision,raw,size loss,ba,barabasi_albert_50,Node2Vec + NN-Graph,11.67,11.66,20.15,12.34,2.52
+decision,raw,size,ba,barabasi_albert_50,DeepWalk + NN-Graph,74.07,0.36,57.70,72.89,91.63
+decision,raw,size loss,ba,barabasi_albert_50,DeepWalk + NN-Graph,18.63,16.50,28.90,18.52,8.46
+decision,raw,size,ba,barabasi_albert_50,Graph2Vec,77.60,0.58,62.07,75.75,94.97
+decision,raw,size loss,ba,barabasi_albert_50,Graph2Vec,7.75,4.08,14.28,8.65,0.32
+decision,raw,size,ba,barabasi_albert_50,GIN,68.72,0.24,64.41,69.07,72.68
+decision,raw,size loss,ba,barabasi_albert_50,GIN,25.32,8.70,26.07,25.88,24.00
+decision,raw,size,ba,barabasi_albert_50,GIN + RWSE,69.13,0.37,69.97,68.63,68.78
+decision,raw,size loss,ba,barabasi_albert_50,GIN + RWSE,23.57,6.35,21.83,24.12,24.75
+decision,raw,size,ba,barabasi_albert_50,transformer,76.94,0.27,70.77,77.07,82.98
+decision,raw,size loss,ba,barabasi_albert_50,transformer,18.90,9.70,21.54,19.95,15.22
+decision,raw,size,ba,barabasi_albert_50,transformer + RWSE,74.80,0.28,70.46,72.48,81.47
+decision,raw,size loss,ba,barabasi_albert_50,transformer + RWSE,18.36,6.33,20.23,20.61,14.25
+decision,raw,size,ba,barabasi_albert_50,readout FastMap,72.23,0.32,59.65,68.53,88.50
+decision,raw,size loss,ba,barabasi_albert_50,readout FastMap,18.77,11.98,22.34,24.33,9.66
+decision,raw,size,ba,barabasi_albert_50,readout edges only,74.69,0.36,54.68,82.40,86.99
+decision,raw,size loss,ba,barabasi_albert_50,readout edges only,13.74,4.83,28.15,3.80,9.28
+decision,raw,size,ba,barabasi_albert_50,readout Node2Vec,71.57,0.39,69.81,63.69,81.22
+decision,raw,size,ba,barabasi_albert_50,readout DeepWalk,76.45,0.23,67.69,71.26,90.39
+decision,raw,size,ba,barabasi_albert_100,"floor (n, k, k/n)",56.27,0.23,51.32,57.88,59.62
+decision,raw,size loss,ba,barabasi_albert_100,"floor (n, k, k/n)",20.12,12.30,15.52,13.79,31.05
+decision,raw,size,ba,barabasi_albert_100,FastMap + NN-Graph,63.06,0.15,49.79,60.08,79.31
+decision,raw,size loss,ba,barabasi_albert_100,FastMap + NN-Graph,22.25,22.78,27.03,25.79,13.94
+decision,raw,size,ba,barabasi_albert_100,Node2Vec + NN-Graph,64.24,0.21,50.74,64.08,77.90
+decision,raw,size loss,ba,barabasi_albert_100,Node2Vec + NN-Graph,20.91,16.12,20.24,20.10,22.38
+decision,raw,size,ba,barabasi_albert_100,DeepWalk + NN-Graph,61.19,0.15,52.40,60.93,70.23
+decision,raw,size loss,ba,barabasi_albert_100,DeepWalk + NN-Graph,26.34,14.87,26.21,21.92,30.91
+decision,raw,size,ba,barabasi_albert_100,Graph2Vec,69.29,0.56,47.15,67.17,93.55
+decision,raw,size loss,ba,barabasi_albert_100,Graph2Vec,9.20,3.68,19.81,6.47,1.33
+decision,raw,size,ba,barabasi_albert_100,GIN,53.03,0.12,55.55,59.33,44.21
+decision,raw,size loss,ba,barabasi_albert_100,GIN,38.30,8.06,30.91,31.34,52.66
+decision,raw,size,ba,barabasi_albert_100,GIN + RWSE,52.92,0.14,57.33,58.62,42.80
+decision,raw,size loss,ba,barabasi_albert_100,GIN + RWSE,37.66,5.86,31.51,29.77,51.70
+decision,raw,size,ba,barabasi_albert_100,transformer,54.42,0.17,55.28,60.16,47.81
+decision,raw,size loss,ba,barabasi_albert_100,transformer,37.68,7.92,29.65,34.45,48.93
+decision,raw,size,ba,barabasi_albert_100,transformer + RWSE,53.08,0.24,51.97,56.28,50.99
+decision,raw,size loss,ba,barabasi_albert_100,transformer + RWSE,37.51,6.15,35.51,32.15,44.88
+decision,raw,size,ba,barabasi_albert_100,readout FastMap,60.19,0.13,50.43,59.92,70.22
+decision,raw,size,ba,barabasi_albert_100,readout edges only,57.41,0.34,46.68,67.73,57.83
+decision,raw,size,ba,barabasi_albert_100,readout Node2Vec,61.40,0.12,61.52,60.00,62.67
+decision,raw,size,ba,barabasi_albert_100,readout DeepWalk,62.50,0.09,59.79,58.66,69.06
+decision,raw,size,ba,barabasi_albert_200,"floor (n, k, k/n)",52.35,0.16,48.88,54.50,53.66
+decision,raw,size loss,ba,barabasi_albert_200,"floor (n, k, k/n)",19.81,10.78,15.52,12.85,31.05
+decision,raw,size,ba,barabasi_albert_200,FastMap + NN-Graph,55.89,0.08,46.10,59.22,62.34
+decision,raw,size loss,ba,barabasi_albert_200,FastMap + NN-Graph,25.07,8.01,22.16,17.33,35.71
+decision,raw,size,ba,barabasi_albert_200,Node2Vec + NN-Graph,55.79,0.08,48.21,59.55,59.60
+decision,raw,size loss,ba,barabasi_albert_200,Node2Vec + NN-Graph,21.76,9.98,16.00,15.08,34.21
+decision,raw,size,ba,barabasi_albert_200,DeepWalk + NN-Graph,57.34,0.07,51.51,59.97,60.53
+decision,raw,size loss,ba,barabasi_albert_200,DeepWalk + NN-Graph,23.98,9.08,20.80,15.88,35.25
+decision,raw,size,ba,barabasi_albert_200,Graph2Vec,65.64,0.34,41.24,61.74,93.95
+decision,raw,size loss,ba,barabasi_albert_200,Graph2Vec,10.94,4.50,23.37,7.90,1.55
+decision,raw,size,ba,barabasi_albert_200,GIN,51.73,0.13,54.92,57.45,42.83
+decision,raw,size loss,ba,barabasi_albert_200,GIN,34.15,7.16,22.44,25.83,54.17
+decision,raw,size,ba,barabasi_albert_200,GIN + RWSE,51.17,0.15,55.51,56.15,41.84
+decision,raw,size loss,ba,barabasi_albert_200,GIN + RWSE,35.53,3.29,26.28,25.39,54.92
+decision,raw,size,ba,barabasi_albert_200,transformer,48.45,0.15,51.14,51.89,42.33
+decision,raw,size,ba,barabasi_albert_200,transformer + RWSE,48.95,0.22,48.02,52.60,46.22
+decision,raw,size,ba,barabasi_albert_200,readout FastMap,57.02,0.06,51.97,59.26,59.83
+decision,raw,size,ba,barabasi_albert_200,readout edges only,52.83,0.24,49.20,58.04,51.25
+decision,raw,size,ba,barabasi_albert_200,readout Node2Vec,59.48,0.02,60.11,60.00,58.32
+decision,raw,size,ba,barabasi_albert_200,readout DeepWalk,58.86,0.05,59.36,58.57,58.64
+decision,raw,size,ba,barabasi_albert_500,"floor (n, k, k/n)",47.51,0.10,46.58,51.94,44.00
+decision,raw,size loss,ba,barabasi_albert_500,"floor (n, k, k/n)",24.11,12.01,16.63,13.99,41.70
+decision,raw,size,ba,barabasi_albert_500,FastMap + NN-Graph,54.35,0.03,46.00,58.74,58.30
+decision,raw,size loss,ba,barabasi_albert_500,FastMap + NN-Graph,20.84,7.53,15.08,10.67,36.78
+decision,raw,size,ba,barabasi_albert_500,Node2Vec + NN-Graph,53.99,0.09,47.10,58.11,56.75
+decision,raw,size loss,ba,barabasi_albert_500,Node2Vec + NN-Graph,19.39,8.24,9.67,8.90,39.61
+decision,raw,size,ba,barabasi_albert_500,DeepWalk + NN-Graph,56.39,0.05,51.44,59.74,58.00
+decision,raw,size loss,ba,barabasi_albert_500,DeepWalk + NN-Graph,21.12,3.91,11.90,10.72,40.75
+decision,raw,size,ba,barabasi_albert_500,Graph2Vec,62.99,0.23,40.03,56.76,92.18
+decision,raw,size loss,ba,barabasi_albert_500,Graph2Vec,11.70,5.26,20.58,9.96,4.56
+decision,raw,size,ba,barabasi_albert_500,GIN,51.84,0.12,56.66,56.48,42.38
+decision,raw,size,ba,barabasi_albert_500,GIN + RWSE,50.91,0.09,56.50,54.42,41.80
+decision,raw,size,ba,barabasi_albert_500,transformer,46.72,0.11,50.79,47.14,42.23
+decision,raw,size,ba,barabasi_albert_500,transformer + RWSE,47.91,0.16,46.90,51.18,45.67
+decision,raw,size,ba,barabasi_albert_500,readout FastMap,57.48,0.04,53.41,59.23,59.79
+decision,raw,size,ba,barabasi_albert_500,readout edges only,54.80,0.10,55.60,55.23,53.57
+decision,raw,size,ba,barabasi_albert_500,readout Node2Vec,59.71,0.02,60.00,60.00,59.12
+decision,raw,size,ba,barabasi_albert_500,readout DeepWalk,59.19,0.03,59.33,58.43,59.79
+decision,raw,size,ws,watts_strogatz_50,"floor (n, k, k/n)",67.21,0.21,58.53,67.59,75.51
+decision,raw,size loss,ws,watts_strogatz_50,"floor (n, k, k/n)",11.57,15.43,14.86,8.32,11.54
+decision,raw,size,ws,watts_strogatz_50,FastMap + NN-Graph,77.26,0.38,63.45,77.90,90.42
+decision,raw,size loss,ws,watts_strogatz_50,FastMap + NN-Graph,16.43,22.37,26.47,16.92,5.89
+decision,raw,size,ws,watts_strogatz_50,Node2Vec + NN-Graph,73.60,0.52,61.66,79.44,79.70
+decision,raw,size loss,ws,watts_strogatz_50,Node2Vec + NN-Graph,24.46,27.47,31.08,18.35,23.95
+decision,raw,size,ws,watts_strogatz_50,DeepWalk + NN-Graph,70.13,0.49,53.96,70.60,85.84
+decision,raw,size loss,ws,watts_strogatz_50,DeepWalk + NN-Graph,23.68,18.47,31.52,24.70,14.84
+decision,raw,size,ws,watts_strogatz_50,Graph2Vec,67.26,0.33,64.54,69.82,67.43
+decision,raw,size loss,ws,watts_strogatz_50,Graph2Vec,29.40,32.60,31.56,25.65,30.98
+decision,raw,size,ws,watts_strogatz_50,GIN,75.88,0.55,76.43,84.33,66.89
+decision,raw,size loss,ws,watts_strogatz_50,GIN,20.44,6.02,14.67,12.15,34.52
+decision,raw,size,ws,watts_strogatz_50,GIN + RWSE,81.93,0.29,85.99,82.22,77.59
+decision,raw,size loss,ws,watts_strogatz_50,GIN + RWSE,13.16,12.67,9.00,11.78,18.71
+decision,raw,size,ws,watts_strogatz_50,transformer,83.00,0.31,82.21,86.73,80.08
+decision,raw,size loss,ws,watts_strogatz_50,transformer,12.72,10.91,10.86,10.59,16.72
+decision,raw,size,ws,watts_strogatz_50,transformer + RWSE,80.64,0.32,85.03,81.22,75.67
+decision,raw,size loss,ws,watts_strogatz_50,transformer + RWSE,15.78,4.99,7.56,15.24,24.53
+decision,raw,size,ws,watts_strogatz_50,readout FastMap,73.99,0.27,70.59,68.19,83.19
+decision,raw,size loss,ws,watts_strogatz_50,readout FastMap,22.50,10.68,22.67,27.68,17.14
+decision,raw,size,ws,watts_strogatz_50,readout edges only,74.55,0.28,74.47,77.58,71.58
+decision,raw,size loss,ws,watts_strogatz_50,readout edges only,17.41,11.34,14.23,19.25,18.76
+decision,raw,size,ws,watts_strogatz_50,readout Node2Vec,71.48,0.27,74.15,64.64,75.64
+decision,raw,size,ws,watts_strogatz_50,readout DeepWalk,76.46,0.32,76.61,70.03,82.72
+decision,raw,size,ws,watts_strogatz_100,"floor (n, k, k/n)",50.97,0.23,44.60,55.26,53.06
+decision,raw,size loss,ws,watts_strogatz_100,"floor (n, k, k/n)",27.85,29.70,28.39,26.08,29.07
+decision,raw,size,ws,watts_strogatz_100,FastMap + NN-Graph,64.68,0.43,54.46,61.79,77.79
+decision,raw,size loss,ws,watts_strogatz_100,FastMap + NN-Graph,27.08,26.92,31.47,30.50,19.27
+decision,raw,size,ws,watts_strogatz_100,Node2Vec + NN-Graph,56.42,0.23,50.44,63.55,55.26
+decision,raw,size loss,ws,watts_strogatz_100,Node2Vec + NN-Graph,39.65,16.56,35.44,30.21,53.31
+decision,raw,size,ws,watts_strogatz_100,DeepWalk + NN-Graph,54.36,0.06,45.08,60.00,57.99
+decision,raw,size loss,ws,watts_strogatz_100,DeepWalk + NN-Graph,38.94,15.00,34.40,33.12,49.31
+decision,raw,size,ws,watts_strogatz_100,Graph2Vec,60.65,0.36,57.55,62.22,62.20
+decision,raw,size loss,ws,watts_strogatz_100,Graph2Vec,31.79,19.93,29.53,29.79,36.05
+decision,raw,size,ws,watts_strogatz_100,GIN,57.36,0.23,63.50,68.16,40.42
+decision,raw,size loss,ws,watts_strogatz_100,GIN,36.16,5.15,22.94,27.71,57.83
+decision,raw,size,ws,watts_strogatz_100,GIN + RWSE,61.43,0.23,69.46,68.99,45.84
+decision,raw,size loss,ws,watts_strogatz_100,GIN + RWSE,32.60,13.74,22.80,24.12,50.87
+decision,raw,size,ws,watts_strogatz_100,transformer,60.69,0.24,64.77,71.30,46.01
+decision,raw,size loss,ws,watts_strogatz_100,transformer,32.51,13.09,24.24,25.92,47.38
+decision,raw,size,ws,watts_strogatz_100,transformer + RWSE,59.14,0.19,66.48,68.26,42.67
+decision,raw,size loss,ws,watts_strogatz_100,transformer + RWSE,35.28,6.15,22.34,26.81,56.67
+decision,raw,size,ws,watts_strogatz_100,readout FastMap,59.41,0.10,58.64,61.41,58.17
+decision,raw,size,ws,watts_strogatz_100,readout edges only,54.82,0.15,57.85,59.15,47.45
+decision,raw,size,ws,watts_strogatz_100,readout Node2Vec,56.14,0.19,56.58,60.49,51.35
+decision,raw,size,ws,watts_strogatz_100,readout DeepWalk,59.69,0.11,59.61,60.32,59.14
+decision,raw,size,ws,watts_strogatz_200,"floor (n, k, k/n)",50.17,0.10,44.49,53.23,52.78
+decision,raw,size loss,ws,watts_strogatz_200,"floor (n, k, k/n)",29.92,23.92,29.48,26.62,33.67
+decision,raw,size,ws,watts_strogatz_200,FastMap + NN-Graph,59.29,0.25,50.37,55.74,71.75
+decision,raw,size loss,ws,watts_strogatz_200,FastMap + NN-Graph,30.25,25.83,29.38,33.92,27.47
+decision,raw,size,ws,watts_strogatz_200,Node2Vec + NN-Graph,53.03,0.10,47.11,60.12,51.87
+decision,raw,size loss,ws,watts_strogatz_200,Node2Vec + NN-Graph,38.71,13.43,31.37,30.45,54.30
+decision,raw,size,ws,watts_strogatz_200,DeepWalk + NN-Graph,50.53,0.03,43.50,60.00,48.10
+decision,raw,size loss,ws,watts_strogatz_200,DeepWalk + NN-Graph,37.69,12.83,31.93,30.84,50.30
+decision,raw,size,ws,watts_strogatz_200,Graph2Vec,57.71,0.22,51.84,58.31,62.97
+decision,raw,size loss,ws,watts_strogatz_200,Graph2Vec,30.30,16.66,24.92,30.21,35.76
+decision,raw,size,ws,watts_strogatz_200,GIN,51.51,0.10,56.55,57.97,40.00
+decision,raw,size loss,ws,watts_strogatz_200,GIN,38.46,5.40,23.77,33.33,58.26
+decision,raw,size,ws,watts_strogatz_200,GIN + RWSE,54.87,0.17,59.65,63.85,41.10
+decision,raw,size loss,ws,watts_strogatz_200,GIN + RWSE,36.47,6.55,25.44,27.10,56.87
+decision,raw,size,ws,watts_strogatz_200,transformer,52.69,0.17,55.83,61.13,41.12
+decision,raw,size,ws,watts_strogatz_200,transformer + RWSE,52.71,0.16,56.70,60.69,40.74
+decision,raw,size,ws,watts_strogatz_200,readout FastMap,57.82,0.05,57.66,59.32,56.47
+decision,raw,size,ws,watts_strogatz_200,readout edges only,52.20,0.08,54.30,55.53,46.77
+decision,raw,size,ws,watts_strogatz_200,readout Node2Vec,55.94,0.07,55.07,60.00,52.76
+decision,raw,size,ws,watts_strogatz_200,readout DeepWalk,56.81,0.06,55.25,60.04,55.14
+decision,norm,in-family,er,er,"floor (n, k, k/n)",74.32,1.22,67.21,81.20,74.53
+decision,norm,in-family,er,er,FastMap + NN-Graph,93.22,1.13,92.36,95.28,92.02
+decision,norm,in-family,er,er,Node2Vec + NN-Graph,93.42,0.57,91.90,95.41,92.96
+decision,norm,in-family,er,er,DeepWalk + NN-Graph,92.86,0.90,91.32,94.81,92.46
+decision,norm,in-family,er,er,Graph2Vec,90.47,1.70,88.69,94.13,88.59
+decision,norm,in-family,er,er,GIN,94.56,0.94,93.75,96.32,93.62
+decision,norm,in-family,er,er,GIN + RWSE,94.87,0.83,94.35,96.40,93.85
+decision,norm,in-family,er,er,transformer,94.45,0.88,93.58,95.79,93.98
+decision,norm,in-family,er,er,transformer + RWSE,94.69,1.03,94.08,95.92,94.06
+decision,norm,in-family,er,er,readout FastMap,93.49,0.79,92.12,94.68,93.68
+decision,norm,in-family,er,er,readout edges only,91.63,0.89,88.72,94.27,91.89
+decision,norm,in-family,er,er,readout Node2Vec,93.15,0.83,91.22,94.89,93.34
+decision,norm,in-family,er,er,readout DeepWalk,92.57,0.85,90.80,94.59,92.32
+decision,norm,in-family,er,er,"readout FastMap, fixed",91.26,0.68,88.78,93.31,91.70
+decision,norm,in-family,er,er,readout coordinates only,91.34,0.73,89.04,94.17,90.81
+decision,norm,in-family,er,er,readout shuffled,92.91,0.96,91.75,94.50,92.47
+decision,norm,in-family,er,er,readout attention,93.84,0.64,92.58,94.93,94.02
+decision,norm,in-family,ba,ba,"floor (n, k, k/n)",83.41,0.76,76.82,86.75,86.65
+decision,norm,in-family,ba,ba,FastMap + NN-Graph,91.67,0.84,85.96,92.50,96.55
+decision,norm,in-family,ba,ba,Node2Vec + NN-Graph,92.27,0.53,87.50,92.56,96.74
+decision,norm,in-family,ba,ba,DeepWalk + NN-Graph,91.18,0.77,85.19,92.08,96.28
+decision,norm,in-family,ba,ba,Graph2Vec,90.25,0.72,84.95,91.92,93.90
+decision,norm,in-family,ba,ba,GIN,96.05,0.57,95.58,95.12,97.43
+decision,norm,in-family,ba,ba,GIN + RWSE,96.19,0.98,96.32,94.82,97.43
+decision,norm,in-family,ba,ba,transformer,96.45,0.44,96.46,95.25,97.64
+decision,norm,in-family,ba,ba,transformer + RWSE,96.55,0.59,96.85,95.10,97.69
+decision,norm,in-family,ba,ba,readout FastMap,93.35,0.58,89.17,93.75,97.13
+decision,norm,in-family,ba,ba,readout edges only,92.40,0.45,88.22,92.96,96.02
+decision,norm,in-family,ba,ba,readout Node2Vec,92.94,0.38,89.78,92.49,96.56
+decision,norm,in-family,ba,ba,readout DeepWalk,92.91,0.80,89.62,92.91,96.18
+decision,norm,in-family,ba,ba,"readout FastMap, fixed",91.30,0.51,85.43,92.34,96.13
+decision,norm,in-family,ba,ba,readout coordinates only,91.47,0.85,85.07,93.61,95.74
+decision,norm,in-family,ba,ba,readout shuffled,93.05,0.48,88.90,93.46,96.80
+decision,norm,in-family,ba,ba,readout attention,93.40,0.35,89.28,93.80,97.12
+decision,norm,in-family,ws,ws,"floor (n, k, k/n)",86.10,1.13,83.03,87.98,87.28
+decision,norm,in-family,ws,ws,FastMap + NN-Graph,95.11,0.61,92.29,96.42,96.62
+decision,norm,in-family,ws,ws,Node2Vec + NN-Graph,95.22,0.43,93.22,95.90,96.52
+decision,norm,in-family,ws,ws,DeepWalk + NN-Graph,95.32,0.56,93.28,96.04,96.64
+decision,norm,in-family,ws,ws,Graph2Vec,94.46,0.44,92.50,96.13,94.74
+decision,norm,in-family,ws,ws,GIN,95.92,0.51,94.40,96.70,96.64
+decision,norm,in-family,ws,ws,GIN + RWSE,96.37,0.43,95.77,96.67,96.67
+decision,norm,in-family,ws,ws,transformer,95.87,0.32,94.53,96.55,96.51
+decision,norm,in-family,ws,ws,transformer + RWSE,96.05,0.47,95.43,96.00,96.71
+decision,norm,in-family,ws,ws,readout FastMap,95.50,0.50,93.69,96.21,96.60
+decision,norm,in-family,ws,ws,readout edges only,95.08,0.54,92.83,95.74,96.68
+decision,norm,in-family,ws,ws,readout Node2Vec,95.26,0.40,93.12,96.04,96.63
+decision,norm,in-family,ws,ws,readout DeepWalk,95.33,0.66,93.45,95.96,96.57
+decision,norm,in-family,ws,ws,"readout FastMap, fixed",93.14,0.63,90.48,93.69,95.25
+decision,norm,in-family,ws,ws,readout coordinates only,94.76,0.43,92.28,95.72,96.27
+decision,norm,in-family,ws,ws,readout shuffled,95.39,0.23,93.52,96.17,96.48
+decision,norm,in-family,ws,ws,readout attention,95.59,0.47,93.87,96.34,96.57
+decision,norm,family,er,ba,"floor (n, k, k/n)",69.54,5.10,53.55,78.48,76.57
+decision,norm,family loss,er,ba,"floor (n, k, k/n)",13.87,5.19,23.27,8.27,10.08
+decision,norm,family,er,ba,FastMap + NN-Graph,83.79,1.64,75.73,85.22,90.41
+decision,norm,family loss,er,ba,FastMap + NN-Graph,7.88,1.30,10.23,7.27,6.13
+decision,norm,family,er,ba,Node2Vec + NN-Graph,84.21,1.61,75.22,87.25,90.16
+decision,norm,family loss,er,ba,Node2Vec + NN-Graph,8.06,1.62,12.28,5.31,6.58
+decision,norm,family,er,ba,DeepWalk + NN-Graph,83.37,1.24,72.25,87.54,90.32
+decision,norm,family loss,er,ba,DeepWalk + NN-Graph,7.81,1.47,12.93,4.55,5.96
+decision,norm,family,er,ba,Graph2Vec,81.05,2.31,59.39,92.81,90.96
+decision,norm,family loss,er,ba,Graph2Vec,9.20,2.26,25.55,-0.90,2.95
+decision,norm,family,er,ba,GIN,93.33,1.06,91.96,93.46,94.58
+decision,norm,family loss,er,ba,GIN,2.71,0.93,3.62,1.66,2.85
+decision,norm,family,er,ba,GIN + RWSE,91.50,1.02,90.38,93.20,90.92
+decision,norm,family loss,er,ba,GIN + RWSE,4.69,1.73,5.94,1.62,6.52
+decision,norm,family,er,ba,transformer,89.39,3.29,88.54,91.73,87.90
+decision,norm,family loss,er,ba,transformer,7.06,3.50,7.92,3.52,9.74
+decision,norm,family,er,ba,transformer + RWSE,91.51,2.22,90.27,91.18,93.08
+decision,norm,family loss,er,ba,transformer + RWSE,5.04,2.67,6.57,3.92,4.61
+decision,norm,family,er,ba,readout FastMap,85.89,1.14,71.21,92.23,94.23
+decision,norm,family loss,er,ba,readout FastMap,7.46,1.10,17.96,1.52,2.90
+decision,norm,family,er,ba,readout edges only,83.85,1.18,75.46,82.95,93.12
+decision,norm,family loss,er,ba,readout edges only,8.55,1.18,12.76,10.01,2.90
+decision,norm,family,er,ba,readout Node2Vec,87.47,2.17,86.88,84.58,90.95
+decision,norm,family loss,er,ba,readout Node2Vec,5.47,2.23,2.90,7.91,5.60
+decision,norm,family,er,ba,readout DeepWalk,86.02,1.56,84.01,81.47,92.59
+decision,norm,family loss,er,ba,readout DeepWalk,6.88,1.85,5.61,11.44,3.59
+decision,norm,family,er,ba,"readout FastMap, fixed",82.95,1.61,67.07,89.30,92.46
+decision,norm,family loss,er,ba,"readout FastMap, fixed",8.35,1.69,18.35,3.04,3.66
+decision,norm,family,er,ba,readout coordinates only,82.96,0.89,63.39,92.23,93.26
+decision,norm,family loss,er,ba,readout coordinates only,8.51,1.26,21.68,1.37,2.48
+decision,norm,family,er,ba,readout shuffled,85.14,1.83,68.74,92.25,94.42
+decision,norm,family loss,er,ba,readout shuffled,7.92,2.01,20.16,1.21,2.38
+decision,norm,family,er,ba,readout attention,86.58,1.87,79.33,91.96,88.46
+decision,norm,family loss,er,ba,readout attention,6.82,1.83,9.96,1.84,8.67
+decision,norm,family,er,ws,"floor (n, k, k/n)",73.12,4.09,73.54,71.42,74.39
+decision,norm,family loss,er,ws,"floor (n, k, k/n)",12.98,4.19,9.49,16.56,12.90
+decision,norm,family,er,ws,FastMap + NN-Graph,89.49,0.92,82.99,92.22,93.26
+decision,norm,family loss,er,ws,FastMap + NN-Graph,5.62,1.02,9.30,4.21,3.36
+decision,norm,family,er,ws,Node2Vec + NN-Graph,88.74,1.00,84.96,92.06,89.19
+decision,norm,family loss,er,ws,Node2Vec + NN-Graph,6.48,1.26,8.27,3.84,7.33
+decision,norm,family,er,ws,DeepWalk + NN-Graph,86.36,1.04,83.43,90.62,85.03
+decision,norm,family loss,er,ws,DeepWalk + NN-Graph,8.96,1.25,9.85,5.42,11.61
+decision,norm,family,er,ws,Graph2Vec,89.20,1.62,81.05,94.72,91.84
+decision,norm,family loss,er,ws,Graph2Vec,5.25,1.55,11.44,1.42,2.90
+decision,norm,family,er,ws,GIN,92.04,1.85,86.62,94.46,95.05
+decision,norm,family loss,er,ws,GIN,3.87,1.71,7.78,2.25,1.59
+decision,norm,family,er,ws,GIN + RWSE,89.61,3.29,90.48,87.51,90.83
+decision,norm,family loss,er,ws,GIN + RWSE,6.77,3.30,5.30,9.17,5.83
+decision,norm,family,er,ws,transformer,91.48,2.09,87.20,92.65,94.57
+decision,norm,family loss,er,ws,transformer,4.39,2.22,7.33,3.90,1.94
+decision,norm,family,er,ws,transformer + RWSE,91.25,1.36,92.90,93.12,87.73
+decision,norm,family loss,er,ws,transformer + RWSE,4.80,1.38,2.53,2.89,8.99
+decision,norm,family,er,ws,readout FastMap,86.23,0.99,76.27,87.89,94.54
+decision,norm,family loss,er,ws,readout FastMap,9.27,0.90,17.42,8.32,2.06
+decision,norm,family,er,ws,readout edges only,87.58,1.33,77.70,92.74,92.30
+decision,norm,family loss,er,ws,readout edges only,7.50,1.56,15.13,2.99,4.38
+decision,norm,family,er,ws,readout Node2Vec,87.37,1.57,81.33,88.68,92.08
+decision,norm,family loss,er,ws,readout Node2Vec,7.90,1.43,11.79,7.36,4.55
+decision,norm,family,er,ws,readout DeepWalk,89.46,1.07,82.63,92.58,93.16
+decision,norm,family loss,er,ws,readout DeepWalk,5.87,1.23,10.82,3.38,3.40
+decision,norm,family,er,ws,"readout FastMap, fixed",84.45,0.94,74.28,86.88,92.17
+decision,norm,family loss,er,ws,"readout FastMap, fixed",8.70,1.06,16.20,6.81,3.08
+decision,norm,family,er,ws,readout coordinates only,85.67,0.92,75.79,86.91,94.31
+decision,norm,family loss,er,ws,readout coordinates only,9.09,0.76,16.48,8.81,1.96
+decision,norm,family,er,ws,readout shuffled,85.47,0.90,76.35,85.99,94.08
+decision,norm,family loss,er,ws,readout shuffled,9.92,0.91,17.18,10.18,2.39
+decision,norm,family,er,ws,readout attention,89.07,1.19,83.55,89.70,93.95
+decision,norm,family loss,er,ws,readout attention,6.53,1.10,10.32,6.64,2.61
+decision,norm,family,ba,er,"floor (n, k, k/n)",72.19,1.06,66.96,77.70,71.92
+decision,norm,family loss,ba,er,"floor (n, k, k/n)",2.13,1.79,0.25,3.50,2.62
+decision,norm,family,ba,er,FastMap + NN-Graph,85.27,3.61,79.32,85.55,90.93
+decision,norm,family loss,ba,er,FastMap + NN-Graph,7.96,3.45,13.04,9.73,1.09
+decision,norm,family,ba,er,Node2Vec + NN-Graph,90.24,1.10,86.63,92.00,92.08
+decision,norm,family loss,ba,er,Node2Vec + NN-Graph,3.18,1.19,5.27,3.41,0.87
+decision,norm,family,ba,er,DeepWalk + NN-Graph,89.15,0.71,84.76,91.09,91.60
+decision,norm,family loss,ba,er,DeepWalk + NN-Graph,3.71,1.12,6.56,3.72,0.86
+decision,norm,family,ba,er,Graph2Vec,76.23,1.39,69.03,83.83,75.83
+decision,norm,family loss,ba,er,Graph2Vec,14.24,1.73,19.66,10.30,12.76
+decision,norm,family,ba,er,GIN,76.72,2.13,77.92,77.37,74.86
+decision,norm,family loss,ba,er,GIN,17.84,2.61,15.83,18.94,18.76
+decision,norm,family,ba,er,GIN + RWSE,78.84,3.37,76.73,80.62,79.16
+decision,norm,family loss,ba,er,GIN + RWSE,16.03,3.84,17.62,15.79,14.69
+decision,norm,family,ba,er,transformer,79.03,4.29,78.94,80.29,77.86
+decision,norm,family loss,ba,er,transformer,15.42,4.37,14.64,15.50,16.12
+decision,norm,family,ba,er,transformer + RWSE,82.90,4.50,78.30,83.64,86.76
+decision,norm,family loss,ba,er,transformer + RWSE,11.79,4.66,15.79,12.28,7.31
+decision,norm,family,ba,er,readout FastMap,82.76,1.02,74.37,93.23,80.68
+decision,norm,family loss,ba,er,readout FastMap,10.73,1.25,17.75,1.45,13.00
+decision,norm,family,ba,er,readout edges only,79.31,1.77,72.46,89.01,76.45
+decision,norm,family loss,ba,er,readout edges only,12.32,2.05,16.26,5.27,15.44
+decision,norm,family,ba,er,readout Node2Vec,81.66,1.45,77.33,90.08,77.57
+decision,norm,family loss,ba,er,readout Node2Vec,11.49,1.70,13.88,4.81,15.77
+decision,norm,family,ba,er,readout DeepWalk,81.20,1.64,75.69,89.68,78.23
+decision,norm,family loss,ba,er,readout DeepWalk,11.37,1.62,15.11,4.91,14.10
+decision,norm,family,ba,er,"readout FastMap, fixed",81.17,1.09,73.02,89.55,80.93
+decision,norm,family loss,ba,er,"readout FastMap, fixed",10.09,0.98,15.76,3.76,10.76
+decision,norm,family,ba,er,readout coordinates only,81.14,0.95,67.68,92.18,83.58
+decision,norm,family loss,ba,er,readout coordinates only,10.20,0.77,21.36,2.00,7.23
+decision,norm,family,ba,er,readout shuffled,81.09,1.38,73.93,91.55,77.78
+decision,norm,family loss,ba,er,readout shuffled,11.82,1.39,17.82,2.95,14.69
+decision,norm,family,ba,er,readout attention,84.39,2.31,79.80,91.06,82.29
+decision,norm,family loss,ba,er,readout attention,9.46,2.14,12.78,3.86,11.73
+decision,norm,family,ba,ws,"floor (n, k, k/n)",80.01,1.53,67.62,86.10,86.30
+decision,norm,family loss,ba,ws,"floor (n, k, k/n)",6.09,1.37,15.41,1.88,0.98
+decision,norm,family,ba,ws,FastMap + NN-Graph,87.05,1.33,73.30,92.57,95.28
+decision,norm,family loss,ba,ws,FastMap + NN-Graph,8.06,1.39,18.99,3.85,1.33
+decision,norm,family,ba,ws,Node2Vec + NN-Graph,90.93,1.18,87.15,90.82,94.81
+decision,norm,family loss,ba,ws,Node2Vec + NN-Graph,4.29,1.34,6.07,5.08,1.71
+decision,norm,family,ba,ws,DeepWalk + NN-Graph,89.05,1.54,82.18,93.62,91.36
+decision,norm,family loss,ba,ws,DeepWalk + NN-Graph,6.27,1.62,11.10,2.41,5.28
+decision,norm,family,ba,ws,Graph2Vec,81.97,1.44,70.00,88.92,86.98
+decision,norm,family loss,ba,ws,Graph2Vec,12.49,1.59,22.50,7.21,7.76
+decision,norm,family,ba,ws,GIN,89.46,1.70,85.02,89.92,93.43
+decision,norm,family loss,ba,ws,GIN,6.46,1.57,9.39,6.78,3.21
+decision,norm,family,ba,ws,GIN + RWSE,88.27,1.61,85.31,89.17,90.35
+decision,norm,family loss,ba,ws,GIN + RWSE,8.10,1.45,10.47,7.50,6.32
+decision,norm,family,ba,ws,transformer,91.22,1.15,88.35,91.62,93.68
+decision,norm,family loss,ba,ws,transformer,4.65,1.34,6.18,4.93,2.84
+decision,norm,family,ba,ws,transformer + RWSE,89.95,2.34,88.73,92.25,88.88
+decision,norm,family loss,ba,ws,transformer + RWSE,6.10,2.59,6.70,3.75,7.83
+decision,norm,family,ba,ws,readout FastMap,87.38,1.65,77.17,92.33,92.63
+decision,norm,family loss,ba,ws,readout FastMap,8.13,1.57,16.53,3.89,3.97
+decision,norm,family,ba,ws,readout edges only,90.46,1.44,85.09,89.88,96.39
+decision,norm,family loss,ba,ws,readout edges only,4.63,1.13,7.74,5.85,0.29
+decision,norm,family,ba,ws,readout Node2Vec,82.67,1.57,73.84,87.14,87.03
+decision,norm,family loss,ba,ws,readout Node2Vec,12.59,1.67,19.28,8.90,9.60
+decision,norm,family,ba,ws,readout DeepWalk,85.54,1.72,76.00,89.24,91.38
+decision,norm,family loss,ba,ws,readout DeepWalk,9.78,1.90,17.45,6.72,5.19
+decision,norm,family,ba,ws,"readout FastMap, fixed",85.52,1.81,74.95,88.36,93.23
+decision,norm,family loss,ba,ws,"readout FastMap, fixed",7.63,2.02,15.53,5.33,2.02
+decision,norm,family,ba,ws,readout coordinates only,82.05,1.46,64.54,90.00,91.61
+decision,norm,family loss,ba,ws,readout coordinates only,12.70,1.41,27.74,5.71,4.66
+decision,norm,family,ba,ws,readout shuffled,91.05,1.58,88.17,89.26,95.71
+decision,norm,family loss,ba,ws,readout shuffled,4.34,1.59,5.35,6.91,0.77
+decision,norm,family,ba,ws,readout attention,90.85,1.88,85.19,93.30,94.07
+decision,norm,family loss,ba,ws,readout attention,4.74,2.01,8.69,3.04,2.50
+decision,norm,family,ws,er,"floor (n, k, k/n)",69.91,2.82,68.12,71.89,69.71
+decision,norm,family loss,ws,er,"floor (n, k, k/n)",4.41,3.11,-0.91,9.31,4.82
+decision,norm,family,ws,er,FastMap + NN-Graph,86.45,1.23,84.96,94.36,80.02
+decision,norm,family loss,ws,er,FastMap + NN-Graph,6.78,1.61,7.41,0.92,12.00
+decision,norm,family,ws,er,Node2Vec + NN-Graph,86.88,2.13,88.70,92.17,79.77
+decision,norm,family loss,ws,er,Node2Vec + NN-Graph,6.54,1.84,3.20,3.24,13.19
+decision,norm,family,ws,er,DeepWalk + NN-Graph,87.03,1.34,87.49,92.93,80.65
+decision,norm,family loss,ws,er,DeepWalk + NN-Graph,5.84,1.16,3.83,1.88,11.81
+decision,norm,family,ws,er,Graph2Vec,75.99,1.84,72.58,79.04,76.34
+decision,norm,family loss,ws,er,Graph2Vec,14.48,2.09,16.11,15.09,12.25
+decision,norm,family,ws,er,GIN,71.79,5.06,72.02,70.40,72.95
+decision,norm,family loss,ws,er,GIN,22.77,5.27,21.73,25.92,20.67
+decision,norm,family,ws,er,GIN + RWSE,74.82,4.30,73.77,77.35,73.34
+decision,norm,family loss,ws,er,GIN + RWSE,20.05,3.98,20.58,19.06,20.51
+decision,norm,family,ws,er,transformer,76.17,4.05,73.05,77.75,77.71
+decision,norm,family loss,ws,er,transformer,18.28,4.46,20.53,18.04,16.27
+decision,norm,family,ws,er,transformer + RWSE,80.22,3.53,74.84,82.53,83.28
+decision,norm,family loss,ws,er,transformer + RWSE,14.47,3.38,19.24,13.39,10.78
+decision,norm,family,ws,er,readout FastMap,80.31,2.09,71.45,90.02,79.45
+decision,norm,family loss,ws,er,readout FastMap,13.19,1.96,20.67,4.66,14.23
+decision,norm,family,ws,er,readout edges only,80.20,1.75,71.77,85.01,83.81
+decision,norm,family loss,ws,er,readout edges only,11.43,1.80,16.95,9.26,8.08
+decision,norm,family,ws,er,readout Node2Vec,80.66,2.42,74.61,90.33,77.04
+decision,norm,family loss,ws,er,readout Node2Vec,12.49,2.36,16.61,4.56,16.30
+decision,norm,family,ws,er,readout DeepWalk,80.03,1.86,73.02,90.06,77.02
+decision,norm,family loss,ws,er,readout DeepWalk,12.54,1.74,17.78,4.54,15.31
+decision,norm,family,ws,er,"readout FastMap, fixed",81.71,1.76,72.20,89.98,82.97
+decision,norm,family loss,ws,er,"readout FastMap, fixed",9.55,1.68,16.58,3.33,8.73
+decision,norm,family,ws,er,readout coordinates only,78.35,1.29,70.59,84.21,80.25
+decision,norm,family loss,ws,er,readout coordinates only,12.99,1.11,18.44,9.96,10.57
+decision,norm,family,ws,er,readout shuffled,81.11,1.42,72.15,91.71,79.48
+decision,norm,family loss,ws,er,readout shuffled,11.79,1.45,19.60,2.79,12.99
+decision,norm,family,ws,er,readout attention,81.04,1.54,73.03,91.31,78.79
+decision,norm,family loss,ws,er,readout attention,12.80,1.90,19.55,3.62,15.23
+decision,norm,family,ws,ba,"floor (n, k, k/n)",76.45,1.45,59.25,83.52,86.59
+decision,norm,family loss,ws,ba,"floor (n, k, k/n)",6.96,1.54,17.58,3.24,0.06
+decision,norm,family,ws,ba,FastMap + NN-Graph,81.50,1.35,64.48,87.10,92.91
+decision,norm,family loss,ws,ba,FastMap + NN-Graph,10.17,0.98,21.48,5.39,3.64
+decision,norm,family,ws,ba,Node2Vec + NN-Graph,83.78,1.21,73.83,88.25,89.26
+decision,norm,family loss,ws,ba,Node2Vec + NN-Graph,8.48,1.42,13.67,4.30,7.48
+decision,norm,family,ws,ba,DeepWalk + NN-Graph,82.36,1.23,64.40,89.20,93.47
+decision,norm,family loss,ws,ba,DeepWalk + NN-Graph,8.83,1.35,20.79,2.88,2.81
+decision,norm,family,ws,ba,Graph2Vec,80.21,1.05,62.40,86.82,91.41
+decision,norm,family loss,ws,ba,Graph2Vec,10.04,1.22,22.55,5.09,2.50
+decision,norm,family,ws,ba,GIN,81.09,9.77,79.28,83.75,80.24
+decision,norm,family loss,ws,ba,GIN,14.95,9.93,16.29,11.37,17.20
+decision,norm,family,ws,ba,GIN + RWSE,86.63,5.04,88.00,90.08,81.82
+decision,norm,family loss,ws,ba,GIN + RWSE,9.56,5.15,8.32,4.74,15.62
+decision,norm,family,ws,ba,transformer,86.81,4.11,85.63,87.68,87.14
+decision,norm,family loss,ws,ba,transformer,9.64,4.25,10.84,7.57,10.50
+decision,norm,family,ws,ba,transformer + RWSE,88.19,2.34,87.56,88.52,88.50
+decision,norm,family loss,ws,ba,transformer + RWSE,8.35,2.16,9.29,6.58,9.19
+decision,norm,family,ws,ba,readout FastMap,88.41,2.67,80.29,92.42,92.51
+decision,norm,family loss,ws,ba,readout FastMap,4.95,2.69,8.88,1.33,4.63
+decision,norm,family,ws,ba,readout edges only,85.99,1.65,82.55,82.95,92.47
+decision,norm,family loss,ws,ba,readout edges only,6.41,1.62,5.66,10.01,3.55
+decision,norm,family,ws,ba,readout Node2Vec,89.40,1.97,84.74,89.29,94.16
+decision,norm,family loss,ws,ba,readout Node2Vec,3.54,1.90,5.04,3.20,2.40
+decision,norm,family,ws,ba,readout DeepWalk,89.09,1.47,85.19,86.67,95.42
+decision,norm,family loss,ws,ba,readout DeepWalk,3.81,1.35,4.43,6.24,0.76
+decision,norm,family,ws,ba,"readout FastMap, fixed",83.75,1.50,69.45,88.68,93.12
+decision,norm,family loss,ws,ba,"readout FastMap, fixed",7.54,1.66,15.98,3.65,3.00
+decision,norm,family,ws,ba,readout coordinates only,81.43,0.75,60.52,90.58,93.21
+decision,norm,family loss,ws,ba,readout coordinates only,10.04,1.28,24.55,3.03,2.53
+decision,norm,family,ws,ba,readout shuffled,87.81,2.69,79.61,90.19,93.64
+decision,norm,family loss,ws,ba,readout shuffled,5.24,2.72,9.28,3.28,3.16
+decision,norm,family,ws,ba,readout attention,87.81,3.94,82.40,90.95,90.06
+decision,norm,family loss,ws,ba,readout attention,5.59,3.98,6.88,2.84,7.06
+decision,norm,two families,er+ba,ws,"floor (n, k, k/n)",77.71,2.63,67.90,81.26,83.95
+decision,norm,two families,er+ba,ws,FastMap + NN-Graph,88.43,0.73,79.73,91.95,93.60
+decision,norm,two families,er+ba,ws,Node2Vec + NN-Graph,90.21,1.68,89.99,88.44,92.19
+decision,norm,two families,er+ba,ws,DeepWalk + NN-Graph,87.05,0.92,84.07,89.50,87.59
+decision,norm,two families,er+ba,ws,Graph2Vec,87.19,3.27,75.59,95.32,90.67
+decision,norm,two families,er+ba,ws,GIN,91.52,1.51,84.81,93.62,96.12
+decision,norm,two families,er+ba,ws,GIN + RWSE,90.03,4.09,88.22,89.36,92.52
+decision,norm,two families,er+ba,ws,transformer,92.11,3.33,87.39,94.46,94.50
+decision,norm,two families,er+ba,ws,transformer + RWSE,90.07,5.94,92.09,88.80,89.33
+decision,norm,two families,er+ba,ws,readout FastMap,87.26,2.09,78.52,88.09,95.17
+decision,norm,two families,er+ba,ws,readout edges only,88.86,3.09,81.37,90.49,94.73
+decision,norm,two families,er+ba,ws,readout Node2Vec,84.93,2.59,80.88,81.59,92.33
+decision,norm,two families,er+ba,ws,readout DeepWalk,89.00,3.95,84.19,88.48,94.34
+decision,norm,two families,er+ws,ba,"floor (n, k, k/n)",76.99,2.39,57.82,86.13,87.01
+decision,norm,two families,er+ws,ba,FastMap + NN-Graph,81.95,2.32,68.63,86.01,91.20
+decision,norm,two families,er+ws,ba,Node2Vec + NN-Graph,83.92,2.76,73.82,86.30,91.64
+decision,norm,two families,er+ws,ba,DeepWalk + NN-Graph,82.05,1.82,67.66,87.01,91.49
+decision,norm,two families,er+ws,ba,Graph2Vec,81.98,2.66,64.70,89.45,91.78
+decision,norm,two families,er+ws,ba,GIN,93.15,1.23,92.23,92.76,94.46
+decision,norm,two families,er+ws,ba,GIN + RWSE,91.40,1.38,90.88,92.24,91.09
+decision,norm,two families,er+ws,ba,transformer,90.63,4.98,90.04,91.42,90.44
+decision,norm,two families,er+ws,ba,transformer + RWSE,90.07,3.44,89.05,90.06,91.11
+decision,norm,two families,er+ws,ba,readout FastMap,88.84,4.03,79.65,91.24,95.62
+decision,norm,two families,er+ws,ba,readout edges only,82.87,1.83,73.45,82.48,92.67
+decision,norm,two families,er+ws,ba,readout Node2Vec,87.76,1.88,88.95,81.66,92.66
+decision,norm,two families,er+ws,ba,readout DeepWalk,86.74,1.36,86.01,79.70,94.50
+decision,norm,two families,ba+ws,er,"floor (n, k, k/n)",71.03,0.92,67.10,75.88,70.11
+decision,norm,two families,ba+ws,er,FastMap + NN-Graph,84.36,3.63,77.96,85.79,89.33
+decision,norm,two families,ba+ws,er,Node2Vec + NN-Graph,86.86,1.87,83.81,86.08,90.69
+decision,norm,two families,ba+ws,er,DeepWalk + NN-Graph,87.14,1.63,84.97,88.29,88.17
+decision,norm,two families,ba+ws,er,Graph2Vec,75.88,1.08,69.53,82.38,75.73
+decision,norm,two families,ba+ws,er,GIN,77.30,6.70,77.05,78.95,75.90
+decision,norm,two families,ba+ws,er,GIN + RWSE,79.54,6.30,75.92,83.72,79.00
+decision,norm,two families,ba+ws,er,transformer,80.26,6.35,78.23,82.94,79.60
+decision,norm,two families,ba+ws,er,transformer + RWSE,84.58,6.19,81.49,85.44,86.82
+decision,norm,two families,ba+ws,er,readout FastMap,80.91,2.21,72.29,90.65,79.78
+decision,norm,two families,ba+ws,er,readout edges only,77.74,2.94,72.08,83.18,77.95
+decision,norm,two families,ba+ws,er,readout Node2Vec,80.62,3.20,76.53,87.62,77.70
+decision,norm,two families,ba+ws,er,readout DeepWalk,81.01,1.43,74.82,91.09,77.12
+decision,norm,size,er,erdos_renyi_50,"floor (n, k, k/n)",62.20,0.53,62.38,62.52,61.70
+decision,norm,size loss,er,erdos_renyi_50,"floor (n, k, k/n)",10.80,1.45,7.22,21.12,4.05
+decision,norm,size,er,erdos_renyi_50,FastMap + NN-Graph,70.75,0.51,76.66,70.40,65.20
+decision,norm,size loss,er,erdos_renyi_50,FastMap + NN-Graph,22.02,5.01,12.53,27.08,26.45
+decision,norm,size,er,erdos_renyi_50,Node2Vec + NN-Graph,77.69,0.48,80.30,78.30,74.47
+decision,norm,size loss,er,erdos_renyi_50,Node2Vec + NN-Graph,15.54,3.85,10.45,18.91,17.26
+decision,norm,size,er,erdos_renyi_50,DeepWalk + NN-Graph,78.42,0.47,81.30,80.16,73.80
+decision,norm,size loss,er,erdos_renyi_50,DeepWalk + NN-Graph,14.18,3.62,7.10,16.36,19.08
+decision,norm,size,er,erdos_renyi_50,Graph2Vec,68.70,0.90,69.78,75.51,60.82
+decision,norm,size loss,er,erdos_renyi_50,Graph2Vec,23.65,2.18,19.90,20.19,30.86
+decision,norm,size,er,erdos_renyi_50,GIN,61.66,0.63,62.84,64.89,57.23
+decision,norm,size loss,er,erdos_renyi_50,GIN,32.36,9.92,30.67,33.79,32.62
+decision,norm,size,er,erdos_renyi_50,GIN + RWSE,56.38,0.28,60.05,47.80,61.29
+decision,norm,size loss,er,erdos_renyi_50,GIN + RWSE,39.60,6.33,33.43,52.06,33.31
+decision,norm,size,er,erdos_renyi_50,transformer,63.32,0.67,65.77,61.92,62.28
+decision,norm,size loss,er,erdos_renyi_50,transformer,31.94,15.29,28.56,37.62,29.63
+decision,norm,size,er,erdos_renyi_50,transformer + RWSE,62.12,0.47,63.99,60.60,61.77
+decision,norm,size loss,er,erdos_renyi_50,transformer + RWSE,31.22,7.99,26.40,34.73,32.52
+decision,norm,size,er,erdos_renyi_50,readout FastMap,69.10,0.39,67.29,74.85,65.14
+decision,norm,size loss,er,erdos_renyi_50,readout FastMap,25.31,4.07,24.50,22.86,28.57
+decision,norm,size,er,erdos_renyi_50,readout edges only,56.75,0.32,60.00,50.25,60.00
+decision,norm,size loss,er,erdos_renyi_50,readout edges only,36.76,0.78,30.92,46.93,32.44
+decision,norm,size,er,erdos_renyi_50,readout Node2Vec,60.43,0.44,60.00,61.26,60.04
+decision,norm,size,er,erdos_renyi_50,readout DeepWalk,63.30,0.31,60.13,69.41,60.36
+decision,norm,size,er,erdos_renyi_50,"readout FastMap, fixed",65.47,0.38,61.83,71.08,63.51
+decision,norm,size,er,erdos_renyi_50,readout coordinates only,71.52,0.61,71.75,82.79,60.02
+decision,norm,size,er,erdos_renyi_50,readout shuffled,63.44,0.27,63.17,67.00,60.15
+decision,norm,size,er,erdos_renyi_50,readout attention,73.39,0.34,73.30,78.27,68.60
+decision,norm,size,er,erdos_renyi_100,"floor (n, k, k/n)",53.76,0.11,60.02,41.25,60.00
+decision,norm,size loss,er,erdos_renyi_100,"floor (n, k, k/n)",21.24,1.32,16.75,38.01,8.95
+decision,norm,size,er,erdos_renyi_100,FastMap + NN-Graph,55.57,0.29,60.46,40.88,65.38
+decision,norm,size loss,er,erdos_renyi_100,FastMap + NN-Graph,39.65,2.44,33.04,55.42,30.50
+decision,norm,size,er,erdos_renyi_100,Node2Vec + NN-Graph,57.45,0.69,62.76,52.30,57.28
+decision,norm,size loss,er,erdos_renyi_100,Node2Vec + NN-Graph,38.46,1.66,31.27,44.39,39.71
+decision,norm,size,er,erdos_renyi_100,DeepWalk + NN-Graph,64.65,0.76,66.69,61.50,65.76
+decision,norm,size loss,er,erdos_renyi_100,DeepWalk + NN-Graph,31.02,2.26,27.30,34.84,30.93
+decision,norm,size,er,erdos_renyi_100,Graph2Vec,59.45,1.00,65.36,53.00,60.00
+decision,norm,size loss,er,erdos_renyi_100,Graph2Vec,34.70,3.43,28.05,41.45,34.59
+decision,norm,size,er,erdos_renyi_100,GIN,54.55,0.03,56.52,53.62,53.50
+decision,norm,size loss,er,erdos_renyi_100,GIN,40.83,4.58,39.40,43.97,39.14
+decision,norm,size,er,erdos_renyi_100,GIN + RWSE,52.85,0.05,52.69,46.54,59.33
+decision,norm,size loss,er,erdos_renyi_100,GIN + RWSE,42.98,3.46,40.36,51.87,36.70
+decision,norm,size,er,erdos_renyi_100,transformer,54.49,0.08,57.44,48.75,57.28
+decision,norm,size loss,er,erdos_renyi_100,transformer,40.61,6.32,37.51,46.77,37.54
+decision,norm,size,er,erdos_renyi_100,transformer + RWSE,54.37,0.09,54.19,49.52,59.40
+decision,norm,size loss,er,erdos_renyi_100,transformer + RWSE,41.85,7.98,40.61,48.23,36.69
+decision,norm,size,er,erdos_renyi_100,readout FastMap,57.60,0.54,60.15,49.63,63.02
+decision,norm,size,er,erdos_renyi_100,readout edges only,53.33,0.00,60.00,40.00,60.00
+decision,norm,size,er,erdos_renyi_100,readout Node2Vec,57.14,0.39,60.00,51.41,60.00
+decision,norm,size,er,erdos_renyi_100,readout DeepWalk,58.56,0.43,60.00,55.67,60.00
+decision,norm,size,er,erdos_renyi_100,"readout FastMap, fixed",56.37,0.40,61.01,48.20,59.89
+decision,norm,size,er,erdos_renyi_100,readout coordinates only,58.99,0.65,57.35,59.60,60.00
+decision,norm,size,er,erdos_renyi_100,readout shuffled,54.81,0.24,60.00,44.42,60.00
+decision,norm,size,er,erdos_renyi_100,readout attention,57.18,0.30,60.80,50.43,60.30
+decision,norm,size,ba,barabasi_albert_50,"floor (n, k, k/n)",65.30,0.79,62.08,73.81,60.00
+decision,norm,size loss,ba,barabasi_albert_50,"floor (n, k, k/n)",12.11,1.05,3.56,3.73,29.02
+decision,norm,size,ba,barabasi_albert_50,FastMap + NN-Graph,77.13,0.77,71.53,79.78,80.08
+decision,norm,size loss,ba,barabasi_albert_50,FastMap + NN-Graph,10.25,3.01,6.59,8.48,15.66
+decision,norm,size,ba,barabasi_albert_50,Node2Vec + NN-Graph,80.77,0.68,75.78,82.66,83.88
+decision,norm,size loss,ba,barabasi_albert_50,Node2Vec + NN-Graph,7.52,6.37,5.62,4.65,12.29
+decision,norm,size,ba,barabasi_albert_50,DeepWalk + NN-Graph,70.69,0.69,49.92,72.40,89.73
+decision,norm,size loss,ba,barabasi_albert_50,DeepWalk + NN-Graph,17.66,7.55,30.79,15.30,6.91
+decision,norm,size,ba,barabasi_albert_50,Graph2Vec,71.73,0.68,71.74,83.46,60.00
+decision,norm,size loss,ba,barabasi_albert_50,Graph2Vec,13.19,2.29,3.10,0.70,35.76
+decision,norm,size,ba,barabasi_albert_50,GIN,71.91,0.49,68.35,74.10,73.29
+decision,norm,size loss,ba,barabasi_albert_50,GIN,22.72,4.19,24.53,17.66,25.96
+decision,norm,size,ba,barabasi_albert_50,GIN + RWSE,71.15,0.50,74.11,71.46,67.89
+decision,norm,size loss,ba,barabasi_albert_50,GIN + RWSE,21.41,7.20,16.01,19.48,28.75
+decision,norm,size,ba,barabasi_albert_50,transformer,78.33,0.55,73.33,81.02,80.64
+decision,norm,size loss,ba,barabasi_albert_50,transformer,16.20,10.67,19.47,12.16,16.96
+decision,norm,size,ba,barabasi_albert_50,transformer + RWSE,78.47,0.36,80.67,75.56,79.19
+decision,norm,size loss,ba,barabasi_albert_50,transformer + RWSE,14.73,7.06,8.27,17.54,18.38
+decision,norm,size,ba,barabasi_albert_50,readout FastMap,75.94,0.54,65.02,82.87,79.93
+decision,norm,size loss,ba,barabasi_albert_50,readout FastMap,13.76,3.43,17.12,6.67,17.50
+decision,norm,size,ba,barabasi_albert_50,readout edges only,58.05,0.55,62.29,51.84,60.02
+decision,norm,size loss,ba,barabasi_albert_50,readout edges only,31.75,4.52,19.67,38.95,36.65
+decision,norm,size,ba,barabasi_albert_50,readout Node2Vec,61.61,0.61,63.29,48.37,73.17
+decision,norm,size,ba,barabasi_albert_50,readout DeepWalk,61.38,0.50,66.90,47.78,69.47
+decision,norm,size,ba,barabasi_albert_50,"readout FastMap, fixed",71.26,0.55,65.44,71.40,76.95
+decision,norm,size,ba,barabasi_albert_50,readout coordinates only,69.70,0.66,70.01,78.53,60.55
+decision,norm,size,ba,barabasi_albert_50,readout shuffled,74.40,0.60,65.71,78.60,78.89
+decision,norm,size,ba,barabasi_albert_50,readout attention,76.32,0.41,61.39,81.46,86.09
+decision,norm,size,ba,barabasi_albert_100,"floor (n, k, k/n)",59.54,0.75,56.02,62.61,60.00
+decision,norm,size loss,ba,barabasi_albert_100,"floor (n, k, k/n)",15.96,1.98,9.36,8.85,29.67
+decision,norm,size,ba,barabasi_albert_100,FastMap + NN-Graph,53.81,0.45,61.13,46.93,53.37
+decision,norm,size loss,ba,barabasi_albert_100,FastMap + NN-Graph,32.21,5.61,13.96,40.41,42.25
+decision,norm,size,ba,barabasi_albert_100,Node2Vec + NN-Graph,60.87,0.50,64.73,67.71,50.16
+decision,norm,size loss,ba,barabasi_albert_100,Node2Vec + NN-Graph,21.36,14.13,8.68,12.95,42.45
+decision,norm,size,ba,barabasi_albert_100,DeepWalk + NN-Graph,54.45,0.56,43.68,46.63,73.03
+decision,norm,size loss,ba,barabasi_albert_100,DeepWalk + NN-Graph,30.50,8.54,29.87,37.94,23.68
+decision,norm,size,ba,barabasi_albert_100,Graph2Vec,63.02,0.72,56.74,72.33,60.00
+decision,norm,size loss,ba,barabasi_albert_100,Graph2Vec,15.52,3.19,10.88,-0.15,35.83
+decision,norm,size,ba,barabasi_albert_100,GIN,59.32,0.24,58.08,62.75,57.14
+decision,norm,size loss,ba,barabasi_albert_100,GIN,32.93,9.81,31.00,27.22,40.58
+decision,norm,size,ba,barabasi_albert_100,GIN + RWSE,59.66,0.28,59.85,59.34,59.79
+decision,norm,size loss,ba,barabasi_albert_100,GIN + RWSE,33.13,5.59,28.96,32.16,38.28
+decision,norm,size,ba,barabasi_albert_100,transformer,58.45,0.44,56.90,63.07,55.39
+decision,norm,size loss,ba,barabasi_albert_100,transformer,32.60,4.23,29.51,27.21,41.08
+decision,norm,size,ba,barabasi_albert_100,transformer + RWSE,59.82,0.23,60.45,58.45,60.56
+decision,norm,size loss,ba,barabasi_albert_100,transformer + RWSE,32.03,5.32,27.70,30.93,37.45
+decision,norm,size,ba,barabasi_albert_100,readout FastMap,64.53,0.40,60.89,69.40,63.31
+decision,norm,size,ba,barabasi_albert_100,readout edges only,55.08,0.25,60.46,44.77,60.00
+decision,norm,size,ba,barabasi_albert_100,readout Node2Vec,53.05,0.16,58.06,41.08,60.00
+decision,norm,size,ba,barabasi_albert_100,readout DeepWalk,54.67,0.22,62.11,41.90,60.00
+decision,norm,size,ba,barabasi_albert_100,"readout FastMap, fixed",57.92,0.40,61.55,51.21,60.99
+decision,norm,size,ba,barabasi_albert_100,readout coordinates only,58.43,0.60,59.25,56.05,60.00
+decision,norm,size,ba,barabasi_albert_100,readout shuffled,60.04,0.47,61.43,57.77,60.92
+decision,norm,size,ba,barabasi_albert_100,readout attention,63.05,0.59,60.00,62.85,66.28
+decision,norm,size,ba,barabasi_albert_200,"floor (n, k, k/n)",55.45,0.46,49.19,57.16,60.00
+decision,norm,size loss,ba,barabasi_albert_200,"floor (n, k, k/n)",18.67,2.86,16.10,11.39,28.51
+decision,norm,size,ba,barabasi_albert_200,FastMap + NN-Graph,48.19,0.27,56.62,41.28,46.69
+decision,norm,size loss,ba,barabasi_albert_200,FastMap + NN-Graph,31.72,6.85,10.40,35.73,49.02
+decision,norm,size,ba,barabasi_albert_200,Node2Vec + NN-Graph,51.80,0.28,61.08,54.33,40.00
+decision,norm,size loss,ba,barabasi_albert_200,Node2Vec + NN-Graph,26.00,11.07,5.92,15.37,56.73
+decision,norm,size,ba,barabasi_albert_200,DeepWalk + NN-Graph,42.42,0.27,45.96,41.28,40.04
+decision,norm,size loss,ba,barabasi_albert_200,DeepWalk + NN-Graph,37.81,3.38,22.64,34.40,56.39
+decision,norm,size,ba,barabasi_albert_200,Graph2Vec,53.89,0.51,44.98,56.69,60.00
+decision,norm,size loss,ba,barabasi_albert_200,Graph2Vec,21.62,3.76,19.20,9.48,36.17
+decision,norm,size,ba,barabasi_albert_200,GIN,56.21,0.06,56.19,60.19,52.25
+decision,norm,size loss,ba,barabasi_albert_200,GIN,30.29,9.85,23.00,23.90,43.97
+decision,norm,size,ba,barabasi_albert_200,GIN + RWSE,56.35,0.18,57.56,57.04,54.44
+decision,norm,size loss,ba,barabasi_albert_200,GIN + RWSE,32.30,8.30,23.67,28.80,44.43
+decision,norm,size,ba,barabasi_albert_200,transformer,50.63,0.13,50.07,54.75,47.06
+decision,norm,size,ba,barabasi_albert_200,transformer + RWSE,51.99,0.11,50.37,52.47,53.13
+decision,norm,size,ba,barabasi_albert_200,readout FastMap,59.24,0.30,60.18,56.84,60.72
+decision,norm,size,ba,barabasi_albert_200,readout edges only,54.20,0.11,60.11,42.50,60.00
+decision,norm,size,ba,barabasi_albert_200,readout Node2Vec,53.43,0.07,59.14,41.13,60.00
+decision,norm,size,ba,barabasi_albert_200,readout DeepWalk,53.38,0.04,59.89,40.23,60.00
+decision,norm,size,ba,barabasi_albert_200,"readout FastMap, fixed",54.83,0.19,59.52,44.66,60.30
+decision,norm,size,ba,barabasi_albert_200,readout coordinates only,52.53,0.33,53.33,44.26,60.00
+decision,norm,size,ba,barabasi_albert_200,readout shuffled,55.33,0.28,59.87,46.11,60.00
+decision,norm,size,ba,barabasi_albert_200,readout attention,52.72,0.34,60.00,50.38,47.78
+decision,norm,size,ba,barabasi_albert_500,"floor (n, k, k/n)",51.78,0.26,45.95,49.38,60.00
+decision,norm,size loss,ba,barabasi_albert_500,"floor (n, k, k/n)",22.31,1.60,16.68,20.56,29.70
+decision,norm,size,ba,barabasi_albert_500,FastMap + NN-Graph,47.13,0.24,55.07,40.05,46.27
+decision,norm,size loss,ba,barabasi_albert_500,FastMap + NN-Graph,27.18,8.52,4.32,28.02,49.21
+decision,norm,size,ba,barabasi_albert_500,Node2Vec + NN-Graph,49.21,0.17,60.00,47.62,40.00
+decision,norm,size loss,ba,barabasi_albert_500,Node2Vec + NN-Graph,24.57,5.63,-0.63,17.43,56.90
+decision,norm,size,ba,barabasi_albert_500,DeepWalk + NN-Graph,43.51,0.25,50.48,40.04,40.00
+decision,norm,size loss,ba,barabasi_albert_500,DeepWalk + NN-Graph,31.68,2.99,8.24,30.04,56.75
+decision,norm,size,ba,barabasi_albert_500,Graph2Vec,48.58,0.26,41.38,44.37,60.00
+decision,norm,size loss,ba,barabasi_albert_500,Graph2Vec,25.96,2.44,19.83,21.84,36.19
+decision,norm,size,ba,barabasi_albert_500,GIN,55.76,0.07,56.82,59.80,50.66
+decision,norm,size,ba,barabasi_albert_500,GIN + RWSE,54.99,0.06,57.75,54.90,52.31
+decision,norm,size,ba,barabasi_albert_500,transformer,48.21,0.10,49.09,50.67,44.88
+decision,norm,size,ba,barabasi_albert_500,transformer + RWSE,49.15,0.10,48.76,48.55,50.13
+decision,norm,size,ba,barabasi_albert_500,readout FastMap,57.20,0.18,60.00,51.47,60.14
+decision,norm,size,ba,barabasi_albert_500,readout edges only,53.80,0.06,59.98,41.43,60.00
+decision,norm,size,ba,barabasi_albert_500,readout Node2Vec,53.72,0.06,59.51,41.86,59.77
+decision,norm,size,ba,barabasi_albert_500,readout DeepWalk,53.34,0.01,60.01,40.01,60.00
+decision,norm,size,ba,barabasi_albert_500,"readout FastMap, fixed",53.54,0.11,58.60,41.98,60.05
+decision,norm,size,ba,barabasi_albert_500,readout coordinates only,49.77,0.17,48.32,40.97,60.00
+decision,norm,size,ba,barabasi_albert_500,readout shuffled,53.45,0.07,59.12,41.23,60.00
+decision,norm,size,ba,barabasi_albert_500,readout attention,50.23,0.18,60.00,46.64,44.05
+decision,norm,size,ws,watts_strogatz_50,"floor (n, k, k/n)",67.61,0.84,68.92,73.92,60.00
+decision,norm,size loss,ws,watts_strogatz_50,"floor (n, k, k/n)",10.15,2.40,-0.19,1.43,29.21
+decision,norm,size,ws,watts_strogatz_50,FastMap + NN-Graph,85.21,0.54,80.39,89.49,85.76
+decision,norm,size loss,ws,watts_strogatz_50,FastMap + NN-Graph,7.94,3.14,6.81,5.84,11.18
+decision,norm,size,ws,watts_strogatz_50,Node2Vec + NN-Graph,87.36,0.58,84.79,91.92,85.36
+decision,norm,size loss,ws,watts_strogatz_50,Node2Vec + NN-Graph,5.84,2.13,3.66,2.72,11.15
+decision,norm,size,ws,watts_strogatz_50,DeepWalk + NN-Graph,83.92,0.68,72.50,93.10,86.15
+decision,norm,size loss,ws,watts_strogatz_50,DeepWalk + NN-Graph,9.66,4.63,16.17,1.41,11.39
+decision,norm,size,ws,watts_strogatz_50,Graph2Vec,79.74,0.42,86.47,92.76,60.00
+decision,norm,size loss,ws,watts_strogatz_50,Graph2Vec,13.33,0.78,1.24,1.12,37.65
+decision,norm,size,ws,watts_strogatz_50,GIN,77.95,0.51,75.76,85.21,72.87
+decision,norm,size loss,ws,watts_strogatz_50,GIN,15.19,5.91,15.03,6.00,24.53
+decision,norm,size,ws,watts_strogatz_50,GIN + RWSE,80.15,0.27,86.05,89.01,65.38
+decision,norm,size loss,ws,watts_strogatz_50,GIN + RWSE,15.43,2.16,7.67,6.12,32.49
+decision,norm,size,ws,watts_strogatz_50,transformer,84.30,0.34,85.39,90.76,76.75
+decision,norm,size loss,ws,watts_strogatz_50,transformer,9.37,9.67,4.31,2.85,20.96
+decision,norm,size,ws,watts_strogatz_50,transformer + RWSE,79.83,0.28,88.32,85.24,65.92
+decision,norm,size loss,ws,watts_strogatz_50,transformer + RWSE,16.07,3.87,3.68,12.40,32.12
+decision,norm,size,ws,watts_strogatz_50,readout FastMap,67.65,0.74,64.41,69.77,68.75
+decision,norm,size loss,ws,watts_strogatz_50,readout FastMap,26.79,1.21,25.12,24.22,31.03
+decision,norm,size,ws,watts_strogatz_50,readout edges only,65.88,0.86,63.83,71.72,62.09
+decision,norm,size loss,ws,watts_strogatz_50,readout edges only,28.18,1.57,25.95,22.23,36.35
+decision,norm,size,ws,watts_strogatz_50,readout Node2Vec,66.80,0.88,71.31,68.56,60.54
+decision,norm,size,ws,watts_strogatz_50,readout DeepWalk,67.15,0.70,71.14,69.76,60.55
+decision,norm,size,ws,watts_strogatz_50,"readout FastMap, fixed",68.60,0.83,69.59,67.59,68.63
+decision,norm,size,ws,watts_strogatz_50,readout coordinates only,67.67,0.75,68.63,73.77,60.61
+decision,norm,size,ws,watts_strogatz_50,readout shuffled,67.39,0.78,64.08,68.88,69.20
+decision,norm,size,ws,watts_strogatz_50,readout attention,70.98,0.66,61.01,70.85,81.06
+decision,norm,size,ws,watts_strogatz_100,"floor (n, k, k/n)",62.48,0.73,61.15,66.30,60.00
+decision,norm,size loss,ws,watts_strogatz_100,"floor (n, k, k/n)",18.93,3.05,9.24,18.45,29.12
+decision,norm,size,ws,watts_strogatz_100,FastMap + NN-Graph,66.41,0.47,62.49,71.88,64.85
+decision,norm,size loss,ws,watts_strogatz_100,FastMap + NN-Graph,26.24,6.67,20.82,24.48,33.41
+decision,norm,size,ws,watts_strogatz_100,Node2Vec + NN-Graph,69.27,0.58,72.85,72.54,62.42
+decision,norm,size loss,ws,watts_strogatz_100,Node2Vec + NN-Graph,22.50,7.40,11.15,21.14,35.20
+decision,norm,size,ws,watts_strogatz_100,DeepWalk + NN-Graph,66.90,0.82,54.41,81.48,64.82
+decision,norm,size loss,ws,watts_strogatz_100,DeepWalk + NN-Graph,26.00,5.15,31.30,13.33,33.36
+decision,norm,size,ws,watts_strogatz_100,Graph2Vec,73.53,0.64,75.93,84.65,60.00
+decision,norm,size loss,ws,watts_strogatz_100,Graph2Vec,16.00,1.65,2.91,7.10,37.99
+decision,norm,size,ws,watts_strogatz_100,GIN,65.33,0.66,66.39,71.27,58.33
+decision,norm,size loss,ws,watts_strogatz_100,GIN,25.38,3.25,20.48,18.15,37.51
+decision,norm,size,ws,watts_strogatz_100,GIN + RWSE,70.34,0.32,71.23,78.20,61.58
+decision,norm,size loss,ws,watts_strogatz_100,GIN + RWSE,24.15,4.38,18.68,16.75,37.01
+decision,norm,size,ws,watts_strogatz_100,transformer,72.61,0.33,71.69,81.24,64.89
+decision,norm,size loss,ws,watts_strogatz_100,transformer,19.10,4.35,13.45,11.15,32.69
+decision,norm,size,ws,watts_strogatz_100,transformer + RWSE,68.68,0.30,75.09,70.78,60.17
+decision,norm,size loss,ws,watts_strogatz_100,transformer + RWSE,26.17,4.13,14.70,26.42,37.40
+decision,norm,size,ws,watts_strogatz_100,readout FastMap,60.48,0.63,60.91,60.23,60.30
+decision,norm,size,ws,watts_strogatz_100,readout edges only,60.45,0.67,60.03,61.31,60.00
+decision,norm,size,ws,watts_strogatz_100,readout Node2Vec,58.93,0.49,63.20,53.58,60.00
+decision,norm,size,ws,watts_strogatz_100,readout DeepWalk,60.30,0.56,65.12,55.78,60.00
+decision,norm,size,ws,watts_strogatz_100,"readout FastMap, fixed",59.58,0.57,62.51,55.64,60.58
+decision,norm,size,ws,watts_strogatz_100,readout coordinates only,56.85,0.43,56.28,54.26,60.00
+decision,norm,size,ws,watts_strogatz_100,readout shuffled,60.35,0.64,61.22,59.63,60.21
+decision,norm,size,ws,watts_strogatz_100,readout attention,62.37,0.56,60.02,59.18,67.91
+decision,norm,size,ws,watts_strogatz_200,"floor (n, k, k/n)",58.96,0.52,57.24,59.64,60.00
+decision,norm,size loss,ws,watts_strogatz_200,"floor (n, k, k/n)",21.72,4.70,13.04,22.86,29.26
+decision,norm,size,ws,watts_strogatz_200,FastMap + NN-Graph,55.53,0.33,51.94,61.53,53.10
+decision,norm,size loss,ws,watts_strogatz_200,FastMap + NN-Graph,35.05,3.90,28.95,30.57,45.62
+decision,norm,size,ws,watts_strogatz_200,Node2Vec + NN-Graph,56.32,0.48,64.36,54.30,50.30
+decision,norm,size loss,ws,watts_strogatz_200,Node2Vec + NN-Graph,31.56,11.00,13.89,33.82,46.96
+decision,norm,size,ws,watts_strogatz_200,DeepWalk + NN-Graph,54.82,0.40,47.99,62.77,53.69
+decision,norm,size loss,ws,watts_strogatz_200,DeepWalk + NN-Graph,34.79,3.54,31.61,27.56,45.19
+decision,norm,size,ws,watts_strogatz_200,Graph2Vec,64.91,0.57,62.93,71.80,60.00
+decision,norm,size loss,ws,watts_strogatz_200,Graph2Vec,20.44,2.22,6.88,16.15,38.30
+decision,norm,size,ws,watts_strogatz_200,GIN,59.73,0.44,61.54,62.57,55.08
+decision,norm,size loss,ws,watts_strogatz_200,GIN,28.56,2.05,19.25,24.98,41.46
+decision,norm,size,ws,watts_strogatz_200,GIN + RWSE,62.73,0.24,61.29,66.24,60.65
+decision,norm,size loss,ws,watts_strogatz_200,GIN + RWSE,29.37,6.16,24.13,26.07,37.91
+decision,norm,size,ws,watts_strogatz_200,transformer,63.42,0.34,60.82,69.62,59.81
+decision,norm,size,ws,watts_strogatz_200,transformer + RWSE,61.50,0.23,65.20,59.43,59.86
+decision,norm,size,ws,watts_strogatz_200,readout FastMap,58.26,0.43,60.70,54.04,60.04
+decision,norm,size,ws,watts_strogatz_200,readout edges only,57.84,0.44,60.00,53.51,60.00
+decision,norm,size,ws,watts_strogatz_200,readout Node2Vec,57.47,0.31,60.11,52.29,60.00
+decision,norm,size,ws,watts_strogatz_200,readout DeepWalk,57.93,0.36,61.14,52.64,60.00
+decision,norm,size,ws,watts_strogatz_200,"readout FastMap, fixed",56.56,0.28,58.02,51.54,60.12
+decision,norm,size,ws,watts_strogatz_200,readout coordinates only,54.99,0.22,53.73,51.25,60.00
+decision,norm,size,ws,watts_strogatz_200,readout shuffled,58.22,0.44,60.99,53.59,60.08
+decision,norm,size,ws,watts_strogatz_200,readout attention,57.31,0.29,60.00,51.82,60.10
+ratio,raw,in-family,er,er,"floor (n, k, k/n)",6.60,0.30,8.62,5.05,6.12
+ratio,raw,in-family,er,er,FastMap + NN-Graph,2.01,0.11,2.22,1.61,2.21
+ratio,raw,in-family,er,er,Node2Vec + NN-Graph,1.95,0.09,2.20,1.58,2.07
+ratio,raw,in-family,er,er,DeepWalk + NN-Graph,2.05,0.08,2.37,1.68,2.08
+ratio,raw,in-family,er,er,Graph2Vec,2.60,0.60,3.04,2.05,2.71
+ratio,raw,in-family,er,er,GIN,1.72,0.11,1.95,1.36,1.83
+ratio,raw,in-family,er,er,GIN + RWSE,1.65,0.09,1.85,1.32,1.79
+ratio,raw,in-family,er,er,transformer,1.68,0.13,1.95,1.36,1.74
+ratio,raw,in-family,er,er,transformer + RWSE,1.63,0.12,1.79,1.34,1.77
+ratio,raw,in-family,er,er,readout FastMap,1.84,0.14,2.19,1.56,1.78
+ratio,raw,in-family,er,er,readout edges only,1.91,0.09,2.17,1.62,1.95
+ratio,raw,in-family,er,er,readout Node2Vec,1.83,0.07,2.11,1.56,1.81
+ratio,raw,in-family,er,er,readout DeepWalk,1.87,0.08,2.16,1.60,1.86
+ratio,raw,in-family,ba,ba,"floor (n, k, k/n)",3.91,0.20,5.86,3.33,2.53
+ratio,raw,in-family,ba,ba,FastMap + NN-Graph,2.23,0.18,3.43,2.10,1.17
+ratio,raw,in-family,ba,ba,Node2Vec + NN-Graph,2.09,0.16,3.03,2.04,1.19
+ratio,raw,in-family,ba,ba,DeepWalk + NN-Graph,2.34,0.23,3.66,2.10,1.26
+ratio,raw,in-family,ba,ba,Graph2Vec,2.40,0.23,3.76,2.19,1.25
+ratio,raw,in-family,ba,ba,GIN,1.39,0.11,1.68,1.60,0.87
+ratio,raw,in-family,ba,ba,GIN + RWSE,1.34,0.09,1.52,1.65,0.85
+ratio,raw,in-family,ba,ba,transformer,1.23,0.08,1.35,1.54,0.79
+ratio,raw,in-family,ba,ba,transformer + RWSE,1.26,0.15,1.35,1.66,0.76
+ratio,raw,in-family,ba,ba,readout FastMap,1.86,0.15,2.73,1.87,0.97
+ratio,raw,in-family,ba,ba,readout edges only,1.94,0.12,2.91,1.95,0.96
+ratio,raw,in-family,ba,ba,readout Node2Vec,1.73,0.17,2.37,1.86,0.96
+ratio,raw,in-family,ba,ba,readout DeepWalk,1.82,0.09,2.59,1.91,0.96
+ratio,raw,in-family,ws,ws,"floor (n, k, k/n)",3.29,0.18,4.26,2.97,2.64
+ratio,raw,in-family,ws,ws,FastMap + NN-Graph,1.62,0.09,2.16,1.35,1.34
+ratio,raw,in-family,ws,ws,Node2Vec + NN-Graph,1.55,0.11,1.96,1.39,1.31
+ratio,raw,in-family,ws,ws,DeepWalk + NN-Graph,1.58,0.06,1.97,1.39,1.39
+ratio,raw,in-family,ws,ws,Graph2Vec,1.51,0.08,1.99,1.31,1.23
+ratio,raw,in-family,ws,ws,GIN,1.43,0.09,1.78,1.23,1.27
+ratio,raw,in-family,ws,ws,GIN + RWSE,1.30,0.09,1.54,1.25,1.12
+ratio,raw,in-family,ws,ws,transformer,1.42,0.07,1.75,1.26,1.26
+ratio,raw,in-family,ws,ws,transformer + RWSE,1.29,0.07,1.56,1.35,0.96
+ratio,raw,in-family,ws,ws,readout FastMap,1.38,0.10,1.77,1.19,1.20
+ratio,raw,in-family,ws,ws,readout edges only,1.45,0.03,1.90,1.21,1.23
+ratio,raw,in-family,ws,ws,readout Node2Vec,1.33,0.05,1.71,1.12,1.17
+ratio,raw,in-family,ws,ws,readout DeepWalk,1.37,0.09,1.75,1.15,1.22
+ratio,raw,family,er,ba,"floor (n, k, k/n)",8.21,0.51,15.15,3.50,5.97
+ratio,raw,family loss,er,ba,"floor (n, k, k/n)",4.30,0.63,9.29,0.17,3.43
+ratio,raw,family,er,ba,FastMap + NN-Graph,3.78,0.38,5.74,3.40,2.21
+ratio,raw,family loss,er,ba,FastMap + NN-Graph,1.55,0.33,2.32,1.30,1.04
+ratio,raw,family,er,ba,Node2Vec + NN-Graph,3.70,0.30,5.83,3.09,2.17
+ratio,raw,family loss,er,ba,Node2Vec + NN-Graph,1.61,0.29,2.80,1.06,0.98
+ratio,raw,family,er,ba,DeepWalk + NN-Graph,3.85,0.40,6.44,2.94,2.18
+ratio,raw,family loss,er,ba,DeepWalk + NN-Graph,1.51,0.42,2.78,0.83,0.92
+ratio,raw,family,er,ba,Graph2Vec,4.72,0.26,8.83,2.10,3.24
+ratio,raw,family loss,er,ba,Graph2Vec,2.33,0.26,5.08,-0.09,1.98
+ratio,raw,family,er,ba,GIN,2.13,0.37,2.66,2.00,1.71
+ratio,raw,family loss,er,ba,GIN,0.74,0.28,0.98,0.40,0.84
+ratio,raw,family,er,ba,GIN + RWSE,2.26,0.19,2.34,2.13,2.31
+ratio,raw,family loss,er,ba,GIN + RWSE,0.92,0.23,0.82,0.48,1.46
+ratio,raw,family,er,ba,transformer,3.12,1.08,2.91,2.78,3.67
+ratio,raw,family loss,er,ba,transformer,1.89,1.07,1.56,1.25,2.88
+ratio,raw,family,er,ba,transformer + RWSE,2.39,0.51,2.65,2.59,1.92
+ratio,raw,family loss,er,ba,transformer + RWSE,1.13,0.62,1.30,0.94,1.16
+ratio,raw,family,er,ba,readout FastMap,3.63,0.39,6.57,2.15,2.17
+ratio,raw,family loss,er,ba,readout FastMap,1.77,0.26,3.84,0.28,1.20
+ratio,raw,family,er,ba,readout edges only,3.33,0.44,5.91,2.48,1.60
+ratio,raw,family loss,er,ba,readout edges only,1.39,0.40,2.99,0.53,0.64
+ratio,raw,family,er,ba,readout Node2Vec,2.93,0.47,3.99,2.72,2.07
+ratio,raw,family loss,er,ba,readout Node2Vec,1.20,0.32,1.61,0.86,1.12
+ratio,raw,family,er,ba,readout DeepWalk,3.14,0.55,4.96,2.56,1.91
+ratio,raw,family loss,er,ba,readout DeepWalk,1.32,0.52,2.37,0.64,0.95
+ratio,raw,family,er,ws,"floor (n, k, k/n)",5.61,0.50,5.60,4.43,6.81
+ratio,raw,family loss,er,ws,"floor (n, k, k/n)",2.32,0.50,1.33,1.46,4.17
+ratio,raw,family,er,ws,FastMap + NN-Graph,2.76,0.25,4.45,1.76,2.08
+ratio,raw,family loss,er,ws,FastMap + NN-Graph,1.15,0.26,2.29,0.41,0.74
+ratio,raw,family,er,ws,Node2Vec + NN-Graph,2.87,0.18,3.82,1.87,2.91
+ratio,raw,family loss,er,ws,Node2Vec + NN-Graph,1.31,0.23,1.86,0.48,1.60
+ratio,raw,family,er,ws,DeepWalk + NN-Graph,3.55,0.25,4.41,2.30,3.94
+ratio,raw,family loss,er,ws,DeepWalk + NN-Graph,1.97,0.30,2.43,0.91,2.55
+ratio,raw,family,er,ws,Graph2Vec,3.10,0.47,5.46,1.66,2.19
+ratio,raw,family loss,er,ws,Graph2Vec,1.60,0.46,3.48,0.35,0.96
+ratio,raw,family,er,ws,GIN,2.31,0.39,3.67,1.63,1.64
+ratio,raw,family loss,er,ws,GIN,0.89,0.31,1.89,0.40,0.36
+ratio,raw,family,er,ws,GIN + RWSE,2.66,0.81,2.69,3.05,2.23
+ratio,raw,family loss,er,ws,GIN + RWSE,1.35,0.85,1.15,1.81,1.11
+ratio,raw,family,er,ws,transformer,2.38,0.71,3.31,1.84,1.99
+ratio,raw,family loss,er,ws,transformer,0.96,0.72,1.56,0.58,0.73
+ratio,raw,family,er,ws,transformer + RWSE,2.58,0.55,1.94,2.37,3.43
+ratio,raw,family loss,er,ws,transformer + RWSE,1.29,0.62,0.37,1.02,2.47
+ratio,raw,family,er,ws,readout FastMap,3.22,0.62,5.56,2.32,1.79
+ratio,raw,family loss,er,ws,readout FastMap,1.84,0.63,3.79,1.14,0.58
+ratio,raw,family,er,ws,readout edges only,3.28,0.61,5.78,2.35,1.72
+ratio,raw,family loss,er,ws,readout edges only,1.84,0.62,3.88,1.13,0.49
+ratio,raw,family,er,ws,readout Node2Vec,3.30,0.25,5.08,3.01,1.81
+ratio,raw,family loss,er,ws,readout Node2Vec,1.97,0.22,3.37,1.90,0.64
+ratio,raw,family,er,ws,readout DeepWalk,3.19,0.32,5.41,2.18,1.99
+ratio,raw,family loss,er,ws,readout DeepWalk,1.82,0.28,3.67,1.03,0.77
+ratio,raw,family,ba,er,"floor (n, k, k/n)",9.64,0.55,15.92,5.76,7.23
+ratio,raw,family loss,ba,er,"floor (n, k, k/n)",3.04,0.60,7.30,0.71,1.11
+ratio,raw,family,ba,er,FastMap + NN-Graph,4.25,0.42,6.17,4.05,2.53
+ratio,raw,family loss,ba,er,FastMap + NN-Graph,2.24,0.39,3.95,2.44,0.32
+ratio,raw,family,ba,er,Node2Vec + NN-Graph,2.76,0.24,3.62,2.40,2.24
+ratio,raw,family loss,ba,er,Node2Vec + NN-Graph,0.81,0.21,1.42,0.83,0.17
+ratio,raw,family,ba,er,DeepWalk + NN-Graph,2.98,0.27,3.98,2.61,2.36
+ratio,raw,family loss,ba,er,DeepWalk + NN-Graph,0.94,0.19,1.60,0.93,0.29
+ratio,raw,family,ba,er,Graph2Vec,7.31,0.71,12.44,3.76,5.73
+ratio,raw,family loss,ba,er,Graph2Vec,4.71,0.68,9.39,1.70,3.02
+ratio,raw,family,ba,er,GIN,23.38,8.39,20.73,16.96,32.45
+ratio,raw,family loss,ba,er,GIN,21.66,8.33,18.78,15.60,30.61
+ratio,raw,family,ba,er,GIN + RWSE,20.00,16.36,26.03,8.01,25.96
+ratio,raw,family loss,ba,er,GIN + RWSE,18.35,16.45,24.18,6.69,24.17
+ratio,raw,family,ba,er,transformer,32.51,27.08,9.33,28.74,59.47
+ratio,raw,family loss,ba,er,transformer,30.83,27.07,7.38,27.37,57.74
+ratio,raw,family,ba,er,transformer + RWSE,7.95,3.06,7.92,8.11,7.83
+ratio,raw,family loss,ba,er,transformer + RWSE,6.32,3.09,6.13,6.78,6.06
+ratio,raw,family,ba,er,readout FastMap,4.71,0.99,9.22,2.42,2.49
+ratio,raw,family loss,ba,er,readout FastMap,2.87,1.12,7.03,0.86,0.71
+ratio,raw,family,ba,er,readout edges only,10.33,2.01,19.60,8.62,2.76
+ratio,raw,family loss,ba,er,readout edges only,8.42,1.98,17.43,7.00,0.81
+ratio,raw,family,ba,er,readout Node2Vec,4.77,1.59,5.40,5.31,3.59
+ratio,raw,family loss,ba,er,readout Node2Vec,2.94,1.62,3.29,3.76,1.78
+ratio,raw,family,ba,er,readout DeepWalk,6.37,1.27,9.12,7.09,2.90
+ratio,raw,family loss,ba,er,readout DeepWalk,4.50,1.25,6.97,5.49,1.04
+ratio,raw,family,ba,ws,"floor (n, k, k/n)",5.63,0.25,11.05,3.27,2.56
+ratio,raw,family loss,ba,ws,"floor (n, k, k/n)",2.34,0.20,6.79,0.30,-0.08
+ratio,raw,family,ba,ws,FastMap + NN-Graph,3.72,0.62,7.22,1.93,2.02
+ratio,raw,family loss,ba,ws,FastMap + NN-Graph,2.10,0.61,5.06,0.57,0.68
+ratio,raw,family,ba,ws,Node2Vec + NN-Graph,2.65,0.30,3.77,2.13,2.04
+ratio,raw,family loss,ba,ws,Node2Vec + NN-Graph,1.10,0.34,1.81,0.75,0.73
+ratio,raw,family,ba,ws,DeepWalk + NN-Graph,3.14,0.42,4.92,1.88,2.62
+ratio,raw,family loss,ba,ws,DeepWalk + NN-Graph,1.55,0.44,2.94,0.49,1.23
+ratio,raw,family,ba,ws,Graph2Vec,5.13,0.76,9.62,2.87,2.89
+ratio,raw,family loss,ba,ws,Graph2Vec,3.62,0.74,7.64,1.56,1.66
+ratio,raw,family,ba,ws,GIN,2.90,0.30,4.72,1.97,2.02
+ratio,raw,family loss,ba,ws,GIN,1.48,0.34,2.95,0.74,0.75
+ratio,raw,family,ba,ws,GIN + RWSE,2.99,1.02,4.36,2.60,2.01
+ratio,raw,family loss,ba,ws,GIN + RWSE,1.69,1.00,2.82,1.35,0.89
+ratio,raw,family,ba,ws,transformer,2.44,0.66,2.94,2.43,1.96
+ratio,raw,family loss,ba,ws,transformer,1.02,0.61,1.19,1.17,0.70
+ratio,raw,family,ba,ws,transformer + RWSE,2.57,0.48,3.11,2.26,2.35
+ratio,raw,family loss,ba,ws,transformer + RWSE,1.28,0.48,1.55,0.90,1.39
+ratio,raw,family,ba,ws,readout FastMap,2.81,0.64,4.60,2.10,1.73
+ratio,raw,family loss,ba,ws,readout FastMap,1.42,0.60,2.84,0.91,0.52
+ratio,raw,family,ba,ws,readout edges only,3.06,0.73,4.30,3.49,1.40
+ratio,raw,family loss,ba,ws,readout edges only,1.62,0.72,2.40,2.28,0.17
+ratio,raw,family,ba,ws,readout Node2Vec,3.68,0.64,6.68,2.57,1.78
+ratio,raw,family loss,ba,ws,readout Node2Vec,2.35,0.62,4.97,1.46,0.61
+ratio,raw,family,ba,ws,readout DeepWalk,3.87,0.70,7.26,2.86,1.49
+ratio,raw,family loss,ba,ws,readout DeepWalk,2.50,0.66,5.51,1.71,0.28
+ratio,raw,family,ws,er,"floor (n, k, k/n)",8.12,0.57,9.78,6.62,7.98
+ratio,raw,family loss,ws,er,"floor (n, k, k/n)",1.53,0.53,1.16,1.57,1.86
+ratio,raw,family,ws,er,FastMap + NN-Graph,3.36,0.12,3.59,1.86,4.62
+ratio,raw,family loss,ws,er,FastMap + NN-Graph,1.34,0.13,1.38,0.24,2.41
+ratio,raw,family,ws,er,Node2Vec + NN-Graph,3.17,0.41,2.76,2.48,4.27
+ratio,raw,family loss,ws,er,Node2Vec + NN-Graph,1.22,0.41,0.55,0.91,2.19
+ratio,raw,family,ws,er,DeepWalk + NN-Graph,3.13,0.20,3.03,2.20,4.16
+ratio,raw,family loss,ws,er,DeepWalk + NN-Graph,1.08,0.16,0.65,0.52,2.08
+ratio,raw,family,ws,er,Graph2Vec,6.81,0.26,8.66,5.06,6.70
+ratio,raw,family loss,ws,er,Graph2Vec,4.20,0.50,5.62,3.01,3.98
+ratio,raw,family,ws,er,GIN,21.19,20.39,29.95,6.48,27.14
+ratio,raw,family loss,ws,er,GIN,19.47,20.43,27.99,5.11,25.31
+ratio,raw,family,ws,er,GIN + RWSE,34.34,26.69,32.55,10.11,60.36
+ratio,raw,family loss,ws,er,GIN + RWSE,32.69,26.74,30.70,8.80,58.57
+ratio,raw,family,ws,er,transformer,35.87,80.16,78.93,9.06,19.61
+ratio,raw,family loss,ws,er,transformer,34.19,80.09,76.98,7.69,17.88
+ratio,raw,family,ws,er,transformer + RWSE,9.72,6.03,17.00,6.29,5.88
+ratio,raw,family loss,ws,er,transformer + RWSE,8.09,5.94,15.21,4.95,4.11
+ratio,raw,family,ws,er,readout FastMap,3.21,0.99,4.44,3.10,2.08
+ratio,raw,family loss,ws,er,readout FastMap,1.36,0.91,2.24,1.54,0.31
+ratio,raw,family,ws,er,readout edges only,6.95,2.31,14.78,2.70,3.36
+ratio,raw,family loss,ws,er,readout edges only,5.03,2.33,12.61,1.08,1.41
+ratio,raw,family,ws,er,readout Node2Vec,3.06,0.30,3.18,3.16,2.84
+ratio,raw,family loss,ws,er,readout Node2Vec,1.24,0.29,1.08,1.61,1.03
+ratio,raw,family,ws,er,readout DeepWalk,3.06,0.64,4.22,2.61,2.34
+ratio,raw,family loss,ws,er,readout DeepWalk,1.19,0.59,2.07,1.01,0.48
+ratio,raw,family,ws,ba,"floor (n, k, k/n)",6.06,0.20,11.44,3.82,2.92
+ratio,raw,family loss,ws,ba,"floor (n, k, k/n)",2.15,0.22,5.58,0.49,0.38
+ratio,raw,family,ws,ba,FastMap + NN-Graph,4.38,0.46,8.09,3.05,2.01
+ratio,raw,family loss,ws,ba,FastMap + NN-Graph,2.15,0.38,4.66,0.95,0.84
+ratio,raw,family,ws,ba,Node2Vec + NN-Graph,3.69,0.31,6.03,2.87,2.19
+ratio,raw,family loss,ws,ba,Node2Vec + NN-Graph,1.61,0.25,3.00,0.83,0.99
+ratio,raw,family,ws,ba,DeepWalk + NN-Graph,4.29,0.42,8.34,2.77,1.74
+ratio,raw,family loss,ws,ba,DeepWalk + NN-Graph,1.94,0.42,4.68,0.67,0.48
+ratio,raw,family,ws,ba,Graph2Vec,4.41,0.51,8.38,3.01,1.85
+ratio,raw,family loss,ws,ba,Graph2Vec,2.02,0.43,4.62,0.83,0.60
+ratio,raw,family,ws,ba,GIN,3.89,1.57,4.80,3.33,3.55
+ratio,raw,family loss,ws,ba,GIN,2.51,1.60,3.11,1.73,2.67
+ratio,raw,family,ws,ba,GIN + RWSE,3.49,1.79,3.55,2.48,4.45
+ratio,raw,family loss,ws,ba,GIN + RWSE,2.15,1.79,2.03,0.82,3.61
+ratio,raw,family,ws,ba,transformer,3.87,1.32,5.02,3.78,2.80
+ratio,raw,family loss,ws,ba,transformer,2.64,1.29,3.67,2.25,2.01
+ratio,raw,family,ws,ba,transformer + RWSE,2.96,1.63,3.05,2.71,3.12
+ratio,raw,family loss,ws,ba,transformer + RWSE,1.70,1.71,1.70,1.06,2.36
+ratio,raw,family,ws,ba,readout FastMap,2.62,0.35,3.89,2.34,1.63
+ratio,raw,family loss,ws,ba,readout FastMap,0.76,0.34,1.16,0.47,0.66
+ratio,raw,family,ws,ba,readout edges only,3.12,0.32,3.48,3.83,2.06
+ratio,raw,family loss,ws,ba,readout edges only,1.18,0.33,0.57,1.88,1.09
+ratio,raw,family,ws,ba,readout Node2Vec,2.52,0.43,3.33,2.41,1.81
+ratio,raw,family loss,ws,ba,readout Node2Vec,0.79,0.43,0.96,0.56,0.85
+ratio,raw,family,ws,ba,readout DeepWalk,2.81,0.84,4.14,2.54,1.74
+ratio,raw,family loss,ws,ba,readout DeepWalk,0.99,0.82,1.56,0.62,0.78
+ratio,raw,two families,er+ba,ws,"floor (n, k, k/n)",4.48,0.32,5.39,3.72,4.32
+ratio,raw,two families,er+ba,ws,FastMap + NN-Graph,3.37,0.83,5.95,2.03,2.14
+ratio,raw,two families,er+ba,ws,Node2Vec + NN-Graph,2.64,0.40,2.90,2.68,2.35
+ratio,raw,two families,er+ba,ws,DeepWalk + NN-Graph,3.47,0.18,4.50,2.45,3.45
+ratio,raw,two families,er+ba,ws,Graph2Vec,3.53,0.58,6.77,1.62,2.22
+ratio,raw,two families,er+ba,ws,GIN,2.60,0.43,4.45,1.88,1.45
+ratio,raw,two families,er+ba,ws,GIN + RWSE,2.82,0.91,3.87,2.73,1.87
+ratio,raw,two families,er+ba,ws,transformer,2.05,0.78,2.71,1.66,1.79
+ratio,raw,two families,er+ba,ws,transformer + RWSE,2.56,1.40,2.72,2.70,2.27
+ratio,raw,two families,er+ws,ba,"floor (n, k, k/n)",6.66,0.52,13.33,3.30,3.35
+ratio,raw,two families,er+ws,ba,FastMap + NN-Graph,4.13,0.47,7.05,3.28,2.08
+ratio,raw,two families,er+ws,ba,Node2Vec + NN-Graph,3.66,0.42,5.87,3.19,1.92
+ratio,raw,two families,er+ws,ba,DeepWalk + NN-Graph,4.10,0.38,7.29,3.01,1.99
+ratio,raw,two families,er+ws,ba,Graph2Vec,4.49,0.65,8.75,2.24,2.49
+ratio,raw,two families,er+ws,ba,GIN,2.10,0.37,2.79,1.84,1.68
+ratio,raw,two families,er+ws,ba,GIN + RWSE,2.34,0.38,2.60,2.12,2.30
+ratio,raw,two families,er+ws,ba,transformer,2.59,1.04,2.69,2.21,2.87
+ratio,raw,two families,er+ws,ba,transformer + RWSE,2.53,0.37,3.06,2.44,2.10
+ratio,raw,two families,ba+ws,er,"floor (n, k, k/n)",8.69,0.57,12.31,6.16,7.60
+ratio,raw,two families,ba+ws,er,FastMap + NN-Graph,4.26,1.03,6.08,3.81,2.89
+ratio,raw,two families,ba+ws,er,Node2Vec + NN-Graph,3.44,0.44,4.37,3.48,2.48
+ratio,raw,two families,ba+ws,er,DeepWalk + NN-Graph,3.29,0.27,3.87,3.05,2.94
+ratio,raw,two families,ba+ws,er,Graph2Vec,7.94,1.18,13.57,4.15,6.08
+ratio,raw,two families,ba+ws,er,GIN,19.12,20.70,10.85,15.30,31.21
+ratio,raw,two families,ba+ws,er,GIN + RWSE,14.47,10.04,19.57,8.81,15.03
+ratio,raw,two families,ba+ws,er,transformer,9.19,5.17,12.47,4.46,10.66
+ratio,raw,two families,ba+ws,er,transformer + RWSE,6.10,4.32,8.51,4.07,5.73
+ratio,raw,size,er,erdos_renyi_50,"floor (n, k, k/n)",7.68,0.27,12.95,5.60,4.49
+ratio,raw,size loss,er,erdos_renyi_50,"floor (n, k, k/n)",3.45,4.39,6.80,3.04,0.52
+ratio,raw,size,er,erdos_renyi_50,FastMap + NN-Graph,4.40,0.07,7.76,1.59,3.85
+ratio,raw,size loss,er,erdos_renyi_50,FastMap + NN-Graph,3.59,3.54,6.69,1.21,2.88
+ratio,raw,size,er,erdos_renyi_50,Node2Vec + NN-Graph,3.08,0.06,4.14,1.73,3.39
+ratio,raw,size loss,er,erdos_renyi_50,Node2Vec + NN-Graph,2.27,0.92,3.11,1.35,2.37
+ratio,raw,size,er,erdos_renyi_50,DeepWalk + NN-Graph,3.09,0.07,3.15,2.29,3.83
+ratio,raw,size loss,er,erdos_renyi_50,DeepWalk + NN-Graph,2.29,2.64,2.12,1.90,2.85
+ratio,raw,size,er,erdos_renyi_50,Graph2Vec,7.30,0.17,8.40,3.74,9.76
+ratio,raw,size loss,er,erdos_renyi_50,Graph2Vec,5.98,3.41,6.58,2.95,8.40
+ratio,raw,size,er,erdos_renyi_50,GIN,17.48,0.84,12.91,26.26,13.26
+ratio,raw,size loss,er,erdos_renyi_50,GIN,16.82,15.46,11.91,26.12,12.42
+ratio,raw,size,er,erdos_renyi_50,GIN + RWSE,35.25,2.23,24.13,14.94,66.69
+ratio,raw,size loss,er,erdos_renyi_50,GIN + RWSE,36.29,78.02,24.52,15.07,69.27
+ratio,raw,size,er,erdos_renyi_50,transformer,9.54,0.35,11.31,10.22,7.09
+ratio,raw,size loss,er,erdos_renyi_50,transformer,8.98,8.53,10.42,10.14,6.39
+ratio,raw,size,er,erdos_renyi_50,transformer + RWSE,16.73,1.17,14.01,9.32,26.87
+ratio,raw,size loss,er,erdos_renyi_50,transformer + RWSE,16.62,22.06,13.41,9.16,27.29
+ratio,raw,size,er,erdos_renyi_50,readout FastMap,7.65,0.09,13.68,4.03,5.25
+ratio,raw,size loss,er,erdos_renyi_50,readout FastMap,6.89,4.51,12.63,3.72,4.31
+ratio,raw,size,er,erdos_renyi_50,readout edges only,8.57,0.07,16.23,3.45,6.02
+ratio,raw,size loss,er,erdos_renyi_50,readout edges only,7.75,4.88,15.18,3.02,5.05
+ratio,raw,size,er,erdos_renyi_50,readout Node2Vec,4.70,0.04,6.73,2.87,4.50
+ratio,raw,size,er,erdos_renyi_50,readout DeepWalk,4.80,0.03,8.04,3.70,2.67
+ratio,raw,size,er,erdos_renyi_100,"floor (n, k, k/n)",29.93,0.13,49.15,25.29,15.35
+ratio,raw,size loss,er,erdos_renyi_100,"floor (n, k, k/n)",27.24,13.02,45.09,23.93,12.69
+ratio,raw,size,er,erdos_renyi_100,FastMap + NN-Graph,15.63,0.07,33.45,4.37,9.08
+ratio,raw,size loss,er,erdos_renyi_100,FastMap + NN-Graph,15.28,8.52,32.84,4.18,8.80
+ratio,raw,size,er,erdos_renyi_100,Node2Vec + NN-Graph,11.74,0.05,18.65,5.31,11.26
+ratio,raw,size loss,er,erdos_renyi_100,Node2Vec + NN-Graph,11.44,3.87,18.16,5.10,11.05
+ratio,raw,size,er,erdos_renyi_100,DeepWalk + NN-Graph,12.38,0.06,12.79,5.57,18.78
+ratio,raw,size loss,er,erdos_renyi_100,DeepWalk + NN-Graph,12.04,10.96,12.25,5.35,18.52
+ratio,raw,size,er,erdos_renyi_100,Graph2Vec,16.17,0.13,20.87,9.18,18.46
+ratio,raw,size loss,er,erdos_renyi_100,Graph2Vec,15.51,7.24,19.79,8.70,18.04
+ratio,raw,size,er,erdos_renyi_100,GIN,301.50,18.71,211.25,437.91,255.34
+ratio,raw,size loss,er,erdos_renyi_100,GIN,282.74,755.80,195.59,418.87,233.75
+ratio,raw,size,er,erdos_renyi_100,GIN + RWSE,771.65,61.45,501.16,353.78,1460.00
+ratio,raw,size loss,er,erdos_renyi_100,GIN + RWSE,752.62,2708.94,488.65,345.17,1424.03
+ratio,raw,size,er,erdos_renyi_100,transformer,332.07,25.69,437.12,478.56,80.54
+ratio,raw,size loss,er,erdos_renyi_100,transformer,319.68,560.24,444.62,435.72,78.69
+ratio,raw,size,er,erdos_renyi_100,transformer + RWSE,464.58,41.97,536.09,156.39,701.26
+ratio,raw,size loss,er,erdos_renyi_100,transformer + RWSE,441.27,673.73,514.48,147.32,662.02
+ratio,raw,size,er,erdos_renyi_100,readout FastMap,31.91,0.45,53.07,18.84,23.84
+ratio,raw,size,er,erdos_renyi_100,readout edges only,37.84,0.13,63.04,20.29,30.20
+ratio,raw,size,er,erdos_renyi_100,readout Node2Vec,11.83,0.11,17.77,8.67,9.05
+ratio,raw,size,er,erdos_renyi_100,readout DeepWalk,16.16,0.08,28.41,13.49,6.57
+ratio,raw,size,ba,barabasi_albert_50,"floor (n, k, k/n)",7.85,0.12,8.17,3.35,12.03
+ratio,raw,size loss,ba,barabasi_albert_50,"floor (n, k, k/n)",4.70,3.51,2.89,0.35,10.88
+ratio,raw,size,ba,barabasi_albert_50,FastMap + NN-Graph,6.20,0.07,7.91,8.81,1.89
+ratio,raw,size loss,ba,barabasi_albert_50,FastMap + NN-Graph,4.85,5.35,5.60,7.54,1.40
+ratio,raw,size,ba,barabasi_albert_50,Node2Vec + NN-Graph,4.33,0.05,5.31,6.36,1.30
+ratio,raw,size loss,ba,barabasi_albert_50,Node2Vec + NN-Graph,3.07,2.38,3.25,5.10,0.87
+ratio,raw,size,ba,barabasi_albert_50,DeepWalk + NN-Graph,5.86,0.06,7.76,7.88,1.94
+ratio,raw,size loss,ba,barabasi_albert_50,DeepWalk + NN-Graph,4.56,5.31,5.62,6.58,1.49
+ratio,raw,size,ba,barabasi_albert_50,Graph2Vec,4.60,0.10,3.48,2.21,8.12
+ratio,raw,size loss,ba,barabasi_albert_50,Graph2Vec,2.91,0.38,0.63,0.47,7.62
+ratio,raw,size,ba,barabasi_albert_50,GIN,5.83,0.08,6.89,4.51,6.10
+ratio,raw,size loss,ba,barabasi_albert_50,GIN,5.18,3.06,5.95,3.84,5.75
+ratio,raw,size,ba,barabasi_albert_50,GIN + RWSE,5.92,0.17,4.50,7.49,5.77
+ratio,raw,size loss,ba,barabasi_albert_50,GIN + RWSE,5.25,3.18,3.56,6.67,5.50
+ratio,raw,size,ba,barabasi_albert_50,transformer,4.47,0.07,4.73,3.45,5.24
+ratio,raw,size loss,ba,barabasi_albert_50,transformer,3.83,1.93,3.84,2.74,4.90
+ratio,raw,size,ba,barabasi_albert_50,transformer + RWSE,4.75,0.06,3.08,4.92,6.25
+ratio,raw,size loss,ba,barabasi_albert_50,transformer + RWSE,4.03,1.24,2.19,4.02,5.88
+ratio,raw,size,ba,barabasi_albert_50,readout FastMap,5.38,0.17,6.35,6.29,3.50
+ratio,raw,size loss,ba,barabasi_albert_50,readout FastMap,4.29,4.63,4.59,5.18,3.12
+ratio,raw,size,ba,barabasi_albert_50,readout edges only,5.74,0.08,11.48,3.03,2.70
+ratio,raw,size loss,ba,barabasi_albert_50,readout edges only,4.53,3.89,9.47,1.85,2.29
+ratio,raw,size,ba,barabasi_albert_50,readout Node2Vec,9.45,0.21,7.04,18.51,2.80
+ratio,raw,size,ba,barabasi_albert_50,readout DeepWalk,6.42,0.07,5.26,9.94,4.04
+ratio,raw,size,ba,barabasi_albert_100,"floor (n, k, k/n)",21.22,0.10,15.61,5.02,43.02
+ratio,raw,size loss,ba,barabasi_albert_100,"floor (n, k, k/n)",18.43,19.75,10.72,2.12,42.46
+ratio,raw,size,ba,barabasi_albert_100,FastMap + NN-Graph,22.75,0.08,27.53,34.71,5.99
+ratio,raw,size loss,ba,barabasi_albert_100,FastMap + NN-Graph,21.76,21.87,25.65,33.83,5.79
+ratio,raw,size,ba,barabasi_albert_100,Node2Vec + NN-Graph,16.31,0.04,17.68,26.86,4.39
+ratio,raw,size loss,ba,barabasi_albert_100,Node2Vec + NN-Graph,15.46,5.23,16.16,26.01,4.20
+ratio,raw,size,ba,barabasi_albert_100,DeepWalk + NN-Graph,21.63,0.05,22.52,35.58,6.79
+ratio,raw,size loss,ba,barabasi_albert_100,DeepWalk + NN-Graph,20.71,21.22,20.88,34.67,6.59
+ratio,raw,size,ba,barabasi_albert_100,Graph2Vec,6.04,0.09,3.62,2.52,11.98
+ratio,raw,size loss,ba,barabasi_albert_100,Graph2Vec,4.60,0.38,0.92,1.09,11.78
+ratio,raw,size,ba,barabasi_albert_100,GIN,27.84,0.75,21.84,22.85,38.82
+ratio,raw,size loss,ba,barabasi_albert_100,GIN,27.74,25.45,21.52,22.99,38.73
+ratio,raw,size,ba,barabasi_albert_100,GIN + RWSE,22.25,0.71,16.59,28.58,21.59
+ratio,raw,size loss,ba,barabasi_albert_100,GIN + RWSE,21.99,29.87,16.42,28.34,21.22
+ratio,raw,size,ba,barabasi_albert_100,transformer,17.64,0.41,11.22,16.67,25.04
+ratio,raw,size loss,ba,barabasi_albert_100,transformer,17.25,13.44,10.75,16.28,24.73
+ratio,raw,size,ba,barabasi_albert_100,transformer + RWSE,19.24,0.25,8.91,21.85,26.96
+ratio,raw,size loss,ba,barabasi_albert_100,transformer + RWSE,18.72,9.62,8.19,21.54,26.43
+ratio,raw,size,ba,barabasi_albert_100,readout FastMap,21.05,0.41,19.39,26.84,16.92
+ratio,raw,size,ba,barabasi_albert_100,readout edges only,19.75,0.10,30.57,17.58,11.10
+ratio,raw,size,ba,barabasi_albert_100,readout Node2Vec,74.65,1.87,10.73,197.33,15.90
+ratio,raw,size,ba,barabasi_albert_100,readout DeepWalk,54.67,0.61,17.32,126.24,20.46
+ratio,raw,size,ba,barabasi_albert_200,"floor (n, k, k/n)",50.02,0.07,31.84,9.84,108.38
+ratio,raw,size loss,ba,barabasi_albert_200,"floor (n, k, k/n)",47.41,57.51,27.15,7.01,108.07
+ratio,raw,size,ba,barabasi_albert_200,FastMap + NN-Graph,59.72,0.08,71.51,93.77,13.87
+ratio,raw,size loss,ba,barabasi_albert_200,FastMap + NN-Graph,59.09,54.31,70.42,93.05,13.80
+ratio,raw,size,ba,barabasi_albert_200,Node2Vec + NN-Graph,42.40,0.04,45.18,70.82,11.18
+ratio,raw,size loss,ba,barabasi_albert_200,Node2Vec + NN-Graph,41.73,15.87,43.99,70.11,11.09
+ratio,raw,size,ba,barabasi_albert_200,DeepWalk + NN-Graph,56.47,0.05,55.54,96.65,17.23
+ratio,raw,size loss,ba,barabasi_albert_200,DeepWalk + NN-Graph,55.87,56.33,54.52,95.94,17.14
+ratio,raw,size,ba,barabasi_albert_200,Graph2Vec,6.95,0.08,4.21,2.96,13.69
+ratio,raw,size loss,ba,barabasi_albert_200,Graph2Vec,5.57,0.79,1.82,1.35,13.53
+ratio,raw,size,ba,barabasi_albert_200,GIN,86.58,3.31,55.15,76.06,128.54
+ratio,raw,size loss,ba,barabasi_albert_200,GIN,85.12,93.61,53.59,73.71,128.04
+ratio,raw,size,ba,barabasi_albert_200,GIN + RWSE,67.90,2.37,47.49,77.23,78.99
+ratio,raw,size loss,ba,barabasi_albert_200,GIN + RWSE,68.55,116.38,48.16,77.01,80.48
+ratio,raw,size,ba,barabasi_albert_200,transformer,51.40,1.71,23.56,61.08,69.55
+ratio,raw,size,ba,barabasi_albert_200,transformer + RWSE,57.11,1.05,25.61,67.12,78.60
+ratio,raw,size,ba,barabasi_albert_200,readout FastMap,75.30,1.22,75.06,105.49,45.37
+ratio,raw,size,ba,barabasi_albert_200,readout edges only,93.50,0.58,144.07,90.35,46.07
+ratio,raw,size,ba,barabasi_albert_200,readout Node2Vec,451.64,10.90,35.69,1233.42,85.80
+ratio,raw,size,ba,barabasi_albert_200,readout DeepWalk,346.09,4.75,95.69,886.15,56.43
+ratio,raw,size,ba,barabasi_albert_500,"floor (n, k, k/n)",137.55,0.07,80.23,25.10,307.32
+ratio,raw,size loss,ba,barabasi_albert_500,"floor (n, k, k/n)",134.90,172.63,75.38,22.13,307.20
+ratio,raw,size,ba,barabasi_albert_500,FastMap + NN-Graph,174.05,0.07,206.36,279.80,35.98
+ratio,raw,size loss,ba,barabasi_albert_500,FastMap + NN-Graph,173.54,152.35,205.27,279.30,36.04
+ratio,raw,size,ba,barabasi_albert_500,Node2Vec + NN-Graph,121.76,0.03,127.93,205.28,32.09
+ratio,raw,size loss,ba,barabasi_albert_500,Node2Vec + NN-Graph,121.36,52.89,127.28,204.76,32.04
+ratio,raw,size,ba,barabasi_albert_500,DeepWalk + NN-Graph,164.36,0.03,159.16,284.50,49.43
+ratio,raw,size loss,ba,barabasi_albert_500,DeepWalk + NN-Graph,163.99,161.71,158.56,283.99,49.41
+ratio,raw,size,ba,barabasi_albert_500,Graph2Vec,7.71,0.07,4.88,3.39,14.85
+ratio,raw,size loss,ba,barabasi_albert_500,Graph2Vec,6.49,1.05,2.82,1.75,14.89
+ratio,raw,size,ba,barabasi_albert_500,GIN,327.36,14.23,195.06,330.00,457.03
+ratio,raw,size,ba,barabasi_albert_500,GIN + RWSE,247.82,9.71,174.90,262.28,306.26
+ratio,raw,size,ba,barabasi_albert_500,transformer,188.81,7.38,79.16,294.45,192.82
+ratio,raw,size,ba,barabasi_albert_500,transformer + RWSE,221.38,6.60,101.31,307.26,255.57
+ratio,raw,size,ba,barabasi_albert_500,readout FastMap,418.62,8.53,495.34,577.95,182.57
+ratio,raw,size,ba,barabasi_albert_500,readout edges only,721.07,1.92,1132.18,693.99,337.04
+ratio,raw,size,ba,barabasi_albert_500,readout Node2Vec,3894.70,97.94,295.74,10411.69,976.67
+ratio,raw,size,ba,barabasi_albert_500,readout DeepWalk,3017.62,48.51,692.89,7736.49,623.49
+ratio,raw,size,ws,watts_strogatz_50,"floor (n, k, k/n)",5.41,0.10,4.13,2.73,9.35
+ratio,raw,size loss,ws,watts_strogatz_50,"floor (n, k, k/n)",2.84,2.54,0.20,0.01,8.30
+ratio,raw,size,ws,watts_strogatz_50,FastMap + NN-Graph,4.65,0.05,5.12,4.11,4.72
+ratio,raw,size loss,ws,watts_strogatz_50,FastMap + NN-Graph,3.75,3.35,3.65,3.33,4.28
+ratio,raw,size,ws,watts_strogatz_50,Node2Vec + NN-Graph,4.50,0.06,4.88,4.16,4.45
+ratio,raw,size loss,ws,watts_strogatz_50,Node2Vec + NN-Graph,3.69,3.71,3.64,3.40,4.02
+ratio,raw,size,ws,watts_strogatz_50,DeepWalk + NN-Graph,5.69,0.07,7.50,5.29,4.27
+ratio,raw,size loss,ws,watts_strogatz_50,DeepWalk + NN-Graph,4.85,5.78,6.21,4.52,3.83
+ratio,raw,size,ws,watts_strogatz_50,Graph2Vec,3.41,0.06,1.80,0.83,7.60
+ratio,raw,size loss,ws,watts_strogatz_50,Graph2Vec,2.64,0.14,0.44,0.19,7.28
+ratio,raw,size,ws,watts_strogatz_50,GIN,5.57,0.23,6.09,5.14,5.48
+ratio,raw,size loss,ws,watts_strogatz_50,GIN,4.89,1.97,5.09,4.47,5.10
+ratio,raw,size,ws,watts_strogatz_50,GIN + RWSE,3.66,0.06,1.88,3.54,5.58
+ratio,raw,size loss,ws,watts_strogatz_50,GIN + RWSE,3.02,1.10,0.92,2.90,5.23
+ratio,raw,size,ws,watts_strogatz_50,transformer,4.97,0.14,6.05,4.00,4.85
+ratio,raw,size loss,ws,watts_strogatz_50,transformer,4.27,3.36,5.04,3.31,4.47
+ratio,raw,size,ws,watts_strogatz_50,transformer + RWSE,3.67,0.04,2.34,4.12,4.54
+ratio,raw,size loss,ws,watts_strogatz_50,transformer + RWSE,3.03,1.34,1.42,3.43,4.23
+ratio,raw,size,ws,watts_strogatz_50,readout FastMap,6.28,0.07,5.50,10.35,3.00
+ratio,raw,size loss,ws,watts_strogatz_50,readout FastMap,5.53,4.91,4.41,9.60,2.58
+ratio,raw,size,ws,watts_strogatz_50,readout edges only,5.29,0.08,7.49,4.77,3.62
+ratio,raw,size loss,ws,watts_strogatz_50,readout edges only,4.54,3.64,6.33,4.08,3.20
+ratio,raw,size,ws,watts_strogatz_50,readout Node2Vec,6.20,0.06,4.13,11.44,3.04
+ratio,raw,size,ws,watts_strogatz_50,readout DeepWalk,6.40,0.08,4.12,11.06,4.02
+ratio,raw,size,ws,watts_strogatz_100,"floor (n, k, k/n)",11.16,0.08,4.49,3.01,25.98
+ratio,raw,size loss,ws,watts_strogatz_100,"floor (n, k, k/n)",8.78,17.14,0.60,0.25,25.49
+ratio,raw,size,ws,watts_strogatz_100,FastMap + NN-Graph,17.79,0.06,19.12,17.12,17.14
+ratio,raw,size loss,ws,watts_strogatz_100,FastMap + NN-Graph,17.21,11.34,18.04,16.66,16.93
+ratio,raw,size,ws,watts_strogatz_100,Node2Vec + NN-Graph,16.91,0.06,18.75,16.33,15.66
+ratio,raw,size loss,ws,watts_strogatz_100,Node2Vec + NN-Graph,16.47,13.88,17.96,15.94,15.51
+ratio,raw,size,ws,watts_strogatz_100,DeepWalk + NN-Graph,20.21,0.04,24.85,20.03,15.76
+ratio,raw,size loss,ws,watts_strogatz_100,DeepWalk + NN-Graph,19.75,20.49,24.01,19.68,15.57
+ratio,raw,size,ws,watts_strogatz_100,Graph2Vec,4.63,0.06,1.96,0.77,11.15
+ratio,raw,size loss,ws,watts_strogatz_100,Graph2Vec,4.02,0.15,0.78,0.29,10.98
+ratio,raw,size,ws,watts_strogatz_100,GIN,18.69,0.62,13.44,13.39,29.23
+ratio,raw,size loss,ws,watts_strogatz_100,GIN,17.98,5.14,12.43,12.72,28.78
+ratio,raw,size,ws,watts_strogatz_100,GIN + RWSE,15.05,0.27,4.91,8.95,31.28
+ratio,raw,size loss,ws,watts_strogatz_100,GIN + RWSE,14.72,4.43,4.39,8.58,31.19
+ratio,raw,size,ws,watts_strogatz_100,transformer,17.97,0.39,19.66,9.92,24.33
+ratio,raw,size loss,ws,watts_strogatz_100,transformer,17.37,11.00,18.65,9.33,24.13
+ratio,raw,size,ws,watts_strogatz_100,transformer + RWSE,12.83,0.07,5.23,10.88,22.37
+ratio,raw,size loss,ws,watts_strogatz_100,transformer + RWSE,12.44,3.42,4.71,10.39,22.23
+ratio,raw,size,ws,watts_strogatz_100,readout FastMap,27.02,0.34,20.50,46.91,13.65
+ratio,raw,size,ws,watts_strogatz_100,readout edges only,23.51,0.08,35.99,26.12,8.43
+ratio,raw,size,ws,watts_strogatz_100,readout Node2Vec,26.39,0.23,13.37,60.44,5.34
+ratio,raw,size,ws,watts_strogatz_100,readout DeepWalk,26.09,0.34,18.02,53.03,7.23
+ratio,raw,size,ws,watts_strogatz_200,"floor (n, k, k/n)",22.67,0.07,5.45,4.37,58.20
+ratio,raw,size loss,ws,watts_strogatz_200,"floor (n, k, k/n)",20.57,52.33,2.08,1.71,57.94
+ratio,raw,size,ws,watts_strogatz_200,FastMap + NN-Graph,46.64,0.08,49.64,46.57,43.71
+ratio,raw,size loss,ws,watts_strogatz_200,FastMap + NN-Graph,46.23,29.96,48.71,46.25,43.74
+ratio,raw,size,ws,watts_strogatz_200,Node2Vec + NN-Graph,44.21,0.08,49.47,44.03,39.13
+ratio,raw,size loss,ws,watts_strogatz_200,Node2Vec + NN-Graph,43.93,34.70,48.79,43.84,39.18
+ratio,raw,size,ws,watts_strogatz_200,DeepWalk + NN-Graph,52.47,0.06,64.23,52.32,40.84
+ratio,raw,size loss,ws,watts_strogatz_200,DeepWalk + NN-Graph,52.19,50.17,63.56,52.17,40.83
+ratio,raw,size,ws,watts_strogatz_200,Graph2Vec,5.26,0.06,2.12,0.80,12.86
+ratio,raw,size loss,ws,watts_strogatz_200,Graph2Vec,4.66,0.32,0.95,0.34,12.69
+ratio,raw,size,ws,watts_strogatz_200,GIN,45.80,1.37,26.62,28.50,82.29
+ratio,raw,size loss,ws,watts_strogatz_200,GIN,44.27,13.08,25.12,26.75,80.94
+ratio,raw,size,ws,watts_strogatz_200,GIN + RWSE,41.18,0.74,12.19,19.84,91.51
+ratio,raw,size loss,ws,watts_strogatz_200,GIN + RWSE,40.23,10.92,11.54,19.19,89.97
+ratio,raw,size,ws,watts_strogatz_200,transformer,44.37,0.81,44.58,21.07,67.47
+ratio,raw,size,ws,watts_strogatz_200,transformer + RWSE,33.56,0.13,11.53,24.49,64.66
+ratio,raw,size,ws,watts_strogatz_200,readout FastMap,111.90,2.52,82.02,212.56,41.14
+ratio,raw,size,ws,watts_strogatz_200,readout edges only,103.73,0.06,161.85,125.58,23.77
+ratio,raw,size,ws,watts_strogatz_200,readout Node2Vec,128.48,1.72,48.49,321.35,15.61
+ratio,raw,size,ws,watts_strogatz_200,readout DeepWalk,122.99,2.11,79.20,271.66,18.12
+ratio,norm,in-family,er,er,"floor (n, k, k/n)",6.68,0.41,8.76,5.18,6.11
+ratio,norm,in-family,er,er,FastMap + NN-Graph,2.01,0.10,2.23,1.61,2.21
+ratio,norm,in-family,er,er,Node2Vec + NN-Graph,1.95,0.08,2.21,1.57,2.07
+ratio,norm,in-family,er,er,DeepWalk + NN-Graph,2.05,0.08,2.38,1.68,2.08
+ratio,norm,in-family,er,er,Graph2Vec,2.85,0.11,2.96,1.97,3.61
+ratio,norm,in-family,er,er,GIN,1.71,0.12,1.92,1.34,1.85
+ratio,norm,in-family,er,er,GIN + RWSE,1.62,0.11,1.81,1.28,1.79
+ratio,norm,in-family,er,er,transformer,1.69,0.08,1.95,1.36,1.76
+ratio,norm,in-family,er,er,transformer + RWSE,1.64,0.05,1.78,1.32,1.82
+ratio,norm,in-family,er,er,readout FastMap,1.94,0.13,2.33,1.71,1.79
+ratio,norm,in-family,er,er,readout edges only,2.27,0.19,2.71,1.93,2.18
+ratio,norm,in-family,er,er,readout Node2Vec,2.01,0.11,2.35,1.73,1.95
+ratio,norm,in-family,er,er,readout DeepWalk,2.11,0.17,2.45,1.79,2.09
+ratio,norm,in-family,er,er,"readout FastMap, fixed",2.46,0.12,2.98,2.13,2.28
+ratio,norm,in-family,er,er,readout coordinates only,2.40,0.19,2.86,1.85,2.50
+ratio,norm,in-family,er,er,readout shuffled,2.08,0.25,2.40,1.78,2.05
+ratio,norm,in-family,er,er,readout attention,1.90,0.13,2.24,1.70,1.77
+ratio,norm,in-family,ba,ba,"floor (n, k, k/n)",4.08,0.18,5.78,3.29,3.17
+ratio,norm,in-family,ba,ba,FastMap + NN-Graph,2.23,0.19,3.41,2.09,1.17
+ratio,norm,in-family,ba,ba,Node2Vec + NN-Graph,2.08,0.16,3.02,2.04,1.19
+ratio,norm,in-family,ba,ba,DeepWalk + NN-Graph,2.34,0.24,3.65,2.10,1.26
+ratio,norm,in-family,ba,ba,Graph2Vec,2.85,0.29,3.76,2.19,2.59
+ratio,norm,in-family,ba,ba,GIN,1.40,0.07,1.71,1.60,0.88
+ratio,norm,in-family,ba,ba,GIN + RWSE,1.36,0.12,1.54,1.66,0.87
+ratio,norm,in-family,ba,ba,transformer,1.28,0.13,1.42,1.56,0.87
+ratio,norm,in-family,ba,ba,transformer + RWSE,1.32,0.09,1.38,1.70,0.89
+ratio,norm,in-family,ba,ba,readout FastMap,1.96,0.09,2.83,1.91,1.14
+ratio,norm,in-family,ba,ba,readout edges only,2.18,0.12,2.94,2.24,1.37
+ratio,norm,in-family,ba,ba,readout Node2Vec,2.00,0.14,2.54,2.24,1.22
+ratio,norm,in-family,ba,ba,readout DeepWalk,2.01,0.12,2.66,2.14,1.23
+ratio,norm,in-family,ba,ba,"readout FastMap, fixed",2.41,0.11,3.60,2.21,1.43
+ratio,norm,in-family,ba,ba,readout coordinates only,2.45,0.26,3.78,1.92,1.64
+ratio,norm,in-family,ba,ba,readout shuffled,1.98,0.10,2.84,1.94,1.18
+ratio,norm,in-family,ba,ba,readout attention,1.89,0.13,2.73,1.84,1.11
+ratio,norm,in-family,ws,ws,"floor (n, k, k/n)",3.47,0.31,4.24,2.94,3.22
+ratio,norm,in-family,ws,ws,FastMap + NN-Graph,1.61,0.09,2.15,1.35,1.34
+ratio,norm,in-family,ws,ws,Node2Vec + NN-Graph,1.55,0.11,1.96,1.39,1.31
+ratio,norm,in-family,ws,ws,DeepWalk + NN-Graph,1.58,0.05,1.97,1.38,1.38
+ratio,norm,in-family,ws,ws,Graph2Vec,1.89,0.14,2.01,1.40,2.28
+ratio,norm,in-family,ws,ws,GIN,1.42,0.08,1.78,1.22,1.27
+ratio,norm,in-family,ws,ws,GIN + RWSE,1.34,0.13,1.57,1.28,1.16
+ratio,norm,in-family,ws,ws,transformer,1.45,0.06,1.75,1.32,1.28
+ratio,norm,in-family,ws,ws,transformer + RWSE,1.40,0.05,1.60,1.43,1.16
+ratio,norm,in-family,ws,ws,readout FastMap,1.48,0.09,1.84,1.32,1.26
+ratio,norm,in-family,ws,ws,readout edges only,1.57,0.05,2.02,1.50,1.18
+ratio,norm,in-family,ws,ws,readout Node2Vec,1.54,0.07,1.90,1.48,1.25
+ratio,norm,in-family,ws,ws,readout DeepWalk,1.52,0.12,1.88,1.35,1.33
+ratio,norm,in-family,ws,ws,"readout FastMap, fixed",1.94,0.12,2.41,1.80,1.62
+ratio,norm,in-family,ws,ws,readout coordinates only,1.71,0.11,2.17,1.44,1.52
+ratio,norm,in-family,ws,ws,readout shuffled,1.50,0.06,1.91,1.33,1.26
+ratio,norm,in-family,ws,ws,readout attention,1.45,0.07,1.78,1.31,1.26
+ratio,norm,family,er,ba,"floor (n, k, k/n)",8.24,0.42,15.29,3.41,6.02
+ratio,norm,family loss,er,ba,"floor (n, k, k/n)",4.16,0.49,9.51,0.12,2.86
+ratio,norm,family,er,ba,FastMap + NN-Graph,3.78,0.38,5.74,3.40,2.21
+ratio,norm,family loss,er,ba,FastMap + NN-Graph,1.56,0.32,2.33,1.30,1.04
+ratio,norm,family,er,ba,Node2Vec + NN-Graph,3.69,0.30,5.82,3.09,2.16
+ratio,norm,family loss,er,ba,Node2Vec + NN-Graph,1.61,0.28,2.80,1.05,0.97
+ratio,norm,family,er,ba,DeepWalk + NN-Graph,3.84,0.39,6.43,2.94,2.17
+ratio,norm,family loss,er,ba,DeepWalk + NN-Graph,1.51,0.41,2.78,0.83,0.91
+ratio,norm,family,er,ba,Graph2Vec,5.16,0.37,9.80,2.02,3.66
+ratio,norm,family loss,er,ba,Graph2Vec,2.32,0.16,6.05,-0.17,1.07
+ratio,norm,family,er,ba,GIN,2.30,0.54,3.14,1.93,1.82
+ratio,norm,family loss,er,ba,GIN,0.90,0.52,1.43,0.33,0.94
+ratio,norm,family,er,ba,GIN + RWSE,2.34,0.20,2.29,2.19,2.52
+ratio,norm,family loss,er,ba,GIN + RWSE,0.98,0.24,0.76,0.52,1.65
+ratio,norm,family,er,ba,transformer,3.17,0.51,2.82,2.88,3.83
+ratio,norm,family loss,er,ba,transformer,1.89,0.41,1.40,1.32,2.95
+ratio,norm,family,er,ba,transformer + RWSE,2.46,0.52,2.63,2.64,2.13
+ratio,norm,family loss,er,ba,transformer + RWSE,1.14,0.51,1.25,0.94,1.23
+ratio,norm,family,er,ba,readout FastMap,3.94,0.49,7.74,2.08,2.01
+ratio,norm,family loss,er,ba,readout FastMap,1.98,0.47,4.91,0.16,0.87
+ratio,norm,family,er,ba,readout edges only,3.81,0.55,5.72,3.02,2.68
+ratio,norm,family loss,er,ba,readout edges only,1.62,0.53,2.78,0.78,1.31
+ratio,norm,family,er,ba,readout Node2Vec,3.17,0.42,3.40,3.76,2.33
+ratio,norm,family loss,er,ba,readout Node2Vec,1.17,0.39,0.86,1.52,1.11
+ratio,norm,family,er,ba,readout DeepWalk,3.29,0.49,4.01,3.70,2.15
+ratio,norm,family loss,er,ba,readout DeepWalk,1.27,0.49,1.35,1.56,0.91
+ratio,norm,family,er,ba,"readout FastMap, fixed",4.59,0.37,8.92,2.64,2.22
+ratio,norm,family loss,er,ba,"readout FastMap, fixed",2.18,0.40,5.32,0.43,0.79
+ratio,norm,family,er,ba,readout coordinates only,4.59,0.22,9.45,2.11,2.22
+ratio,norm,family loss,er,ba,readout coordinates only,2.15,0.23,5.68,0.19,0.58
+ratio,norm,family,er,ba,readout shuffled,4.05,0.46,8.40,2.08,1.67
+ratio,norm,family loss,er,ba,readout shuffled,2.07,0.42,5.56,0.14,0.49
+ratio,norm,family,er,ba,readout attention,3.87,0.96,5.56,2.18,3.88
+ratio,norm,family loss,er,ba,readout attention,1.98,0.94,2.83,0.34,2.77
+ratio,norm,family,er,ws,"floor (n, k, k/n)",5.47,0.50,5.38,4.24,6.79
+ratio,norm,family loss,er,ws,"floor (n, k, k/n)",2.00,0.56,1.14,1.30,3.57
+ratio,norm,family,er,ws,FastMap + NN-Graph,2.78,0.24,4.49,1.77,2.09
+ratio,norm,family loss,er,ws,FastMap + NN-Graph,1.17,0.26,2.33,0.42,0.75
+ratio,norm,family,er,ws,Node2Vec + NN-Graph,2.87,0.19,3.83,1.87,2.91
+ratio,norm,family loss,er,ws,Node2Vec + NN-Graph,1.32,0.23,1.88,0.48,1.60
+ratio,norm,family,er,ws,DeepWalk + NN-Graph,3.55,0.26,4.41,2.29,3.94
+ratio,norm,family loss,er,ws,DeepWalk + NN-Graph,1.97,0.30,2.44,0.91,2.56
+ratio,norm,family,er,ws,Graph2Vec,3.20,0.53,5.12,1.63,2.85
+ratio,norm,family loss,er,ws,Graph2Vec,1.31,0.41,3.11,0.23,0.58
+ratio,norm,family,er,ws,GIN,2.33,0.33,3.60,1.67,1.71
+ratio,norm,family loss,er,ws,GIN,0.91,0.25,1.83,0.45,0.44
+ratio,norm,family,er,ws,GIN + RWSE,2.63,0.66,2.53,2.85,2.52
+ratio,norm,family loss,er,ws,GIN + RWSE,1.29,0.76,0.96,1.57,1.36
+ratio,norm,family,er,ws,transformer,2.34,0.50,3.08,1.88,2.05
+ratio,norm,family loss,er,ws,transformer,0.89,0.51,1.34,0.56,0.77
+ratio,norm,family,er,ws,transformer + RWSE,2.70,0.73,2.21,2.35,3.53
+ratio,norm,family loss,er,ws,transformer + RWSE,1.30,0.71,0.61,0.92,2.37
+ratio,norm,family,er,ws,readout FastMap,3.87,0.32,6.58,3.10,1.94
+ratio,norm,family loss,er,ws,readout FastMap,2.40,0.34,4.73,1.78,0.68
+ratio,norm,family,er,ws,readout edges only,3.74,0.20,6.35,2.68,2.20
+ratio,norm,family loss,er,ws,readout edges only,2.18,0.17,4.33,1.18,1.02
+ratio,norm,family,er,ws,readout Node2Vec,3.32,0.33,5.09,2.94,1.92
+ratio,norm,family loss,er,ws,readout Node2Vec,1.78,0.35,3.19,1.46,0.67
+ratio,norm,family,er,ws,readout DeepWalk,2.93,0.37,4.76,2.00,2.04
+ratio,norm,family loss,er,ws,readout DeepWalk,1.41,0.43,2.88,0.65,0.71
+ratio,norm,family,er,ws,"readout FastMap, fixed",4.39,0.44,7.51,3.44,2.23
+ratio,norm,family loss,er,ws,"readout FastMap, fixed",2.45,0.50,5.10,1.64,0.61
+ratio,norm,family,er,ws,readout coordinates only,4.24,0.28,7.52,3.29,1.90
+ratio,norm,family loss,er,ws,readout coordinates only,2.52,0.31,5.35,1.85,0.38
+ratio,norm,family,er,ws,readout shuffled,4.23,0.44,7.27,3.52,1.91
+ratio,norm,family loss,er,ws,readout shuffled,2.73,0.49,5.36,2.19,0.64
+ratio,norm,family,er,ws,readout attention,3.30,1.68,5.11,2.89,1.89
+ratio,norm,family loss,er,ws,readout attention,1.85,1.63,3.34,1.57,0.63
+ratio,norm,family,ba,er,"floor (n, k, k/n)",9.69,0.53,15.92,5.76,7.38
+ratio,norm,family loss,ba,er,"floor (n, k, k/n)",3.00,0.58,7.16,0.59,1.26
+ratio,norm,family,ba,er,FastMap + NN-Graph,4.23,0.49,6.22,3.95,2.53
+ratio,norm,family loss,ba,er,FastMap + NN-Graph,2.22,0.46,3.99,2.34,0.33
+ratio,norm,family,ba,er,Node2Vec + NN-Graph,2.75,0.24,3.63,2.37,2.24
+ratio,norm,family loss,ba,er,Node2Vec + NN-Graph,0.80,0.21,1.43,0.79,0.18
+ratio,norm,family,ba,er,DeepWalk + NN-Graph,2.98,0.27,3.98,2.59,2.36
+ratio,norm,family loss,ba,er,DeepWalk + NN-Graph,0.93,0.20,1.60,0.90,0.29
+ratio,norm,family,ba,er,Graph2Vec,7.36,0.67,12.47,3.81,5.81
+ratio,norm,family loss,ba,er,Graph2Vec,4.52,0.63,9.52,1.84,2.20
+ratio,norm,family,ba,er,GIN,29.42,29.98,21.19,11.01,56.05
+ratio,norm,family loss,ba,er,GIN,27.71,29.94,19.27,9.67,54.20
+ratio,norm,family,ba,er,GIN + RWSE,17.97,5.88,21.23,8.30,24.39
+ratio,norm,family loss,ba,er,GIN + RWSE,16.35,5.94,19.42,7.02,22.60
+ratio,norm,family,ba,er,transformer,27.06,14.10,9.53,32.55,39.10
+ratio,norm,family loss,ba,er,transformer,25.37,14.08,7.59,31.19,37.33
+ratio,norm,family,ba,er,transformer + RWSE,6.11,1.82,8.91,3.51,5.91
+ratio,norm,family loss,ba,er,transformer + RWSE,4.47,1.80,7.13,2.19,4.09
+ratio,norm,family,ba,er,readout FastMap,7.19,0.82,12.92,2.52,6.13
+ratio,norm,family loss,ba,er,readout FastMap,5.25,0.88,10.58,0.81,4.34
+ratio,norm,family,ba,er,readout edges only,12.32,0.95,26.63,3.09,7.25
+ratio,norm,family loss,ba,er,readout edges only,10.05,0.98,23.91,1.16,5.07
+ratio,norm,family,ba,er,readout Node2Vec,6.43,1.75,7.32,2.90,9.08
+ratio,norm,family loss,ba,er,readout Node2Vec,4.42,1.73,4.97,1.16,7.13
+ratio,norm,family,ba,er,readout DeepWalk,6.68,0.84,9.55,3.11,7.39
+ratio,norm,family loss,ba,er,readout DeepWalk,4.57,0.90,7.10,1.31,5.30
+ratio,norm,family,ba,er,"readout FastMap, fixed",6.21,1.38,10.94,2.94,4.76
+ratio,norm,family loss,ba,er,"readout FastMap, fixed",3.75,1.32,7.96,0.80,2.48
+ratio,norm,family,ba,er,readout coordinates only,6.45,0.49,12.67,2.15,4.52
+ratio,norm,family loss,ba,er,readout coordinates only,4.05,0.44,9.82,0.31,2.02
+ratio,norm,family,ba,er,readout shuffled,8.55,0.66,15.57,2.48,7.59
+ratio,norm,family loss,ba,er,readout shuffled,6.47,0.59,13.17,0.70,5.53
+ratio,norm,family,ba,er,readout attention,4.81,1.68,5.20,4.72,4.49
+ratio,norm,family loss,ba,er,readout attention,2.90,1.64,2.97,3.03,2.72
+ratio,norm,family,ba,ws,"floor (n, k, k/n)",5.88,0.26,11.01,3.23,3.40
+ratio,norm,family loss,ba,ws,"floor (n, k, k/n)",2.41,0.27,6.78,0.29,0.18
+ratio,norm,family,ba,ws,FastMap + NN-Graph,3.73,0.62,7.23,1.94,2.01
+ratio,norm,family loss,ba,ws,FastMap + NN-Graph,2.11,0.61,5.08,0.58,0.68
+ratio,norm,family,ba,ws,Node2Vec + NN-Graph,2.66,0.32,3.78,2.16,2.04
+ratio,norm,family loss,ba,ws,Node2Vec + NN-Graph,1.11,0.35,1.82,0.78,0.74
+ratio,norm,family,ba,ws,DeepWalk + NN-Graph,3.13,0.41,4.91,1.86,2.62
+ratio,norm,family loss,ba,ws,DeepWalk + NN-Graph,1.55,0.43,2.94,0.48,1.24
+ratio,norm,family,ba,ws,Graph2Vec,5.61,0.75,9.70,2.92,4.21
+ratio,norm,family loss,ba,ws,Graph2Vec,3.71,0.76,7.69,1.52,1.93
+ratio,norm,family,ba,ws,GIN,2.95,0.26,5.11,1.98,1.75
+ratio,norm,family loss,ba,ws,GIN,1.53,0.28,3.34,0.77,0.48
+ratio,norm,family,ba,ws,GIN + RWSE,2.79,1.07,3.43,2.69,2.25
+ratio,norm,family loss,ba,ws,GIN + RWSE,1.45,1.02,1.86,1.41,1.09
+ratio,norm,family,ba,ws,transformer,2.42,0.29,3.25,2.25,1.76
+ratio,norm,family loss,ba,ws,transformer,0.97,0.25,1.50,0.93,0.47
+ratio,norm,family,ba,ws,transformer + RWSE,2.84,0.74,3.71,2.33,2.48
+ratio,norm,family loss,ba,ws,transformer + RWSE,1.44,0.70,2.11,0.90,1.32
+ratio,norm,family,ba,ws,readout FastMap,3.64,0.69,6.28,2.46,2.17
+ratio,norm,family loss,ba,ws,readout FastMap,2.16,0.67,4.43,1.14,0.91
+ratio,norm,family,ba,ws,readout edges only,2.84,0.85,4.10,3.11,1.31
+ratio,norm,family loss,ba,ws,readout edges only,1.27,0.81,2.08,1.61,0.13
+ratio,norm,family,ba,ws,readout Node2Vec,4.87,0.81,8.43,3.15,3.01
+ratio,norm,family loss,ba,ws,readout Node2Vec,3.33,0.77,6.54,1.68,1.77
+ratio,norm,family,ba,ws,readout DeepWalk,4.34,0.79,7.99,2.56,2.47
+ratio,norm,family loss,ba,ws,readout DeepWalk,2.82,0.77,6.12,1.21,1.14
+ratio,norm,family,ba,ws,"readout FastMap, fixed",3.96,0.47,6.85,2.90,2.12
+ratio,norm,family loss,ba,ws,"readout FastMap, fixed",2.01,0.46,4.44,1.10,0.50
+ratio,norm,family,ba,ws,readout coordinates only,6.12,0.81,12.42,2.97,2.97
+ratio,norm,family loss,ba,ws,readout coordinates only,4.41,0.71,10.25,1.53,1.45
+ratio,norm,family,ba,ws,readout shuffled,2.61,0.52,3.38,2.99,1.46
+ratio,norm,family loss,ba,ws,readout shuffled,1.11,0.51,1.47,1.65,0.19
+ratio,norm,family,ba,ws,readout attention,2.47,0.33,3.48,2.06,1.87
+ratio,norm,family loss,ba,ws,readout attention,1.02,0.34,1.70,0.75,0.61
+ratio,norm,family,ws,er,"floor (n, k, k/n)",8.14,0.42,9.77,6.58,8.05
+ratio,norm,family loss,ws,er,"floor (n, k, k/n)",1.45,0.30,1.01,1.41,1.93
+ratio,norm,family,ws,er,FastMap + NN-Graph,3.34,0.13,3.60,1.83,4.59
+ratio,norm,family loss,ws,er,FastMap + NN-Graph,1.33,0.11,1.37,0.22,2.39
+ratio,norm,family,ws,er,Node2Vec + NN-Graph,3.17,0.40,2.76,2.48,4.26
+ratio,norm,family loss,ws,er,Node2Vec + NN-Graph,1.22,0.41,0.56,0.90,2.20
+ratio,norm,family,ws,er,DeepWalk + NN-Graph,3.13,0.20,3.03,2.19,4.16
+ratio,norm,family loss,ws,er,DeepWalk + NN-Graph,1.08,0.16,0.65,0.51,2.08
+ratio,norm,family,ws,er,Graph2Vec,6.79,0.39,9.14,5.27,5.95
+ratio,norm,family loss,ws,er,Graph2Vec,3.94,0.40,6.18,3.30,2.34
+ratio,norm,family,ws,er,GIN,21.97,16.02,27.98,8.41,29.51
+ratio,norm,family loss,ws,er,GIN,20.26,16.03,26.06,7.07,27.65
+ratio,norm,family,ws,er,GIN + RWSE,33.92,62.96,37.05,9.44,55.29
+ratio,norm,family loss,ws,er,GIN + RWSE,32.30,62.93,35.24,8.16,53.50
+ratio,norm,family,ws,er,transformer,33.71,68.08,62.43,15.94,22.76
+ratio,norm,family loss,ws,er,transformer,32.02,68.11,60.48,14.59,21.00
+ratio,norm,family,ws,er,transformer + RWSE,11.46,13.61,18.46,7.44,8.48
+ratio,norm,family loss,ws,er,transformer + RWSE,9.82,13.58,16.68,6.12,6.66
+ratio,norm,family,ws,er,readout FastMap,6.02,1.67,9.19,2.59,6.28
+ratio,norm,family loss,ws,er,readout FastMap,4.08,1.69,6.86,0.88,4.49
+ratio,norm,family,ws,er,readout edges only,7.49,1.58,15.73,3.78,2.96
+ratio,norm,family loss,ws,er,readout edges only,5.22,1.77,13.01,1.85,0.78
+ratio,norm,family,ws,er,readout Node2Vec,6.22,3.26,6.66,3.26,8.73
+ratio,norm,family loss,ws,er,readout Node2Vec,4.21,3.31,4.31,1.53,6.78
+ratio,norm,family,ws,er,readout DeepWalk,5.51,1.85,5.53,3.16,7.85
+ratio,norm,family loss,ws,er,readout DeepWalk,3.40,1.89,3.08,1.37,5.76
+ratio,norm,family,ws,er,"readout FastMap, fixed",5.30,0.88,8.50,3.38,4.02
+ratio,norm,family loss,ws,er,"readout FastMap, fixed",2.84,0.90,5.52,1.25,1.74
+ratio,norm,family,ws,er,readout coordinates only,5.79,0.57,8.61,3.71,5.04
+ratio,norm,family loss,ws,er,readout coordinates only,3.39,0.68,5.76,1.87,2.54
+ratio,norm,family,ws,er,readout shuffled,5.22,1.27,7.13,2.72,5.81
+ratio,norm,family loss,ws,er,readout shuffled,3.14,1.33,4.73,0.94,3.75
+ratio,norm,family,ws,er,readout attention,5.84,2.59,7.25,2.65,7.62
+ratio,norm,family loss,ws,er,readout attention,3.94,2.61,5.01,0.96,5.85
+ratio,norm,family,ws,ba,"floor (n, k, k/n)",6.15,0.29,11.41,3.79,3.24
+ratio,norm,family loss,ws,ba,"floor (n, k, k/n)",2.07,0.33,5.62,0.51,0.08
+ratio,norm,family,ws,ba,FastMap + NN-Graph,4.38,0.46,8.08,3.05,2.00
+ratio,norm,family loss,ws,ba,FastMap + NN-Graph,2.15,0.37,4.67,0.96,0.83
+ratio,norm,family,ws,ba,Node2Vec + NN-Graph,3.69,0.31,6.02,2.87,2.18
+ratio,norm,family loss,ws,ba,Node2Vec + NN-Graph,1.61,0.25,3.00,0.83,0.99
+ratio,norm,family,ws,ba,DeepWalk + NN-Graph,4.28,0.42,8.34,2.77,1.74
+ratio,norm,family loss,ws,ba,DeepWalk + NN-Graph,1.95,0.41,4.69,0.67,0.48
+ratio,norm,family,ws,ba,Graph2Vec,4.81,0.80,8.22,3.11,3.10
+ratio,norm,family loss,ws,ba,Graph2Vec,1.96,0.66,4.46,0.92,0.51
+ratio,norm,family,ws,ba,GIN,4.05,2.01,5.26,3.14,3.76
+ratio,norm,family loss,ws,ba,GIN,2.66,1.98,3.55,1.54,2.89
+ratio,norm,family,ws,ba,GIN + RWSE,3.52,3.33,3.51,2.60,4.45
+ratio,norm,family loss,ws,ba,GIN + RWSE,2.16,3.37,1.98,0.94,3.58
+ratio,norm,family,ws,ba,transformer,3.66,1.32,4.27,3.41,3.28
+ratio,norm,family loss,ws,ba,transformer,2.37,1.27,2.85,1.85,2.41
+ratio,norm,family,ws,ba,transformer + RWSE,3.12,0.68,3.40,2.84,3.10
+ratio,norm,family loss,ws,ba,transformer + RWSE,1.79,0.76,2.02,1.15,2.20
+ratio,norm,family,ws,ba,readout FastMap,3.33,1.26,6.00,2.27,1.71
+ratio,norm,family loss,ws,ba,readout FastMap,1.36,1.21,3.16,0.36,0.57
+ratio,norm,family,ws,ba,readout edges only,3.49,0.70,4.55,3.82,2.09
+ratio,norm,family loss,ws,ba,readout edges only,1.31,0.69,1.61,1.58,0.72
+ratio,norm,family,ws,ba,readout Node2Vec,3.08,0.49,3.37,3.99,1.88
+ratio,norm,family loss,ws,ba,readout Node2Vec,1.08,0.62,0.83,1.75,0.66
+ratio,norm,family,ws,ba,readout DeepWalk,3.05,0.69,3.83,3.49,1.83
+ratio,norm,family loss,ws,ba,readout DeepWalk,1.04,0.60,1.17,1.34,0.60
+ratio,norm,family,ws,ba,"readout FastMap, fixed",4.14,0.46,7.58,2.93,1.90
+ratio,norm,family loss,ws,ba,"readout FastMap, fixed",1.72,0.36,3.98,0.72,0.47
+ratio,norm,family,ws,ba,readout coordinates only,5.31,0.37,11.35,2.42,2.18
+ratio,norm,family loss,ws,ba,readout coordinates only,2.87,0.46,7.57,0.50,0.54
+ratio,norm,family,ws,ba,readout shuffled,3.73,0.85,6.78,2.75,1.66
+ratio,norm,family loss,ws,ba,readout shuffled,1.75,0.76,3.94,0.82,0.48
+ratio,norm,family,ws,ba,readout attention,3.42,1.53,4.81,2.36,3.10
+ratio,norm,family loss,ws,ba,readout attention,1.53,1.48,2.07,0.52,2.00
+ratio,norm,two families,er+ba,ws,"floor (n, k, k/n)",4.39,0.24,5.06,3.54,4.57
+ratio,norm,two families,er+ba,ws,FastMap + NN-Graph,3.24,0.15,5.53,2.05,2.15
+ratio,norm,two families,er+ba,ws,Node2Vec + NN-Graph,2.65,0.40,2.90,2.69,2.35
+ratio,norm,two families,er+ba,ws,DeepWalk + NN-Graph,3.46,0.17,4.49,2.44,3.44
+ratio,norm,two families,er+ba,ws,Graph2Vec,3.80,0.60,6.74,1.62,3.04
+ratio,norm,two families,er+ba,ws,GIN,2.36,0.50,3.84,1.84,1.40
+ratio,norm,two families,er+ba,ws,GIN + RWSE,2.91,0.90,3.80,2.64,2.29
+ratio,norm,two families,er+ba,ws,transformer,2.15,0.43,2.89,1.72,1.83
+ratio,norm,two families,er+ba,ws,transformer + RWSE,2.74,1.46,2.57,2.80,2.84
+ratio,norm,two families,er+ba,ws,readout FastMap,3.33,1.13,5.46,2.98,1.56
+ratio,norm,two families,er+ba,ws,readout edges only,3.21,0.54,5.19,2.66,1.77
+ratio,norm,two families,er+ba,ws,readout Node2Vec,3.68,0.61,4.78,4.35,1.91
+ratio,norm,two families,er+ba,ws,readout DeepWalk,3.29,1.44,4.92,3.01,1.95
+ratio,norm,two families,er+ws,ba,"floor (n, k, k/n)",6.77,0.51,13.32,3.28,3.72
+ratio,norm,two families,er+ws,ba,FastMap + NN-Graph,4.13,0.47,7.04,3.28,2.06
+ratio,norm,two families,er+ws,ba,Node2Vec + NN-Graph,3.65,0.42,5.86,3.20,1.90
+ratio,norm,two families,er+ws,ba,DeepWalk + NN-Graph,4.09,0.38,7.29,3.02,1.97
+ratio,norm,two families,er+ws,ba,Graph2Vec,4.79,0.34,9.02,2.26,3.07
+ratio,norm,two families,er+ws,ba,GIN,2.15,0.43,2.87,1.87,1.72
+ratio,norm,two families,er+ws,ba,GIN + RWSE,2.42,0.36,2.45,2.16,2.64
+ratio,norm,two families,er+ws,ba,transformer,2.64,0.81,2.59,2.15,3.17
+ratio,norm,two families,er+ws,ba,transformer + RWSE,2.44,0.38,2.68,2.39,2.24
+ratio,norm,two families,er+ws,ba,readout FastMap,3.27,0.36,5.72,2.54,1.54
+ratio,norm,two families,er+ws,ba,readout edges only,4.10,0.54,6.27,4.26,1.78
+ratio,norm,two families,er+ws,ba,readout Node2Vec,3.19,0.38,2.90,4.77,1.91
+ratio,norm,two families,er+ws,ba,readout DeepWalk,3.27,0.23,3.37,4.75,1.69
+ratio,norm,two families,ba+ws,er,"floor (n, k, k/n)",8.70,0.42,12.29,6.15,7.66
+ratio,norm,two families,ba+ws,er,FastMap + NN-Graph,4.20,1.00,6.02,3.70,2.88
+ratio,norm,two families,ba+ws,er,Node2Vec + NN-Graph,3.43,0.45,4.36,3.45,2.47
+ratio,norm,two families,ba+ws,er,DeepWalk + NN-Graph,3.27,0.29,3.86,3.00,2.94
+ratio,norm,two families,ba+ws,er,Graph2Vec,7.96,1.01,13.47,4.20,6.20
+ratio,norm,two families,ba+ws,er,GIN,18.00,18.31,12.05,13.14,28.81
+ratio,norm,two families,ba+ws,er,GIN + RWSE,13.60,8.92,17.27,10.66,12.87
+ratio,norm,two families,ba+ws,er,transformer,12.24,11.18,12.56,17.55,6.62
+ratio,norm,two families,ba+ws,er,transformer + RWSE,5.95,3.50,8.56,4.79,4.50
+ratio,norm,two families,ba+ws,er,readout FastMap,6.62,3.15,11.64,2.51,5.72
+ratio,norm,two families,ba+ws,er,readout edges only,10.09,2.67,21.55,3.55,5.18
+ratio,norm,two families,ba+ws,er,readout Node2Vec,5.82,1.05,6.06,2.95,8.45
+ratio,norm,two families,ba+ws,er,readout DeepWalk,5.81,1.40,6.92,3.00,7.51
+ratio,norm,size,er,erdos_renyi_50,"floor (n, k, k/n)",10.00,0.18,12.19,7.67,10.16
+ratio,norm,size loss,er,erdos_renyi_50,"floor (n, k, k/n)",5.83,0.67,6.17,5.14,6.18
+ratio,norm,size,er,erdos_renyi_50,FastMap + NN-Graph,3.66,0.06,2.95,3.01,5.03
+ratio,norm,size loss,er,erdos_renyi_50,FastMap + NN-Graph,2.84,0.61,1.82,2.59,4.11
+ratio,norm,size,er,erdos_renyi_50,Node2Vec + NN-Graph,2.57,0.06,2.58,1.98,3.16
+ratio,norm,size loss,er,erdos_renyi_50,Node2Vec + NN-Graph,1.77,0.46,1.54,1.56,2.21
+ratio,norm,size,er,erdos_renyi_50,DeepWalk + NN-Graph,2.49,0.05,2.09,1.77,3.60
+ratio,norm,size loss,er,erdos_renyi_50,DeepWalk + NN-Graph,1.70,0.38,1.00,1.35,2.73
+ratio,norm,size,er,erdos_renyi_50,Graph2Vec,8.77,0.15,7.02,3.56,15.74
+ratio,norm,size loss,er,erdos_renyi_50,Graph2Vec,7.44,0.92,5.26,2.76,14.31
+ratio,norm,size,er,erdos_renyi_50,GIN,18.22,1.09,15.42,17.14,22.09
+ratio,norm,size loss,er,erdos_renyi_50,GIN,17.70,17.33,14.59,17.14,21.38
+ratio,norm,size,er,erdos_renyi_50,GIN + RWSE,39.59,2.73,23.14,20.34,75.29
+ratio,norm,size loss,er,erdos_renyi_50,GIN + RWSE,40.61,70.54,22.63,20.63,78.56
+ratio,norm,size,er,erdos_renyi_50,transformer,10.48,0.52,7.88,14.54,9.02
+ratio,norm,size loss,er,erdos_renyi_50,transformer,9.94,7.88,7.13,14.43,8.26
+ratio,norm,size,er,erdos_renyi_50,transformer + RWSE,7.72,0.26,7.47,4.72,10.97
+ratio,norm,size loss,er,erdos_renyi_50,transformer + RWSE,7.20,7.67,6.76,4.45,10.39
+ratio,norm,size,er,erdos_renyi_50,readout FastMap,3.89,0.06,4.20,3.22,4.25
+ratio,norm,size loss,er,erdos_renyi_50,readout FastMap,3.11,0.42,3.11,2.86,3.37
+ratio,norm,size,er,erdos_renyi_50,readout edges only,9.65,0.10,11.73,7.77,9.45
+ratio,norm,size loss,er,erdos_renyi_50,readout edges only,8.86,0.36,10.67,7.37,8.54
+ratio,norm,size,er,erdos_renyi_50,readout Node2Vec,6.54,0.07,7.39,5.42,6.80
+ratio,norm,size,er,erdos_renyi_50,readout DeepWalk,5.69,0.10,5.40,4.79,6.88
+ratio,norm,size,er,erdos_renyi_50,"readout FastMap, fixed",4.59,0.08,5.46,3.29,5.02
+ratio,norm,size,er,erdos_renyi_50,readout coordinates only,5.66,0.10,3.28,2.46,11.24
+ratio,norm,size,er,erdos_renyi_50,readout shuffled,5.87,0.08,6.12,4.06,7.45
+ratio,norm,size,er,erdos_renyi_50,readout attention,3.72,0.06,4.37,2.84,3.95
+ratio,norm,size,er,erdos_renyi_100,"floor (n, k, k/n)",14.99,0.12,19.02,10.60,15.36
+ratio,norm,size loss,er,erdos_renyi_100,"floor (n, k, k/n)",12.24,0.65,14.69,9.11,12.93
+ratio,norm,size,er,erdos_renyi_100,FastMap + NN-Graph,6.75,0.06,6.89,5.24,8.13
+ratio,norm,size loss,er,erdos_renyi_100,FastMap + NN-Graph,6.39,1.24,6.52,5.06,7.60
+ratio,norm,size,er,erdos_renyi_100,Node2Vec + NN-Graph,4.95,0.05,6.34,2.86,5.65
+ratio,norm,size loss,er,erdos_renyi_100,Node2Vec + NN-Graph,4.66,0.63,6.04,2.65,5.29
+ratio,norm,size,er,erdos_renyi_100,DeepWalk + NN-Graph,4.34,0.03,4.38,2.31,6.31
+ratio,norm,size loss,er,erdos_renyi_100,DeepWalk + NN-Graph,4.01,0.66,4.06,2.11,5.85
+ratio,norm,size,er,erdos_renyi_100,Graph2Vec,14.20,0.22,15.49,7.91,19.20
+ratio,norm,size loss,er,erdos_renyi_100,Graph2Vec,13.48,1.77,14.31,7.40,18.74
+ratio,norm,size,er,erdos_renyi_100,GIN,299.49,24.32,389.56,221.33,287.58
+ratio,norm,size loss,er,erdos_renyi_100,GIN,279.21,483.09,356.95,209.83,270.86
+ratio,norm,size,er,erdos_renyi_100,GIN + RWSE,641.54,54.19,290.51,328.33,1305.79
+ratio,norm,size loss,er,erdos_renyi_100,GIN + RWSE,638.02,1807.12,289.51,335.63,1288.94
+ratio,norm,size,er,erdos_renyi_100,transformer,165.17,12.23,170.88,265.92,58.72
+ratio,norm,size loss,er,erdos_renyi_100,transformer,158.34,115.80,159.02,258.70,57.32
+ratio,norm,size,er,erdos_renyi_100,transformer + RWSE,43.41,2.91,58.24,27.01,44.99
+ratio,norm,size loss,er,erdos_renyi_100,transformer + RWSE,40.98,55.66,54.38,25.09,43.46
+ratio,norm,size,er,erdos_renyi_100,readout FastMap,6.36,0.13,7.96,4.45,6.68
+ratio,norm,size,er,erdos_renyi_100,readout edges only,14.58,0.15,18.36,10.74,14.64
+ratio,norm,size,er,erdos_renyi_100,readout Node2Vec,10.57,0.14,13.47,7.05,11.19
+ratio,norm,size,er,erdos_renyi_100,readout DeepWalk,8.94,0.10,9.99,6.44,10.41
+ratio,norm,size,er,erdos_renyi_100,"readout FastMap, fixed",6.82,0.18,8.84,4.32,7.29
+ratio,norm,size,er,erdos_renyi_100,readout coordinates only,10.71,0.15,5.75,3.43,22.94
+ratio,norm,size,er,erdos_renyi_100,readout shuffled,9.42,0.11,11.08,5.59,11.59
+ratio,norm,size,er,erdos_renyi_100,readout attention,6.46,0.09,7.50,4.10,7.78
+ratio,norm,size,ba,barabasi_albert_50,"floor (n, k, k/n)",6.51,0.13,5.38,3.41,10.75
+ratio,norm,size loss,ba,barabasi_albert_50,"floor (n, k, k/n)",3.33,0.04,0.08,0.40,9.51
+ratio,norm,size,ba,barabasi_albert_50,FastMap + NN-Graph,2.41,0.08,3.50,1.92,1.80
+ratio,norm,size loss,ba,barabasi_albert_50,FastMap + NN-Graph,1.06,0.31,1.22,0.63,1.33
+ratio,norm,size,ba,barabasi_albert_50,Node2Vec + NN-Graph,1.81,0.06,2.54,1.65,1.22
+ratio,norm,size loss,ba,barabasi_albert_50,Node2Vec + NN-Graph,0.54,0.50,0.51,0.33,0.77
+ratio,norm,size,ba,barabasi_albert_50,DeepWalk + NN-Graph,3.31,0.12,6.42,2.62,0.87
+ratio,norm,size loss,ba,barabasi_albert_50,DeepWalk + NN-Graph,1.99,1.27,4.34,1.24,0.40
+ratio,norm,size,ba,barabasi_albert_50,Graph2Vec,5.62,0.10,3.44,2.18,11.25
+ratio,norm,size loss,ba,barabasi_albert_50,Graph2Vec,3.93,0.67,0.61,0.44,10.74
+ratio,norm,size,ba,barabasi_albert_50,GIN,3.77,0.10,6.05,2.91,2.35
+ratio,norm,size loss,ba,barabasi_albert_50,GIN,3.09,2.69,5.12,2.13,2.03
+ratio,norm,size,ba,barabasi_albert_50,GIN + RWSE,5.23,0.13,3.53,5.05,7.12
+ratio,norm,size loss,ba,barabasi_albert_50,GIN + RWSE,4.57,1.64,2.65,4.21,6.84
+ratio,norm,size,ba,barabasi_albert_50,transformer,2.20,0.08,2.95,1.87,1.77
+ratio,norm,size loss,ba,barabasi_albert_50,transformer,1.53,0.55,1.93,1.14,1.51
+ratio,norm,size,ba,barabasi_albert_50,transformer + RWSE,2.16,0.05,2.46,2.23,1.80
+ratio,norm,size loss,ba,barabasi_albert_50,transformer + RWSE,1.49,0.43,1.58,1.39,1.49
+ratio,norm,size,ba,barabasi_albert_50,readout FastMap,3.05,0.12,5.85,1.98,1.31
+ratio,norm,size loss,ba,barabasi_albert_50,readout FastMap,1.92,0.95,3.98,0.83,0.93
+ratio,norm,size,ba,barabasi_albert_50,readout edges only,5.98,0.18,8.21,7.19,2.55
+ratio,norm,size loss,ba,barabasi_albert_50,readout edges only,4.78,1.01,6.18,5.99,2.16
+ratio,norm,size,ba,barabasi_albert_50,readout Node2Vec,5.42,0.14,6.70,7.71,1.84
+ratio,norm,size,ba,barabasi_albert_50,readout DeepWalk,4.80,0.12,5.12,7.54,1.73
+ratio,norm,size,ba,barabasi_albert_50,"readout FastMap, fixed",3.61,0.12,6.23,3.15,1.45
+ratio,norm,size,ba,barabasi_albert_50,readout coordinates only,3.80,0.09,3.79,2.53,5.07
+ratio,norm,size,ba,barabasi_albert_50,readout shuffled,3.01,0.10,5.57,2.41,1.07
+ratio,norm,size,ba,barabasi_albert_50,readout attention,3.70,0.09,7.37,2.19,1.55
+ratio,norm,size,ba,barabasi_albert_100,"floor (n, k, k/n)",7.80,0.11,5.23,3.64,14.55
+ratio,norm,size loss,ba,barabasi_albert_100,"floor (n, k, k/n)",5.07,0.18,0.41,0.83,13.96
+ratio,norm,size,ba,barabasi_albert_100,FastMap + NN-Graph,3.89,0.08,4.50,4.18,2.98
+ratio,norm,size loss,ba,barabasi_albert_100,FastMap + NN-Graph,3.05,0.67,3.07,3.36,2.73
+ratio,norm,size,ba,barabasi_albert_100,Node2Vec + NN-Graph,2.75,0.07,4.51,1.48,2.27
+ratio,norm,size loss,ba,barabasi_albert_100,Node2Vec + NN-Graph,1.93,0.85,3.16,0.63,2.01
+ratio,norm,size,ba,barabasi_albert_100,DeepWalk + NN-Graph,3.84,0.12,6.97,3.58,0.97
+ratio,norm,size loss,ba,barabasi_albert_100,DeepWalk + NN-Graph,2.94,1.73,5.32,2.75,0.76
+ratio,norm,size,ba,barabasi_albert_100,Graph2Vec,6.69,0.09,3.55,2.46,14.07
+ratio,norm,size loss,ba,barabasi_albert_100,Graph2Vec,5.23,0.50,0.83,1.01,13.86
+ratio,norm,size,ba,barabasi_albert_100,GIN,8.10,0.26,11.61,5.80,6.88
+ratio,norm,size loss,ba,barabasi_albert_100,GIN,7.69,6.84,10.96,5.31,6.80
+ratio,norm,size,ba,barabasi_albert_100,GIN + RWSE,9.25,0.25,5.72,10.12,11.92
+ratio,norm,size loss,ba,barabasi_albert_100,GIN + RWSE,8.87,4.69,5.21,9.48,11.91
+ratio,norm,size,ba,barabasi_albert_100,transformer,5.68,0.24,6.75,4.44,5.86
+ratio,norm,size loss,ba,barabasi_albert_100,transformer,5.29,2.79,6.07,4.03,5.77
+ratio,norm,size,ba,barabasi_albert_100,transformer + RWSE,3.78,0.09,4.27,4.20,2.88
+ratio,norm,size loss,ba,barabasi_albert_100,transformer + RWSE,3.43,1.54,3.78,3.78,2.74
+ratio,norm,size,ba,barabasi_albert_100,readout FastMap,4.97,0.20,11.19,2.04,1.67
+ratio,norm,size,ba,barabasi_albert_100,readout edges only,7.97,0.19,11.85,8.66,3.41
+ratio,norm,size,ba,barabasi_albert_100,readout Node2Vec,6.98,0.14,7.43,11.11,2.40
+ratio,norm,size,ba,barabasi_albert_100,readout DeepWalk,6.64,0.12,5.48,10.57,3.87
+ratio,norm,size,ba,barabasi_albert_100,"readout FastMap, fixed",5.32,0.18,10.22,3.74,1.99
+ratio,norm,size,ba,barabasi_albert_100,readout coordinates only,4.90,0.07,3.94,3.15,7.62
+ratio,norm,size,ba,barabasi_albert_100,readout shuffled,4.60,0.15,9.50,2.82,1.48
+ratio,norm,size,ba,barabasi_albert_100,readout attention,7.85,0.08,17.60,3.04,2.92
+ratio,norm,size,ba,barabasi_albert_200,"floor (n, k, k/n)",8.64,0.09,5.88,3.54,16.51
+ratio,norm,size loss,ba,barabasi_albert_200,"floor (n, k, k/n)",6.03,0.31,1.23,0.65,16.20
+ratio,norm,size,ba,barabasi_albert_200,FastMap + NN-Graph,5.51,0.10,5.11,6.71,4.70
+ratio,norm,size loss,ba,barabasi_albert_200,FastMap + NN-Graph,4.86,2.26,3.91,6.09,4.59
+ratio,norm,size,ba,barabasi_albert_200,Node2Vec + NN-Graph,4.87,0.15,8.78,1.49,4.35
+ratio,norm,size loss,ba,barabasi_albert_200,Node2Vec + NN-Graph,4.22,1.45,7.60,0.81,4.25
+ratio,norm,size,ba,barabasi_albert_200,DeepWalk + NN-Graph,4.35,0.13,6.57,4.48,1.99
+ratio,norm,size loss,ba,barabasi_albert_200,DeepWalk + NN-Graph,3.82,1.62,5.73,3.84,1.90
+ratio,norm,size,ba,barabasi_albert_200,Graph2Vec,7.39,0.08,4.13,2.89,15.15
+ratio,norm,size loss,ba,barabasi_albert_200,Graph2Vec,5.99,0.79,1.73,1.27,14.95
+ratio,norm,size,ba,barabasi_albert_200,GIN,11.49,0.44,15.27,8.47,10.72
+ratio,norm,size loss,ba,barabasi_albert_200,GIN,10.97,9.81,14.38,7.92,10.60
+ratio,norm,size,ba,barabasi_albert_200,GIN + RWSE,11.93,0.37,7.58,14.05,14.17
+ratio,norm,size loss,ba,barabasi_albert_200,GIN + RWSE,11.62,7.52,7.26,13.58,14.01
+ratio,norm,size,ba,barabasi_albert_200,transformer,12.32,0.51,14.66,9.22,13.08
+ratio,norm,size,ba,barabasi_albert_200,transformer + RWSE,5.54,0.15,5.85,6.52,4.25
+ratio,norm,size,ba,barabasi_albert_200,readout FastMap,5.82,0.26,13.63,2.15,1.68
+ratio,norm,size,ba,barabasi_albert_200,readout edges only,8.82,0.21,13.51,9.10,3.86
+ratio,norm,size,ba,barabasi_albert_200,readout Node2Vec,7.84,0.11,6.06,14.30,3.16
+ratio,norm,size,ba,barabasi_albert_200,readout DeepWalk,7.72,0.09,4.78,12.02,6.36
+ratio,norm,size,ba,barabasi_albert_200,"readout FastMap, fixed",5.97,0.21,11.61,4.14,2.16
+ratio,norm,size,ba,barabasi_albert_200,readout coordinates only,5.44,0.06,4.22,3.47,8.63
+ratio,norm,size,ba,barabasi_albert_200,readout shuffled,5.17,0.18,10.75,3.01,1.74
+ratio,norm,size,ba,barabasi_albert_200,readout attention,13.33,0.08,29.63,4.21,6.15
+ratio,norm,size,ba,barabasi_albert_500,"floor (n, k, k/n)",9.17,0.08,6.09,3.76,17.64
+ratio,norm,size loss,ba,barabasi_albert_500,"floor (n, k, k/n)",6.55,0.18,1.24,0.90,17.52
+ratio,norm,size,ba,barabasi_albert_500,FastMap + NN-Graph,6.97,0.15,5.74,8.99,6.19
+ratio,norm,size loss,ba,barabasi_albert_500,FastMap + NN-Graph,6.65,4.37,5.10,8.63,6.24
+ratio,norm,size,ba,barabasi_albert_500,Node2Vec + NN-Graph,9.49,0.23,18.11,2.04,8.31
+ratio,norm,size loss,ba,barabasi_albert_500,Node2Vec + NN-Graph,9.20,1.68,17.65,1.64,8.32
+ratio,norm,size,ba,barabasi_albert_500,DeepWalk + NN-Graph,5.62,0.10,6.44,6.01,4.40
+ratio,norm,size loss,ba,barabasi_albert_500,DeepWalk + NN-Graph,5.28,1.54,5.78,5.70,4.38
+ratio,norm,size,ba,barabasi_albert_500,Graph2Vec,8.03,0.07,4.76,3.35,15.99
+ratio,norm,size loss,ba,barabasi_albert_500,Graph2Vec,6.81,1.13,2.70,1.73,16.00
+ratio,norm,size,ba,barabasi_albert_500,GIN,16.21,0.76,20.03,12.98,15.62
+ratio,norm,size,ba,barabasi_albert_500,GIN + RWSE,15.13,0.51,10.17,19.18,16.04
+ratio,norm,size,ba,barabasi_albert_500,transformer,26.84,1.08,30.32,21.68,28.51
+ratio,norm,size,ba,barabasi_albert_500,transformer + RWSE,9.03,0.25,8.18,11.31,7.59
+ratio,norm,size,ba,barabasi_albert_500,readout FastMap,6.69,0.28,16.18,2.02,1.88
+ratio,norm,size,ba,barabasi_albert_500,readout edges only,9.54,0.22,14.72,9.75,4.14
+ratio,norm,size,ba,barabasi_albert_500,readout Node2Vec,9.16,0.11,4.41,18.27,4.78
+ratio,norm,size,ba,barabasi_albert_500,readout DeepWalk,9.22,0.07,4.60,13.31,9.75
+ratio,norm,size,ba,barabasi_albert_500,"readout FastMap, fixed",6.46,0.25,13.06,3.96,2.36
+ratio,norm,size,ba,barabasi_albert_500,readout coordinates only,5.91,0.05,4.48,3.58,9.69
+ratio,norm,size,ba,barabasi_albert_500,readout shuffled,5.61,0.20,11.87,2.99,1.96
+ratio,norm,size,ba,barabasi_albert_500,readout attention,21.04,0.11,48.63,5.10,9.39
+ratio,norm,size,ws,watts_strogatz_50,"floor (n, k, k/n)",5.60,0.10,4.06,2.72,10.01
+ratio,norm,size loss,ws,watts_strogatz_50,"floor (n, k, k/n)",3.03,0.38,0.14,-0.00,8.96
+ratio,norm,size,ws,watts_strogatz_50,FastMap + NN-Graph,1.46,0.05,1.98,1.21,1.20
+ratio,norm,size loss,ws,watts_strogatz_50,FastMap + NN-Graph,0.61,0.29,0.56,0.50,0.76
+ratio,norm,size,ws,watts_strogatz_50,Node2Vec + NN-Graph,1.36,0.05,1.57,1.04,1.45
+ratio,norm,size loss,ws,watts_strogatz_50,Node2Vec + NN-Graph,0.57,0.19,0.35,0.34,1.01
+ratio,norm,size,ws,watts_strogatz_50,DeepWalk + NN-Graph,1.59,0.06,2.64,0.90,1.24
+ratio,norm,size loss,ws,watts_strogatz_50,DeepWalk + NN-Graph,0.79,0.42,1.33,0.19,0.84
+ratio,norm,size,ws,watts_strogatz_50,Graph2Vec,3.92,0.09,2.04,1.05,8.65
+ratio,norm,size loss,ws,watts_strogatz_50,Graph2Vec,3.15,0.49,0.70,0.42,8.34
+ratio,norm,size,ws,watts_strogatz_50,GIN,3.85,0.19,6.01,2.90,2.62
+ratio,norm,size loss,ws,watts_strogatz_50,GIN,3.15,1.77,4.97,2.22,2.26
+ratio,norm,size,ws,watts_strogatz_50,GIN + RWSE,2.16,0.03,1.51,1.52,3.45
+ratio,norm,size loss,ws,watts_strogatz_50,GIN + RWSE,1.51,0.71,0.54,0.88,3.11
+ratio,norm,size,ws,watts_strogatz_50,transformer,2.40,0.10,3.45,1.57,2.17
+ratio,norm,size loss,ws,watts_strogatz_50,transformer,1.71,2.89,2.48,0.88,1.77
+ratio,norm,size,ws,watts_strogatz_50,transformer + RWSE,2.23,0.03,1.44,1.84,3.42
+ratio,norm,size loss,ws,watts_strogatz_50,transformer + RWSE,1.60,1.06,0.52,1.15,3.13
+ratio,norm,size,ws,watts_strogatz_50,readout FastMap,4.33,0.21,7.27,3.79,1.94
+ratio,norm,size loss,ws,watts_strogatz_50,readout FastMap,3.61,0.85,6.20,3.11,1.53
+ratio,norm,size,ws,watts_strogatz_50,readout edges only,3.91,0.16,5.93,3.76,2.04
+ratio,norm,size loss,ws,watts_strogatz_50,readout edges only,3.16,0.59,4.75,3.09,1.65
+ratio,norm,size,ws,watts_strogatz_50,readout Node2Vec,4.11,0.19,5.28,3.67,3.37
+ratio,norm,size,ws,watts_strogatz_50,readout DeepWalk,3.45,0.11,3.82,3.09,3.42
+ratio,norm,size,ws,watts_strogatz_50,"readout FastMap, fixed",3.98,0.17,5.94,3.95,2.05
+ratio,norm,size,ws,watts_strogatz_50,readout coordinates only,3.39,0.12,4.36,2.63,3.17
+ratio,norm,size,ws,watts_strogatz_50,readout shuffled,4.44,0.22,7.26,4.14,1.93
+ratio,norm,size,ws,watts_strogatz_50,readout attention,4.07,0.17,7.44,3.77,1.00
+ratio,norm,size,ws,watts_strogatz_100,"floor (n, k, k/n)",6.77,0.09,4.04,2.75,13.52
+ratio,norm,size loss,ws,watts_strogatz_100,"floor (n, k, k/n)",4.38,0.35,0.14,-0.02,13.02
+ratio,norm,size,ws,watts_strogatz_100,FastMap + NN-Graph,2.11,0.06,2.86,1.79,1.68
+ratio,norm,size loss,ws,watts_strogatz_100,FastMap + NN-Graph,1.53,1.04,1.73,1.35,1.52
+ratio,norm,size,ws,watts_strogatz_100,Node2Vec + NN-Graph,1.79,0.04,1.72,1.65,2.01
+ratio,norm,size loss,ws,watts_strogatz_100,Node2Vec + NN-Graph,1.29,0.54,0.83,1.22,1.84
+ratio,norm,size,ws,watts_strogatz_100,DeepWalk + NN-Graph,1.90,0.05,3.01,1.11,1.57
+ratio,norm,size loss,ws,watts_strogatz_100,DeepWalk + NN-Graph,1.44,0.66,2.20,0.70,1.42
+ratio,norm,size,ws,watts_strogatz_100,Graph2Vec,4.94,0.10,2.42,1.19,11.20
+ratio,norm,size loss,ws,watts_strogatz_100,Graph2Vec,4.30,1.09,1.17,0.74,10.99
+ratio,norm,size,ws,watts_strogatz_100,GIN,5.92,0.31,9.09,4.22,4.44
+ratio,norm,size loss,ws,watts_strogatz_100,GIN,5.37,2.34,8.12,3.75,4.24
+ratio,norm,size,ws,watts_strogatz_100,GIN + RWSE,3.02,0.05,1.92,1.77,5.37
+ratio,norm,size loss,ws,watts_strogatz_100,GIN + RWSE,2.58,1.26,1.32,1.33,5.08
+ratio,norm,size,ws,watts_strogatz_100,transformer,3.79,0.18,5.87,2.09,3.39
+ratio,norm,size loss,ws,watts_strogatz_100,transformer,3.27,5.68,5.02,1.70,3.11
+ratio,norm,size,ws,watts_strogatz_100,transformer + RWSE,3.07,0.03,1.67,2.29,5.25
+ratio,norm,size loss,ws,watts_strogatz_100,transformer + RWSE,2.72,1.73,1.11,1.92,5.14
+ratio,norm,size,ws,watts_strogatz_100,readout FastMap,5.52,0.29,9.21,4.53,2.80
+ratio,norm,size,ws,watts_strogatz_100,readout edges only,5.94,0.19,10.36,4.66,2.80
+ratio,norm,size,ws,watts_strogatz_100,readout Node2Vec,4.83,0.16,5.99,3.48,5.02
+ratio,norm,size,ws,watts_strogatz_100,readout DeepWalk,4.46,0.13,4.61,3.06,5.70
+ratio,norm,size,ws,watts_strogatz_100,"readout FastMap, fixed",4.95,0.20,6.90,4.97,2.99
+ratio,norm,size,ws,watts_strogatz_100,readout coordinates only,4.53,0.11,5.08,3.37,5.14
+ratio,norm,size,ws,watts_strogatz_100,readout shuffled,5.35,0.31,8.70,4.78,2.59
+ratio,norm,size,ws,watts_strogatz_100,readout attention,7.18,0.22,13.91,5.75,1.87
+ratio,norm,size,ws,watts_strogatz_200,"floor (n, k, k/n)",7.23,0.09,3.72,2.68,15.29
+ratio,norm,size loss,ws,watts_strogatz_200,"floor (n, k, k/n)",5.09,0.44,0.30,-0.07,15.03
+ratio,norm,size,ws,watts_strogatz_200,FastMap + NN-Graph,2.50,0.08,3.61,1.97,1.93
+ratio,norm,size loss,ws,watts_strogatz_200,FastMap + NN-Graph,2.08,1.62,2.79,1.53,1.92
+ratio,norm,size,ws,watts_strogatz_200,Node2Vec + NN-Graph,2.51,0.08,2.70,2.25,2.60
+ratio,norm,size loss,ws,watts_strogatz_200,Node2Vec + NN-Graph,2.20,1.30,2.05,1.89,2.66
+ratio,norm,size,ws,watts_strogatz_200,DeepWalk + NN-Graph,2.04,0.05,2.95,1.48,1.70
+ratio,norm,size loss,ws,watts_strogatz_200,DeepWalk + NN-Graph,1.75,0.81,2.41,1.15,1.69
+ratio,norm,size,ws,watts_strogatz_200,Graph2Vec,5.43,0.11,2.57,1.32,12.40
+ratio,norm,size loss,ws,watts_strogatz_200,Graph2Vec,4.76,1.44,1.29,0.89,12.10
+ratio,norm,size,ws,watts_strogatz_200,GIN,6.85,0.35,10.18,4.93,5.45
+ratio,norm,size loss,ws,watts_strogatz_200,GIN,6.30,2.47,9.26,4.51,5.14
+ratio,norm,size,ws,watts_strogatz_200,GIN + RWSE,3.51,0.05,2.12,2.05,6.36
+ratio,norm,size loss,ws,watts_strogatz_200,GIN + RWSE,3.20,1.48,1.63,1.70,6.26
+ratio,norm,size,ws,watts_strogatz_200,transformer,4.50,0.20,6.98,2.44,4.09
+ratio,norm,size,ws,watts_strogatz_200,transformer + RWSE,3.50,0.03,1.82,2.55,6.15
+ratio,norm,size,ws,watts_strogatz_200,readout FastMap,5.81,0.30,9.31,4.79,3.34
+ratio,norm,size,ws,watts_strogatz_200,readout edges only,6.88,0.18,12.47,4.97,3.20
+ratio,norm,size,ws,watts_strogatz_200,readout Node2Vec,4.34,0.09,4.48,3.04,5.50
+ratio,norm,size,ws,watts_strogatz_200,readout DeepWalk,4.85,0.10,4.25,3.30,7.01
+ratio,norm,size,ws,watts_strogatz_200,"readout FastMap, fixed",5.51,0.15,7.42,5.57,3.53
+ratio,norm,size,ws,watts_strogatz_200,readout coordinates only,4.93,0.10,4.99,3.37,6.44
+ratio,norm,size,ws,watts_strogatz_200,readout shuffled,5.51,0.34,8.80,4.90,2.82
+ratio,norm,size,ws,watts_strogatz_200,readout attention,10.29,0.25,20.50,7.35,3.02
