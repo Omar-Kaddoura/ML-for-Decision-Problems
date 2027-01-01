@@ -2,7 +2,7 @@
 
 How this file works: one machine writes a task under **Current task**, commits and pushes. On the other machine, tell Claude: "Pull main, read HANDOFF.md and do the current task." When it is done, that Claude fills in **Result**, sets the status and commits. Keep only the current task here; git history has the old ones.
 
-- **Status:** WAITING FOR PC
+- **Status:** DONE on the PC (finished 2027-01-01)
 - **Written:** 2026-12-31, on the laptop
 - **Run on:** the PC. Do not run these experiments on the laptop, it overheats.
 
@@ -85,7 +85,17 @@ Be precise in the report: with edges as input, this model is close to a one-laye
 Write `papers/followup/REPORT.md`: one page of plain answers to suggestions 1 to 5 first (yes, no or unclear, with the main number for each), then the tables, then problems and limits. Say which suggestion is strong enough to carry a second paper. Fill in **Result** below with a short version, set the status, and commit. **Ask the user before pushing.** Then run `graphify update .` as `CLAUDE.md` asks.
 
 ## Result
-(empty, to be filled in on the PC)
+All parts A to E are finished. The full report is `papers/followup/REPORT.md`; each part has its own report next to it.
+
+1. **Learnable readout: works, small gain.** +0.8 ± 0.4 points over NN-Graph, 1.4 ± 0.4 below GIN. Node2Vec coordinates give almost the same.
+2. **Same statistics, different optimum: FastMap hardly sees it.** 58.3 and 63.7% (chance 50). The NN-Graph readout is at chance. GNNs with random-walk encodings reach 81 to 87%.
+3. **Generalization: partly.** On larger graphs the decision falls to about the majority class by 100 vertices for nearly all methods, but the ratio opt/n transfers with FastMap, Node2Vec and DeepWalk (error x 100: 3.9, 3.6, 3.3; best GNN 8.9). Under a family change FastMap loses 7.7 points, Node2Vec 6.2, GIN 11.4.
+4. **One representation for several problems: yes for known problems** (no loss from sharing). **Unclear for an unseen one:** better than an untrained encoder for the FastMap readout, but never better than training from scratch.
+5. **GNNs and transformers:** 2.2 to 2.5 points better than FastMap + NN-Graph in-family, but much worse on dense graphs they were not trained for.
+
+**Second paper:** suggestions 3 and 5 together are the strongest, as an evaluation paper with the pairs of suggestion 2 as a diagnostic. No part supports "FastMap is better than the other embeddings". A literature search for similar studies is still needed.
+
+**Changed from the plan:** Watts-Strogatz graphs with 500 vertices were dropped after the pilot (too many unsolved). Maximum cut was added as an unseen problem. The check-ins after parts A and C were skipped because Omar asked for it. Raw outputs are only on the PC (`src/followup/runs/` and `src/followup/data/`).
 
 ## Notes
 - The fairness task is finished and is now in the paper. `papers/results/ext/FAIRNESS.md` has the full report; its line numbers refer to the paper before these edits. `timing_walks.json` and `timing_check.json` now hold the laptop's times, which the paper uses. The PC's times, quoted in section 6 of that report, are in the files ending in `_pc.json`.
